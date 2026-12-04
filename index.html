@@ -20,8 +20,9 @@
     }
     body {
       font-family: var(--font-body);
-      background-color: #16141c;
-      color: #f4efe6;
+      /* Warm, bright, cozy Stardew-inspired daylight palette */
+      background: linear-gradient(180deg, #dff3e4 0%, #f5ebd6 100%);
+      color: #2b1d12;
       font-size: 20px;
       line-height: 1.35;
       overflow-x: hidden;
@@ -29,32 +30,46 @@
     }
     .font-pixel {
       font-family: var(--font-pixel);
-      line-height: 1.5;
+      line-height: 1.55;
     }
     .font-body {
       font-family: var(--font-body);
     }
-    /* Retro 16-bit panel & button styling */
-    .pixel-box {
-      background: #231f2e;
-      border: 3px solid #4a4160;
-      box-shadow: inset 0 0 0 2px #16131f, 0 4px 0 #0e0c14;
-      border-radius: 12px;
+    /* Cozy wooden & parchment 16-bit panels */
+    .cozy-panel {
+      background: #fffbeb;
+      border: 3px solid #7c4d2b;
+      box-shadow: inset 0 0 0 2px #fde68a, 0 4px 0 #59351c;
+      border-radius: 14px;
     }
-    .pixel-card {
-      background: #2c273a;
-      border: 2px solid #564c70;
+    .cozy-card {
+      background: #ffffff;
+      border: 2px solid #c29b70;
       border-radius: 12px;
-      box-shadow: 0 3px 0 #14111c;
+      box-shadow: 0 3px 0 #d6bc9c;
+    }
+    /* High-contrast selected state for setup & tabs */
+    .choice-selected {
+      background: #ffd166 !important;
+      border: 3px solid #59351c !important;
+      box-shadow: 0 4px 0 #59351c !important;
+      color: #2b1d12 !important;
+      transform: translateY(-1px);
+    }
+    .choice-unselected {
+      background: #ffffff !important;
+      border: 2px solid #cbb394 !important;
+      color: #5c4330 !important;
+      opacity: 0.88;
     }
     .pixel-btn {
       transition: transform 0.08s ease, filter 0.1s ease;
-      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.55);
+      box-shadow: 0 4px 0 rgba(62, 36, 18, 0.45);
       border-radius: 12px;
     }
     .pixel-btn:active:not(:disabled) {
       transform: translateY(3px);
-      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.55);
+      box-shadow: 0 1px 0 rgba(62, 36, 18, 0.45);
     }
     .pixel-btn:disabled {
       opacity: 0.45;
@@ -64,16 +79,15 @@
       image-rendering: pixelated;
       image-rendering: crisp-edges;
     }
-    /* Custom thin scrollbar inside phone/modals */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #1a1724;
+      background: #f3e5c8;
     }
     ::-webkit-scrollbar-thumb {
-      background: #594f75;
+      background: #a47551;
       border-radius: 6px;
     }
     @keyframes pulseBadge {
@@ -85,72 +99,72 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between max-w-lg mx-auto px-3 py-3">
+<body class="min-h-screen flex flex-col justify-between max-w-lg mx-auto px-3.5 py-3">
 
-  <!-- ==================== 1. CLEAN COMPACT TOP HUD (NO MONEY OUTSIDE PHONE) ==================== -->
-  <header id="topHud" class="pixel-box px-3.5 py-2.5 mb-3">
-    <div class="flex items-center justify-between gap-2 mb-2">
+  <!-- ==================== 1. BRIGHT & COMPACT TOP HUD (NO MONEY OUTSIDE PHONE) ==================== -->
+  <header id="topHud" class="cozy-panel px-4 py-3 mb-3">
+    <div class="flex items-center justify-between gap-2 mb-2.5">
       <div>
-        <div id="hudDate" class="font-pixel text-[10px] text-amber-300">BLN 1 • HARI 1 (SEN)</div>
-        <div id="hudWeather" class="text-base text-slate-300">☀️ Cerah • <span id="hudTimeSlot" class="text-emerald-300 font-bold">3/3 Slot</span></div>
+        <div id="hudDate" class="font-pixel text-[10px] text-amber-900">BLN 1 • TGL 1 (SEN)</div>
+        <div id="hudWeather" class="text-lg text-stone-700 font-bold">☀️ Cerah • <span id="hudTimeSlot" class="text-emerald-700">3/3 Slot</span></div>
       </div>
       <div class="text-right">
-        <div id="hudHousingBadge" class="inline-block bg-indigo-950 border border-indigo-500/60 px-2.5 py-0.5 rounded-lg text-sm text-indigo-200">
+        <div id="hudHousingBadge" class="inline-block bg-amber-100 border-2 border-amber-700/50 px-2.5 py-0.5 rounded-lg text-sm font-bold text-amber-950">
           Kos Gang Sempit
         </div>
-        <div id="hudToken" class="text-base font-bold text-yellow-300 mt-0.5">⚡ 35 kWh</div>
+        <div id="hudToken" class="text-base font-bold text-amber-800 mt-0.5">⚡ 35 kWh</div>
       </div>
     </div>
 
     <!-- Energy & Stress Bars -->
-    <div class="grid grid-cols-2 gap-3">
+    <div class="grid grid-cols-2 gap-3.5">
       <div>
-        <div class="flex justify-between text-sm mb-0.5">
-          <span class="text-emerald-300">⚡ Energi</span>
-          <span id="hudEnergyVal" class="font-bold">100%</span>
+        <div class="flex justify-between text-base mb-0.5 font-bold">
+          <span class="text-emerald-800">⚡ Energi</span>
+          <span id="hudEnergyVal" class="text-stone-900">100%</span>
         </div>
-        <div class="w-full h-3 bg-slate-900 rounded-full overflow-hidden border border-slate-700">
-          <div id="hudEnergyBar" class="h-full bg-emerald-400 transition-all duration-300" style="width: 100%"></div>
+        <div class="w-full h-3.5 bg-amber-100 rounded-full overflow-hidden border-2 border-amber-800/40">
+          <div id="hudEnergyBar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 100%"></div>
         </div>
       </div>
       <div>
-        <div class="flex justify-between text-sm mb-0.5">
-          <span class="text-rose-300">🧠 Stres</span>
-          <span id="hudStressVal" class="font-bold">10%</span>
+        <div class="flex justify-between text-base mb-0.5 font-bold">
+          <span class="text-rose-800">🧠 Stres</span>
+          <span id="hudStressVal" class="text-stone-900">10%</span>
         </div>
-        <div class="w-full h-3 bg-slate-900 rounded-full overflow-hidden border border-slate-700">
+        <div class="w-full h-3.5 bg-amber-100 rounded-full overflow-hidden border-2 border-amber-800/40">
           <div id="hudStressBar" class="h-full bg-rose-500 transition-all duration-300" style="width: 10%"></div>
         </div>
       </div>
     </div>
 
-    <!-- Active Status Chips (Health / Haid / Payday Countdown / Active Job) -->
-    <div id="hudStatusChips" class="flex flex-wrap gap-1.5 mt-2 text-sm"></div>
+    <!-- Status Chips -->
+    <div id="hudStatusChips" class="flex flex-wrap gap-1.5 mt-2.5 text-sm font-bold"></div>
   </header>
 
-  <!-- ==================== 2. MAIN ROOM CANVAS & DIALOG BUBBLE ==================== -->
+  <!-- ==================== 2. COZY 16-BIT ROOM CANVAS & DIALOGUE BOX ==================== -->
   <main class="flex-1 flex flex-col justify-center gap-3 my-1">
-    <div class="pixel-box p-2 relative overflow-hidden">
-      <div id="canvasWrapper" class="w-full aspect-[16/11] rounded-lg overflow-hidden bg-[#1e1b29] relative">
+    <div class="cozy-panel p-2.5 relative overflow-hidden">
+      <div id="canvasWrapper" class="w-full aspect-[16/11] rounded-xl overflow-hidden bg-[#f5e6c8] border-2 border-amber-900/30 relative">
         <canvas id="roomCanvas" class="w-full h-full block"></canvas>
-        <!-- Subtle top-left career pill inside room frame -->
-        <div id="roomJobTag" class="absolute top-2 left-2 bg-black/70 backdrop-blur-sm border border-white/15 px-2.5 py-1 rounded-lg text-sm text-amber-200">
-          Status: Jobseeker
+        <!-- Job status pill -->
+        <div id="roomJobTag" class="absolute top-2 left-2 bg-amber-50/95 border-2 border-amber-800/60 px-2.5 py-0.5 rounded-lg text-sm font-bold text-amber-950 shadow">
+          🎓 Jobseeker
         </div>
-        <!-- Wardrobe quick indicator -->
-        <button onclick="openActionSheet('wardrobe')" class="absolute top-2 right-2 bg-black/75 active:scale-95 border border-white/20 px-2.5 py-1 rounded-lg text-sm text-sky-200">
+        <!-- Wardrobe quick button -->
+        <button onclick="openActionSheet('wardrobe')" class="absolute top-2 right-2 bg-sky-100 hover:bg-sky-200 active:scale-95 border-2 border-sky-700 px-2.5 py-0.5 rounded-lg text-sm font-bold text-sky-950 shadow">
           👕 Lemari
         </button>
       </div>
     </div>
 
-    <!-- Single Clean Speech Bubble (Latest Event) -->
-    <div class="pixel-box px-4 py-3 flex items-start gap-3">
+    <!-- Single Clean RPG Dialogue Box -->
+    <div class="cozy-panel px-4 py-3 flex items-start gap-3">
       <div id="speechIcon" class="text-2xl mt-0.5">💬</div>
       <div class="flex-1 min-w-0">
-        <div id="speechTitle" class="font-pixel text-[9px] text-amber-300 mb-1">CATATAN TERAKHIR</div>
-        <p id="speechText" class="text-lg text-slate-100 leading-snug">
-          Selamat datang di kota rantau! Cek HP untuk cari lowongan atau atur belanja kosmu.
+        <div id="speechTitle" class="font-pixel text-[9px] text-amber-800 mb-1">CATATAN HARI INI</div>
+        <p id="speechText" class="text-lg text-stone-800 leading-snug">
+          Selamat datang di kota rantau! Buka HP untuk cek lowongan atau atur belanja kosmu.
         </p>
       </div>
     </div>
@@ -158,149 +172,172 @@
 
   <!-- ==================== 3. SPACIOUS 3-BUTTON MOBILE BOTTOM DOCK ==================== -->
   <nav class="grid grid-cols-3 gap-3 mt-3 pt-1">
-    <button onclick="openActionSheet('kos')" class="pixel-btn bg-amber-700 hover:bg-amber-600 border-2 border-amber-400/60 py-3.5 px-2 flex flex-col items-center justify-center gap-1">
+    <button onclick="openActionSheet('kos')" class="pixel-btn bg-amber-500 hover:bg-amber-400 border-2 border-amber-900 py-3.5 px-2 flex flex-col items-center justify-center gap-1">
       <span class="text-2xl">🛏️</span>
-      <span class="font-pixel text-[9px] text-white tracking-tight">KOS & HIDUP</span>
+      <span class="font-pixel text-[9px] text-amber-950 tracking-tight">KOS & DAPUR</span>
     </button>
 
-    <button onclick="openActionSheet('kerja')" class="pixel-btn bg-emerald-700 hover:bg-emerald-600 border-2 border-emerald-400/60 py-3.5 px-2 flex flex-col items-center justify-center gap-1">
+    <button onclick="openActionSheet('kerja')" class="pixel-btn bg-emerald-500 hover:bg-emerald-400 border-2 border-emerald-950 py-3.5 px-2 flex flex-col items-center justify-center gap-1">
       <span class="text-2xl">💼</span>
-      <span class="font-pixel text-[9px] text-white tracking-tight">KERJA & LOMBA</span>
+      <span class="font-pixel text-[9px] text-emerald-950 tracking-tight">KERJA & LOMBA</span>
     </button>
 
-    <button onclick="openPhone()" class="pixel-btn relative bg-sky-700 hover:bg-sky-600 border-2 border-sky-300/70 py-3.5 px-2 flex flex-col items-center justify-center gap-1">
-      <span id="phoneUnreadBadge" class="hidden badge-pulse absolute -top-2 -right-1 bg-rose-600 border-2 border-white text-white font-pixel text-[9px] px-2 py-0.5 rounded-full">
+    <button onclick="openPhone()" class="pixel-btn relative bg-sky-500 hover:bg-sky-400 border-2 border-sky-950 py-3.5 px-2 flex flex-col items-center justify-center gap-1">
+      <span id="phoneUnreadBadge" class="hidden badge-pulse absolute -top-2.5 -right-1 bg-rose-600 border-2 border-white text-white font-pixel text-[9px] px-2 py-0.5 rounded-full shadow">
         1
       </span>
       <span class="text-2xl">📱</span>
-      <span class="font-pixel text-[9px] text-white tracking-tight">BUKA HP</span>
+      <span class="font-pixel text-[9px] text-sky-950 tracking-tight">BUKA HP</span>
     </button>
   </nav>
 
-  <!-- ==================== 4. CHARACTER & INITIAL KOS SETUP MODAL ==================== -->
-  <div id="setupModal" class="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4 overflow-y-auto">
-    <div class="pixel-box w-full max-w-md p-5 my-auto space-y-4">
-      <div class="text-center">
-        <div class="font-pixel text-xs text-amber-300 mb-1">DESAIN SURVIVAL 16-BIT</div>
-        <h1 class="font-pixel text-sm text-white">ANAK RANTAU EDITION</h1>
-        <p class="text-slate-300 text-lg mt-1">Modal awal dari kampung: <span class="text-emerald-400 font-bold">Rp 2.500.000</span></p>
+  <!-- ==================== 4. BRIGHT CHARACTER & INITIAL KOS SETUP MODAL ==================== -->
+  <div id="setupModal" class="fixed inset-0 z-50 bg-amber-950/75 backdrop-blur-sm flex items-center justify-center p-3.5 overflow-y-auto">
+    <div class="cozy-panel w-full max-w-md p-4 my-auto space-y-3.5">
+      <div class="text-center border-b-2 border-amber-800/20 pb-2.5">
+        <div class="font-pixel text-[10px] text-amber-800 mb-1">DESAIN SURVIVAL 16-BIT</div>
+        <h1 class="font-pixel text-sm text-stone-900">ANAK RANTAU EDITION</h1>
+        <p class="text-stone-700 text-lg mt-1">Modal awal dari kampung: <span class="text-emerald-700 font-bold">Rp 2.500.000</span></p>
       </div>
 
-      <div>
-        <label class="block text-amber-200 mb-1">Nama Panggilan Kamu:</label>
-        <input id="setupName" type="text" maxlength="16" value="Raka" placeholder="Ketik namamu..."
-          class="w-full bg-slate-900 border-2 border-slate-600 rounded-xl px-3.5 py-2.5 text-xl text-white focus:outline-none focus:border-amber-400" />
+      <!-- Live Character Preview + Name Input -->
+      <div class="flex items-center gap-3 bg-amber-100/80 border-2 border-amber-700/40 rounded-xl p-2.5">
+        <canvas id="setupPreviewCanvas" width="64" height="64" class="w-16 h-16 rounded-lg bg-sky-200 border-2 border-amber-800 shrink-0"></canvas>
+        <div class="flex-1">
+          <label class="block text-sm font-bold text-amber-950 mb-1">Nama Panggilanmu:</label>
+          <input id="setupName" type="text" maxlength="16" value="Nadia" placeholder="Ketik namamu..."
+            class="w-full bg-white border-2 border-amber-700 rounded-xl px-3 py-1.5 text-xl font-bold text-stone-900 focus:outline-none focus:border-emerald-600" />
+        </div>
       </div>
 
+      <!-- Step 1: Gender Selection -->
       <div>
-        <label class="block text-amber-200 mb-1.5">Pilih Karakter & Gaya:</label>
+        <label class="block font-bold text-amber-950 mb-1.5">1. Pilih Karakter:</label>
         <div class="grid grid-cols-2 gap-2.5">
-          <button type="button" onclick="selectSetupGender('cowok', 'rapi')" id="btnGenCowok"
-            class="setup-gen-btn pixel-card p-3 text-left border-2 border-amber-400 bg-amber-950/40">
-            <div class="text-xl">👦 Cowok</div>
-            <div class="text-sm text-slate-300">Kemeja formal & jaket. Porsi makan lebih besar.</div>
+          <button type="button" onclick="selectSetupGender('cewek')" id="btnGenCewek"
+            class="choice-selected rounded-xl p-2.5 text-left transition-all">
+            <div class="flex justify-between items-center">
+              <span class="text-xl font-bold">👩 Cewek</span>
+              <span id="badgeGenCewek" class="bg-amber-900 text-amber-100 text-xs font-bold px-2 py-0.5 rounded">✓ DIPILIH</span>
+            </div>
+            <div class="text-xs mt-1 leading-tight">Blouse & cardigan. Ada siklus bulanan (PMS).</div>
           </button>
-          <button type="button" onclick="selectSetupGender('cewek', 'hijab')" id="btnGenCewekHijab"
-            class="setup-gen-btn pixel-card p-3 text-left border-2 border-slate-600">
-            <div class="text-xl">🧕 Cewek (Hijab)</div>
-            <div class="text-sm text-slate-300">Blouse & cardigan. Ada siklus bulanan (PMS).</div>
-          </button>
-          <button type="button" onclick="selectSetupGender('cewek', 'rambut')" id="btnGenCewekRambut"
-            class="setup-gen-btn pixel-card p-3 text-left border-2 border-slate-600 col-span-2">
-            <div class="text-xl">👩 Cewek (Non-Hijab)</div>
-            <div class="text-sm text-slate-300">Blouse formal & outer kasual. Ada siklus bulanan (PMS).</div>
+
+          <button type="button" onclick="selectSetupGender('cowok')" id="btnGenCowok"
+            class="choice-unselected rounded-xl p-2.5 text-left transition-all">
+            <div class="flex justify-between items-center">
+              <span class="text-xl font-bold">👦 Cowok</span>
+              <span id="badgeGenCowok" class="hidden bg-amber-900 text-amber-100 text-xs font-bold px-2 py-0.5 rounded">✓ DIPILIH</span>
+            </div>
+            <div class="text-xs mt-1 leading-tight">Kemeja & jaket. Kebutuhan makan lebih besar.</div>
           </button>
         </div>
       </div>
 
+      <!-- Step 2: Hair / Hijab Style -->
       <div>
-        <label class="block text-amber-200 mb-1.5">Pilih Hunian Pertama (Langsung Potong Modal):</label>
+        <label class="block font-bold text-amber-950 mb-1.5">2. Pilih Gaya Rambut / Hijab:</label>
+        <div id="hairChoiceGrid" class="grid grid-cols-2 gap-2.5"></div>
+      </div>
+
+      <!-- Step 3: Initial Housing -->
+      <div>
+        <label class="block font-bold text-amber-950 mb-1.5">3. Pilih Hunian Pertama (Potong Modal):</label>
         <div class="space-y-2">
           <button type="button" onclick="selectSetupKos('gang')" id="btnKosGang"
-            class="setup-kos-btn w-full pixel-card p-3 text-left border-2 border-amber-400 bg-amber-950/40 flex justify-between items-center">
+            class="choice-selected w-full rounded-xl p-2.5 text-left flex justify-between items-center transition-all">
             <div>
-              <div class="font-bold text-white">🏚️ Kos Gang Sempit (Rp 650rb/bln)</div>
-              <div class="text-sm text-slate-300">Panas & sempit, tapi sisa pegangan aman.</div>
+              <div class="flex items-center gap-2">
+                <span class="font-bold">🏚️ Kos Gang Sempit (Rp 650rb/bln)</span>
+                <span id="badgeKosGang" class="bg-amber-900 text-amber-100 text-xs font-bold px-1.5 py-0.5 rounded">✓ DIPILIH</span>
+              </div>
+              <div class="text-xs">Kamar sederhana, sisa uang pegangan paling aman.</div>
             </div>
-            <div class="text-right text-emerald-400 font-bold text-base">Sisa<br>Rp 1,85 Jt</div>
+            <div class="text-right text-emerald-800 font-bold text-sm shrink-0">Sisa<br>Rp 1,85 Jt</div>
           </button>
 
           <button type="button" onclick="selectSetupKos('standar')" id="btnKosStandar"
-            class="setup-kos-btn w-full pixel-card p-3 text-left border-2 border-slate-600 flex justify-between items-center">
+            class="choice-unselected w-full rounded-xl p-2.5 text-left flex justify-between items-center transition-all">
             <div>
-              <div class="font-bold text-white">🏠 Kos Standar Nyaman (Rp 1,35 Jt/bln)</div>
-              <div class="text-sm text-slate-300">Kamar mandi dalam, pegangan cukup mepet.</div>
+              <div class="flex items-center gap-2">
+                <span class="font-bold">🏠 Kos Standar Nyaman (Rp 1,35 Jt/bln)</span>
+                <span id="badgeKosStandar" class="hidden bg-amber-900 text-amber-100 text-xs font-bold px-1.5 py-0.5 rounded">✓ DIPILIH</span>
+              </div>
+              <div class="text-xs">Kamar mandi dalam, uang pegangan cukup mepet.</div>
             </div>
-            <div class="text-right text-amber-300 font-bold text-base">Sisa<br>Rp 1,15 Jt</div>
+            <div class="text-right text-amber-800 font-bold text-sm shrink-0">Sisa<br>Rp 1,15 Jt</div>
           </button>
 
           <button type="button" onclick="selectSetupKos('eksklusif')" id="btnKosEksklusif"
-            class="setup-kos-btn w-full pixel-card p-3 text-left border-2 border-slate-600 flex justify-between items-center">
+            class="choice-unselected w-full rounded-xl p-2.5 text-left flex justify-between items-center transition-all">
             <div>
-              <div class="font-bold text-white">🏢 Kos Eksklusif AC (Rp 2,1 Jt/bln)</div>
-              <div class="text-sm text-rose-300">Hardcore! Sisa pegangan tipis banget.</div>
+              <div class="flex items-center gap-2">
+                <span class="font-bold">🏢 Kos Eksklusif AC (Rp 2,1 Jt/bln)</span>
+                <span id="badgeKosEksklusif" class="hidden bg-amber-900 text-amber-100 text-xs font-bold px-1.5 py-0.5 rounded">✓ DIPILIH</span>
+              </div>
+              <div class="text-xs text-rose-700">Hardcore! Sisa pegangan tipis banget.</div>
             </div>
-            <div class="text-right text-rose-400 font-bold text-base">Sisa<br>Rp 400rb</div>
+            <div class="text-right text-rose-700 font-bold text-sm shrink-0">Sisa<br>Rp 400rb</div>
           </button>
         </div>
       </div>
 
-      <button onclick="startNewGame()" class="pixel-btn w-full bg-emerald-600 hover:bg-emerald-500 border-2 border-emerald-300 py-3.5 font-pixel text-xs text-white">
+      <button onclick="startNewGame()" class="pixel-btn w-full bg-emerald-500 hover:bg-emerald-400 border-2 border-emerald-950 py-3 font-pixel text-xs text-emerald-950">
         MULAI MERANTAU 🚀
       </button>
     </div>
   </div>
 
   <!-- ==================== 5. BOTTOM SHEET MODAL (KOS / KERJA / WARDROBE / SUPERMARKET) ==================== -->
-  <div id="actionSheet" class="hidden fixed inset-0 z-40 bg-black/80 flex flex-col justify-end">
-    <div class="pixel-box w-full max-w-lg mx-auto rounded-b-none rounded-t-2xl max-h-[85vh] flex flex-col">
-      <div class="flex items-center justify-between px-4 py-3.5 border-b-2 border-slate-700">
-        <h2 id="sheetTitle" class="font-pixel text-xs text-amber-300">AKTIVITAS KOS</h2>
-        <button onclick="closeActionSheet()" class="bg-rose-600 text-white px-3 py-1 rounded-lg font-pixel text-[10px]">TUTUP ✕</button>
+  <div id="actionSheet" class="hidden fixed inset-0 z-40 bg-stone-900/60 backdrop-blur-xs flex flex-col justify-end">
+    <div class="cozy-panel w-full max-w-lg mx-auto rounded-b-none rounded-t-2xl max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between px-4 py-3 border-b-2 border-amber-800/30 bg-amber-100/70 rounded-t-xl">
+        <h2 id="sheetTitle" class="font-pixel text-[10px] text-amber-950">AKTIVITAS KOS</h2>
+        <button onclick="closeActionSheet()" class="bg-rose-500 border-2 border-rose-900 text-white px-3 py-1 rounded-lg font-pixel text-[9px]">TUTUP ✕</button>
       </div>
       <div id="sheetBody" class="p-4 overflow-y-auto space-y-3"></div>
     </div>
   </div>
 
-  <!-- ==================== 6. FULLSCREEN SMARTPHONE OVERLAY ("RANTAU-OS 16") ==================== -->
-  <div id="phoneOverlay" class="hidden fixed inset-0 z-40 bg-black/90 flex items-center justify-center p-2 sm:p-4">
-    <div class="w-full max-w-md h-[92vh] bg-[#111522] border-4 border-slate-600 rounded-[28px] shadow-2xl flex flex-col overflow-hidden">
-      <!-- Phone Status Bar -->
-      <div class="bg-[#0b0e17] px-5 py-2 flex items-center justify-between text-sm text-slate-300 border-b border-slate-800">
-        <span class="font-pixel text-[9px] text-sky-400">RANTAU-OS 16</span>
-        <span id="phoneClock">H1 • 5G 🔋92%</span>
+  <!-- ==================== 6. BRIGHT FULLSCREEN SMARTPHONE ("RANTAU-OS 16") ==================== -->
+  <div id="phoneOverlay" class="hidden fixed inset-0 z-40 bg-stone-900/65 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-4">
+    <div class="w-full max-w-md h-[92vh] bg-[#f8fafc] border-4 border-stone-800 rounded-[28px] shadow-2xl flex flex-col overflow-hidden">
+      <!-- Phone Top Status Bar -->
+      <div class="bg-sky-600 px-5 py-2.5 flex items-center justify-between text-sm text-white font-bold">
+        <span class="font-pixel text-[9px]">RANTAU-OS 16</span>
+        <span id="phoneClock">H1 • 5G 🔋94%</span>
       </div>
 
-      <!-- Phone Dynamic Screen Content -->
-      <div id="phoneScreen" class="flex-1 overflow-y-auto p-4 space-y-4"></div>
+      <!-- Phone Screen Body -->
+      <div id="phoneScreen" class="flex-1 overflow-y-auto p-4 space-y-3.5 bg-gradient-to-b from-sky-50 to-amber-50/60"></div>
 
-      <!-- Phone Navigation Bar -->
-      <div class="bg-[#0b0e17] px-4 py-2.5 border-t border-slate-800 grid grid-cols-2 gap-3">
-        <button onclick="renderPhoneHome()" class="pixel-btn bg-slate-800 border border-slate-600 py-2.5 text-center font-pixel text-[9px] text-sky-300">
+      <!-- Phone Bottom Navigation -->
+      <div class="bg-white px-4 py-2.5 border-t-2 border-slate-200 grid grid-cols-2 gap-3">
+        <button onclick="renderPhoneHome()" class="pixel-btn bg-amber-400 border-2 border-amber-800 py-2.5 text-center font-pixel text-[9px] text-amber-950">
           ⌂ HOME HP
         </button>
-        <button onclick="closePhone()" class="pixel-btn bg-rose-800 border border-rose-500 py-2.5 text-center font-pixel text-[9px] text-white">
+        <button onclick="closePhone()" class="pixel-btn bg-rose-500 border-2 border-rose-900 py-2.5 text-center font-pixel text-[9px] text-white">
           ✕ TUTUP HP
         </button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== 7. DYNAMIC DESIGN MINI-GAME MODAL (3-5 NON-REPEATING QUESTIONS) ==================== -->
-  <div id="miniGameModal" class="hidden fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4">
-    <div class="pixel-box w-full max-w-md p-5 space-y-4">
-      <div class="flex justify-between items-center border-b border-slate-700 pb-2.5">
-        <span id="mgTitle" class="font-pixel text-[10px] text-amber-300">TANTANGAN DESAIN</span>
-        <span id="mgProgress" class="bg-indigo-900 px-2.5 py-0.5 rounded-lg text-sm font-bold text-indigo-200">Soal 1/4</span>
+  <!-- ==================== 7. DYNAMIC DESIGN MINI-GAME MODAL (3-5 QUESTIONS) ==================== -->
+  <div id="miniGameModal" class="hidden fixed inset-0 z-50 bg-stone-900/75 flex items-center justify-center p-4">
+    <div class="cozy-panel w-full max-w-md p-5 space-y-4">
+      <div class="flex justify-between items-center border-b-2 border-amber-800/20 pb-2.5">
+        <span id="mgTitle" class="font-pixel text-[9px] text-amber-900">TANTANGAN DESAIN</span>
+        <span id="mgProgress" class="bg-amber-200 border border-amber-700 px-2.5 py-0.5 rounded-lg text-sm font-bold text-amber-950">Soal 1/4</span>
       </div>
-      <div id="mgVisualBox" class="bg-slate-900/90 border border-slate-700 rounded-xl p-4 text-center"></div>
-      <p id="mgQuestion" class="text-xl text-white font-bold leading-snug"></p>
+      <div id="mgVisualBox" class="bg-white border-2 border-amber-700/40 rounded-xl p-4 text-center"></div>
+      <p id="mgQuestion" class="text-xl text-stone-900 font-bold leading-snug"></p>
       <div id="mgOptions" class="space-y-2.5"></div>
     </div>
   </div>
 
-  <!-- ==================== 8. CUSTOM TOAST / NOTIFICATION BANNER ==================== -->
-  <div id="toastBanner" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md bg-slate-900 border-2 border-amber-400 text-white px-4 py-3 rounded-xl shadow-2xl text-lg flex items-center gap-3">
+  <!-- ==================== 8. CUSTOM TOAST BANNER ==================== -->
+  <div id="toastBanner" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md bg-amber-100 border-3 border-amber-800 text-stone-900 px-4 py-3 rounded-xl shadow-xl text-lg font-bold flex items-center gap-3">
     <span id="toastIcon" class="text-2xl">🔔</span>
     <span id="toastMsg" class="flex-1 leading-snug">Notifikasi</span>
   </div>
@@ -313,25 +350,25 @@
     const WEATHERS = [
       { id: 'cerah', label: '☀️ Cerah', rain: false },
       { id: 'berawan', label: '⛅ Berawan', rain: false },
-      { id: 'panas', label: '🥵 Terik', rain: false },
+      { id: 'panas', label: '🌤️ Hangat Terik', rain: false },
       { id: 'hujan', label: '🌧️ Hujan Deras', rain: true }
     ];
 
     const HOUSING_CATALOG = {
-      gang: { id: 'gang', name: 'Kos Gang Sempit', rent: 650000, isOwned: false, hasPLN: false, acIncluded: false, commuteEnergy: 12, stressMod: 3, desc: 'Kamar sempit tembok kusam, kamar mandi luar.' },
+      gang: { id: 'gang', name: 'Kos Gang Sempit', rent: 650000, isOwned: false, hasPLN: false, acIncluded: false, commuteEnergy: 12, stressMod: 3, desc: 'Kamar sederhana, kamar mandi luar.' },
       standar: { id: 'standar', name: 'Kos Standar Nyaman', rent: 1350000, isOwned: false, hasPLN: false, acIncluded: false, commuteEnergy: 9, stressMod: 0, desc: 'Lantai keramik bersih, kamar mandi dalam.' },
-      eksklusif: { id: 'eksklusif', name: 'Kos Eksklusif AC', rent: 2100000, isOwned: false, hasPLN: false, acIncluded: true, commuteEnergy: 6, stressMod: -4, desc: 'AC dingin, akses strategis dekat pusat kota.' },
+      eksklusif: { id: 'eksklusif', name: 'Kos Eksklusif AC', rent: 2100000, isOwned: false, hasPLN: false, acIncluded: true, commuteEnergy: 6, stressMod: -4, desc: 'AC dingin, lokasi strategis dekat pusat kota.' },
       apartemen: { id: 'apartemen', name: 'Apartemen Studio', rent: 3800000, isOwned: false, hasPLN: true, acIncluded: true, commuteEnergy: 4, stressMod: -7, desc: 'Studio luas ber-AC, listrik pascabayar (tanpa token).' },
       rumah: { id: 'rumah', name: 'Rumah Studio Pribadi', price: 150000000, rent: 0, isOwned: true, hasPLN: true, acIncluded: true, commuteEnergy: 3, stressMod: -10, desc: 'Milik sendiri! Bebas sewa bulanan & siap buka studio.' }
     };
 
     const DEVICES = [
-      { id: 'kentang', name: 'Lptp Warisan Kuliah', tier: 1, price: 0, portable: true, powerDrain: 1, bonusScore: 0, desc: 'Sering nge-lag, kipas bunyi kayak helikopter.' },
-      { id: 'kantoran', name: 'Lptp Kantoran Bekas', tier: 2, price: 3200000, portable: true, powerDrain: 1, bonusScore: 5, desc: 'Badak tahan banting, layar lumayan.' },
-      { id: 'ultrabook', name: 'Lptp Desain Tipis 100% sRGB', tier: 3, price: 6500000, portable: true, powerDrain: 1, bonusScore: 12, desc: 'Warna akurat, ringan dibawa WFA ke kafe.' },
-      { id: 'geming', name: 'Lptp Geming RGB', tier: 4, price: 11500000, portable: true, powerDrain: 3, bonusScore: 18, desc: 'Kencang buat Motion & 3D, tapi boros listrik kos.' },
-      { id: 'pearbook', name: 'PearBook Pro M-Chip', tier: 5, price: 16000000, portable: true, powerDrain: 1, bonusScore: 22, desc: 'Baterai super awet, tetap bisa kerja walau mati lampu!' },
-      { id: 'rakitpc', name: 'Rakit PC Sultan RTX', tier: 6, price: 18500000, portable: false, powerDrain: 3, bonusScore: 30, desc: 'Performa monster! Wajib punya meja luas. Gaji/Gigs +35%.' }
+      { id: 'kentang', name: 'Lptp Warisan Kuliah', tier: 1, price: 0, portable: true, bonusScore: 0, desc: 'Sering nge-lag, kipas bunyi berisik.' },
+      { id: 'kantoran', name: 'Lptp Kantoran Bekas', tier: 2, price: 3200000, portable: true, bonusScore: 5, desc: 'Badak tahan banting, layar lumayan.' },
+      { id: 'ultrabook', name: 'Lptp Desain Tipis 100% sRGB', tier: 3, price: 6500000, portable: true, bonusScore: 12, desc: 'Warna akurat, ringan dibawa WFA ke kafe.' },
+      { id: 'geming', name: 'Lptp Geming RGB', tier: 4, price: 11500000, portable: true, bonusScore: 18, desc: 'Kencang buat Motion & 3D, tapi boros listrik kos.' },
+      { id: 'pearbook', name: 'PearBook Pro M-Chip', tier: 5, price: 16000000, portable: true, bonusScore: 22, desc: 'Baterai super awet, tetap bisa kerja walau mati lampu!' },
+      { id: 'rakitpc', name: 'Rakit PC Sultan RTX', tier: 6, price: 18500000, portable: false, bonusScore: 30, desc: 'Performa monster! Wajib meja kerja luas.' }
     ];
 
     const PERIPHERALS = [
@@ -343,7 +380,7 @@
 
     const FURNITURE_COOK = [
       { id: 'mejaluas', type: 'desk', name: 'Meja Kerja Minimalis Luas', price: 650000, desc: 'Muat Dual Monitor & Rakit PC Sultan.' },
-      { id: 'kursiergo', type: 'chair', name: 'Kursi Ergonomis / Gaming', price: 1450000, desc: 'Punggung aman! Menghemat 25% energi saat kerja.' },
+      { id: 'kursiergo', type: 'chair', name: 'Kursi Ergonomis / Gaming', price: 1450000, desc: 'Punggung aman! Menghemat energi saat kerja.' },
       { id: 'springbed', type: 'bed', level: 2, name: 'Kasur Springbed Single Kayu', price: 1200000, desc: 'Tidur memulihkan energi hingga 90%.' },
       { id: 'queenbed', type: 'bed', level: 3, name: 'Kasur Queen Estetik + Bedcover', price: 2500000, desc: 'Tidur pulas 100% energi & kurangi stres!' },
       { id: 'kipas', type: 'cool', level: 1, name: 'Kipas Angin Berdiri', price: 240000, desc: 'Mengurangi gerah di kos murah.' },
@@ -354,18 +391,18 @@
     ];
 
     const VEHICLES = [
-      { id: 'krl', name: 'Jalan Kaki & KRL / TransKota', price: 0, commuteCost: 8000, energySave: 0, safeRain: false, desc: 'Murah meriah, tapi rawan telat & kehujanan.' },
-      { id: 'bebek', name: 'Motor Bebek Second Lawas', price: 3800000, commuteCost: 6000, energySave: 3, safeRain: false, desc: 'Lebih cepat dari KRL, butuh jas hujan saat hujan.' },
-      { id: 'matic2nd', name: 'Motor Matic Second Mulus', price: 6800000, commuteCost: 5000, energySave: 5, safeRain: false, desc: 'Lincah selap-selip kemacetan kota.' },
-      { id: 'maticnew', name: 'Motor Matic Baru Dealer', price: 17500000, commuteCost: 4000, energySave: 7, safeRain: false, desc: 'Super irit, nyaman, & naikin reputasi!' }
+      { id: 'krl', name: 'Jalan Kaki & KRL / TransKota', price: 0, commuteCost: 8000, energySave: 0, desc: 'Murah meriah, tapi rawan telat & kehujanan.' },
+      { id: 'bebek', name: 'Motor Bebek Second Lawas', price: 3800000, commuteCost: 6000, energySave: 3, desc: 'Lebih cepat dari KRL, butuh jas hujan saat hujan.' },
+      { id: 'matic2nd', name: 'Motor Matic Second Mulus', price: 6800000, commuteCost: 5000, energySave: 5, desc: 'Lincah selap-selip kemacetan kota.' },
+      { id: 'maticnew', name: 'Motor Matic Baru Dealer', price: 17500000, commuteCost: 4000, energySave: 7, desc: 'Super irit, nyaman, & naikin reputasi!' }
     ];
 
     const SUBSCRIPTIONS = [
       { id: 'spotipie', name: 'Spotipie Premium', price: 55000, desc: 'Kerja ditemani musik tanpa iklan (-3 Stres/shift).' },
-      { id: 'metube', name: 'MeTube No-Ads', price: 69000, desc: 'Belajar & kursus lebih cepat paham (+25% progres).' },
+      { id: 'metube', name: 'MeTube No-Ads', price: 69000, desc: 'Belajar & kursus lebih cepat paham (+2x progres).' },
       { id: 'kanpa', name: 'Kanpa Pro', price: 95000, desc: 'Template cepat buat kerjaan instansi & medsos.' },
       { id: 'sigma', name: 'Sigma UI Pro', price: 180000, desc: 'Wajib untuk kursus & loker UI/UX Designer.' },
-      { id: 'netplik', name: 'Netplik HD', price: 120000, desc: 'Hiburan akhir pekan di kos (-15 Stres saat santai).' },
+      { id: 'netplik', name: 'Netplik HD', price: 120000, desc: 'Hiburan akhir pekan di kos (-10 Stres ekstra saat santai).' },
       { id: 'adobee', name: 'Adobee Creative Cloud Ori', price: 320000, desc: 'Wajib untuk beberapa perusahaan internasional!' }
     ];
 
@@ -380,7 +417,7 @@
     const JOBS_LIST = [
       { id: 'magang_kampus', portal: 'MagangKuy', title: 'Magang Desain Instansi/Kampus', salary: 1250000, dress: 'formal', reqDevice: 1, reqCourse: null, reqCert: false, reqAdobee: false, reqEnglish: false, isIntl: false, stress: 13, energy: 26, desc: 'Bikin sertifikat, spanduk, & dokumentasi acara. Gaji cair tiap tanggal gajian.' },
       { id: 'magang_agensi', portal: 'Glitz', title: 'Intern Graphic Designer Agency', salary: 1500000, dress: 'agency', reqDevice: 2, reqCourse: null, reqCert: false, reqAdobee: false, reqEnglish: false, isIntl: false, stress: 17, energy: 28, desc: 'Konten medsos & rebranding klien. Gaya bebas pakai jaket/cardigan.' },
-      { id: 'korporat_staff', portal: 'JobGang', title: 'In-House Graphic Designer (Korporat)', salary: 3600000, dress: 'formal', reqDevice: 2, reqCourse: null, reqCert: true, reqAdobee: false, reqEnglish: false, isIntl: false, stress: 16, energy: 28, desc: 'Wajib kemeja/blouse formal rapi tiap hari & sertifikat BNSP.' },
+      { id: 'korporat_staff', portal: 'JobGang', title: 'In-House Graphic Designer (Korporat)', salary: 3600000, dress: 'formal', reqDevice: 2, reqCourse: null, reqCert: true, reqAdobee: false, reqEnglish: false, isIntl: false, stress: 16, energy: 28, desc: 'Wajib baju formal rapi tiap hari & sertifikat BNSP.' },
       { id: 'uiux_startup', portal: 'Glitz', title: 'Junior UI/UX Product Designer', salary: 5200000, dress: 'agency', reqDevice: 3, reqCourse: 'uiux', reqCert: false, reqAdobee: false, reqEnglish: false, isIntl: false, stress: 18, energy: 28, desc: 'Desain aplikasi mobile startup. Wajib lulus kursus UI/UX.' },
       { id: 'motion_studio', portal: 'LinkUp', title: 'Motion & Video Creative Specialist', salary: 6400000, dress: 'agency', reqDevice: 3, reqCourse: 'motion', reqCert: false, reqAdobee: false, reqEnglish: false, isIntl: false, stress: 19, energy: 30, desc: 'Produksi video kampanye & motion ads.' },
       { id: 'remote_intl_brand', portal: 'LinkUp', title: 'Remote Brand Designer (SG/AU)', salary: 11500000, dress: 'casual', reqDevice: 3, reqCourse: 'english', reqCert: false, reqAdobee: true, reqEnglish: true, isIntl: true, stress: 18, energy: 26, desc: 'WFH klien luar negeri! Wajib English & Adobee Creative Cloud Ori.' },
@@ -388,18 +425,151 @@
     ];
 
     /* ============================================================================
-       GAME STATE & SAVE/LOAD
+       SETUP SCREEN STATE & CLEAR SELECTION UI
     ============================================================================ */
-    const SAVE_KEY = 'desain_survival_rantau_v3';
-    let setupChoice = { gender: 'cowok', hair: 'rapi', kos: 'gang' };
+    const SAVE_KEY = 'desain_survival_rantau_v4_bright';
+    let setupChoice = { gender: 'cewek', hair: 'hijab', kos: 'gang' };
     let state = null;
 
-    function createInitialState(name, gender, hair, kosId) {
+    function renderSetupHairOptions() {
+      const grid = document.getElementById('hairChoiceGrid');
+      if (!grid) return;
+      const options = setupChoice.gender === 'cewek'
+        ? [
+            { id: 'hijab', label: '🧕 Berhijab', desc: 'Tampilan hijab rapi & sopan' },
+            { id: 'panjang', label: '👩 Rambut Panjang', desc: 'Gaya kasual & modern' }
+          ]
+        : [
+            { id: 'rapi', label: '💇‍♂️ Rambut Rapi', desc: 'Potongan pendek bersih' },
+            { id: 'gondrong', label: '🎸 Gondrong Kreatif', desc: 'Gaya anak desain agensi' }
+          ];
+
+      if (!options.some(o => o.id === setupChoice.hair)) {
+        setupChoice.hair = options[0].id;
+      }
+
+      grid.innerHTML = options.map(opt => {
+        const isSelected = setupChoice.hair === opt.id;
+        return `
+          <button type="button" onclick="selectSetupHair('${opt.id}')"
+            class="${isSelected ? 'choice-selected' : 'choice-unselected'} rounded-xl p-2.5 text-left transition-all">
+            <div class="flex justify-between items-center gap-1">
+              <span class="font-bold text-base">${opt.label}</span>
+              ${isSelected ? '<span class="bg-amber-900 text-amber-100 text-[11px] font-bold px-1.5 py-0.5 rounded">✓ DIPILIH</span>' : ''}
+            </div>
+            <div class="text-xs mt-0.5">${opt.desc}</div>
+          </button>
+        `;
+      }).join('');
+      drawSetupPreview();
+    }
+
+    function selectSetupGender(gender) {
+      setupChoice.gender = gender;
+      const btnCewek = document.getElementById('btnGenCewek');
+      const btnCowok = document.getElementById('btnGenCowok');
+      const badgeCewek = document.getElementById('badgeGenCewek');
+      const badgeCowok = document.getElementById('badgeGenCowok');
+
+      if (gender === 'cewek') {
+        btnCewek.className = 'choice-selected rounded-xl p-2.5 text-left transition-all';
+        btnCowok.className = 'choice-unselected rounded-xl p-2.5 text-left transition-all';
+        badgeCewek.classList.remove('hidden');
+        badgeCowok.classList.add('hidden');
+      } else {
+        btnCowok.className = 'choice-selected rounded-xl p-2.5 text-left transition-all';
+        btnCewek.className = 'choice-unselected rounded-xl p-2.5 text-left transition-all';
+        badgeCowok.classList.remove('hidden');
+        badgeCewek.classList.add('hidden');
+      }
+      renderSetupHairOptions();
+    }
+
+    function selectSetupHair(hairId) {
+      setupChoice.hair = hairId;
+      renderSetupHairOptions();
+    }
+
+    function selectSetupKos(kosId) {
+      setupChoice.kos = kosId;
+      ['gang', 'standar', 'eksklusif'].forEach(id => {
+        const cap = id.charAt(0).toUpperCase() + id.slice(1);
+        const btn = document.getElementById('btnKos' + cap);
+        const badge = document.getElementById('badgeKos' + cap);
+        if (id === kosId) {
+          btn.className = 'choice-selected w-full rounded-xl p-2.5 text-left flex justify-between items-center transition-all';
+          badge.classList.remove('hidden');
+        } else {
+          btn.className = 'choice-unselected w-full rounded-xl p-2.5 text-left flex justify-between items-center transition-all';
+          badge.classList.add('hidden');
+        }
+      });
+    }
+
+    function drawSetupPreview() {
+      const c = document.getElementById('setupPreviewCanvas');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, 64, 64);
+      // Warm daylight background
+      ctx.fillStyle = '#bae6fd';
+      ctx.fillRect(0, 0, 64, 48);
+      ctx.fillStyle = '#86efac';
+      ctx.fillRect(0, 48, 64, 16);
+
+      // Head
+      ctx.fillStyle = '#fed7aa';
+      ctx.fillRect(22, 12, 20, 20);
+      // Eyes
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(26, 20, 3, 3);
+      ctx.fillRect(35, 20, 3, 3);
+
+      // Hair / Hijab
+      if (setupChoice.gender === 'cewek' && setupChoice.hair === 'hijab') {
+        ctx.fillStyle = '#db2777';
+        ctx.fillRect(19, 9, 26, 26);
+        ctx.fillStyle = '#fed7aa';
+        ctx.fillRect(23, 14, 18, 16);
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(26, 20, 3, 3);
+        ctx.fillRect(35, 20, 3, 3);
+      } else if (setupChoice.gender === 'cewek') {
+        ctx.fillStyle = '#292524';
+        ctx.fillRect(19, 9, 26, 8);
+        ctx.fillRect(19, 15, 4, 22);
+        ctx.fillRect(41, 15, 4, 22);
+      } else if (setupChoice.hair === 'gondrong') {
+        ctx.fillStyle = '#292524';
+        ctx.fillRect(20, 9, 24, 8);
+        ctx.fillRect(20, 15, 3, 16);
+        ctx.fillRect(41, 15, 3, 16);
+      } else {
+        ctx.fillStyle = '#292524';
+        ctx.fillRect(20, 9, 24, 7);
+      }
+
+      // Shirt
+      ctx.fillStyle = setupChoice.gender === 'cewek' ? '#f59e0b' : '#0284c7';
+      ctx.fillRect(19, 34, 26, 20);
+      // Pants
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(21, 54, 9, 10);
+      ctx.fillRect(34, 54, 9, 10);
+    }
+
+    /* ============================================================================
+       INITIAL STATE & PERSONALIZED MESSAGES (USING PLAYER NAME, NO "BRO/SIS")
+    ============================================================================ */
+    function createInitialState(rawName, gender, hair, kosId) {
+      const playerName = rawName.trim() || (gender === 'cewek' ? 'Nadia' : 'Raka');
       const initialKos = HOUSING_CATALOG[kosId];
       const startBalance = 2500000 - initialKos.rent;
+      const friendName = gender === 'cewek' ? 'Rani (Teman Kuliah)' : 'Dimas (Teman Kuliah)';
+
       return {
         started: true,
-        name: name.trim() || 'Raka',
+        name: playerName,
         gender,
         hair,
         day: 1,
@@ -408,9 +578,8 @@
         balance: startBalance,
         loan: 0,
         energy: 100,
-        stress: 12,
-        health: 100,
-        sick: null, // 'masuk_angin' | 'maag' | null
+        stress: 10,
+        sick: null,
         reputation: 10,
         kwh: 35,
         housing: kosId,
@@ -418,10 +587,8 @@
         paydayIn: 30,
         unpaidWorkDays: 0,
         job: null,
-        // Cycle tracking for female character
         cycleDay: 1,
         isPeriod: false,
-        // Wardrobe: formal, agency, casual
         wardrobe: {
           formalClean: 1,
           formalDirty: 0,
@@ -429,20 +596,18 @@
           agencyDirty: 0,
           casualClean: 3,
           casualDirty: 0,
-          currentOutfit: 'casual', // 'casual' | 'formal' | 'agency'
+          currentOutfit: 'casual',
           hasRaincoat: false
         },
-        // Hardware, Furniture, Cooking, Vehicle
         device: 'kentang',
         peripherals: [],
         desk: 'lipat',
         chair: 'plastik',
         bedLevel: 1,
         coolLevel: initialKos.acIncluded ? 2 : 0,
-        cookingGear: [], // 'panci', 'ricecooker', 'kompor'
+        cookingGear: [],
         vehicle: 'krl',
         subs: [],
-        // Supermarket pantry inventory
         pantry: {
           mie: 2,
           telur: 2,
@@ -452,33 +617,28 @@
           obat: 0,
           pembalut: gender === 'cewek' ? 2 : 0
         },
-        // Courses, Certification, Portfolio
-        courseProgress: {}, // { uiux: 2 }
+        courseProgress: {},
         completedCourses: [],
         hasCert: false,
         portfolio: [
           { id: 'p_init', title: 'Poster Tugas Akhir Kuliah', tag: 'basic' }
         ],
         curatedPortfolio: ['p_init'],
-        // Competitions & Freelance
         availableComps: [],
         usedCompSignatures: [],
-        pendingComps: [], // { id, title, isIntl, usd, rewardIdr, daysLeft }
+        pendingComps: [],
         microstokBalance: 0,
-        // Investments (Tunas)
         tunas: {
           pasarUang: 0,
           saham: 0,
-          pendingWithdrawals: [] // { amount, daysLeft }
+          pendingWithdrawals: []
         },
-        // Trophies
         trophies: [],
-        // Bank Transactions
         transactions: [
           { day: 1, desc: 'Tabungan Awal dari Kampung', amount: 2500000 },
           { day: 1, desc: `Bayar Awal ${initialKos.name}`, amount: -initialKos.rent }
         ],
-        // WhatsUp Chats (sorted dynamically by lastUpdated timestamp)
+        // Personalized WhatsUp chats calling the player by their chosen name!
         chats: [
           {
             id: 'ibu',
@@ -487,24 +647,24 @@
             unread: true,
             updatedAt: 2,
             messages: [
-              { from: 'them', text: `Nak ${name.trim() || 'Raka'}, hati-hati di kota ya. Jangan telat makan, kalau duit mepet masak sendiri aja di kos.` }
+              { from: 'them', text: `Assalamualaikum ${playerName}, sudah sampai kosan dengan selamat Nak? Jangan telat makan ya, kalau uang mepet masak sendiri aja di kamar.` }
             ]
           },
           {
-            id: 'dimas',
-            name: 'Dimas (Teman Kuliah)',
-            role: 'Desainer Freelance',
+            id: 'teman',
+            name: friendName,
+            role: 'Sesama Desainer',
             unread: true,
             updatedAt: 3,
             messages: [
-              { from: 'them', text: 'Bro/Sis, kalau butuh kerjaan cek LokerHub di HP! Terus kalau mau ikut lomba desain, hadiahnya cair 5 hari setelah pengumuman ya.' }
+              { from: 'them', text: `Halo ${playerName}! Selamat merantau ya. Kalau mau cari kerja cek LokerHub di HP, terus kalau ikut lomba desain hadiahnya cair H+5 setelah pengumuman!` }
             ]
           }
         ],
         lastSpeech: {
-          icon: '🏠',
-          title: 'HARI PERTAMA MERANTAU',
-          text: `Kamu resmi menempati ${initialKos.name}. Cek HP untuk melamar kerja atau belanja kebutuhan kos!`
+          icon: '🏡',
+          title: `HARI PERTAMA ${playerName.toUpperCase()}`,
+          text: `Kamu resmi menempati ${initialKos.name}. Buka HP untuk cek chat WhatsUp, melamar kerja, atau belanja kebutuhan kos!`
         }
       };
     }
@@ -534,8 +694,17 @@
       return false;
     }
 
+    function startNewGame() {
+      const name = document.getElementById('setupName').value;
+      state = createInitialState(name, setupChoice.gender, setupChoice.hair, setupChoice.kos);
+      generateCompetitions();
+      saveGame();
+      document.getElementById('setupModal').classList.add('hidden');
+      renderAll();
+    }
+
     /* ============================================================================
-       PROCEDURAL COMPETITION GENERATOR (NON-REPEATING + LOCAL & INTL USD)
+       PROCEDURAL COMPETITIONS (UNIQUE, NON-REPEATING, LOCAL & INTL USD)
     ============================================================================ */
     const COMP_BRANDS_LOCAL = [
       'Kopi Senja Nusantara', 'Pemkot Seberang', 'Festival Musik Indie', 'Sepatu LangkahKaki',
@@ -562,9 +731,7 @@
         const cat = COMP_CATEGORIES[Math.floor(Math.random() * COMP_CATEGORIES.length)];
         const signature = `${brand}::${cat.label}`;
 
-        // Prevent duplicate competition ever appearing again
         if (state.usedCompSignatures.includes(signature) || state.availableComps.some(c => c.signature === signature)) {
-          // Fallback unique suffix if pool exhausted
           const edition = Math.floor(Math.random() * 90) + 10;
           const altSig = `${brand} #${edition}::${cat.label}`;
           if (state.usedCompSignatures.includes(altSig)) continue;
@@ -579,8 +746,7 @@
       if (isIntl) {
         const usd = [250, 350, 500, 750, 1000][Math.floor(Math.random() * 5)];
         const grossIdr = usd * 16000;
-        const taxRate = 0.25; // 25% international tax & SWIFT fee
-        const netIdr = Math.round(grossIdr * (1 - taxRate));
+        const netIdr = Math.round(grossIdr * 0.75); // 25% international tax & SWIFT fee
         return {
           id: 'comp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
           signature,
@@ -611,44 +777,7 @@
     }
 
     /* ============================================================================
-       SETUP SCREEN LOGIC
-    ============================================================================ */
-    function selectSetupGender(gender, hair) {
-      setupChoice.gender = gender;
-      setupChoice.hair = hair;
-      document.querySelectorAll('.setup-gen-btn').forEach(b => {
-        b.classList.remove('border-amber-400', 'bg-amber-950/40');
-        b.classList.add('border-slate-600');
-      });
-      const targetId = gender === 'cowok' ? 'btnGenCowok' : (hair === 'hijab' ? 'btnGenCewekHijab' : 'btnGenCewekRambut');
-      const el = document.getElementById(targetId);
-      el.classList.remove('border-slate-600');
-      el.classList.add('border-amber-400', 'bg-amber-950/40');
-    }
-
-    function selectSetupKos(kosId) {
-      setupChoice.kos = kosId;
-      document.querySelectorAll('.setup-kos-btn').forEach(b => {
-        b.classList.remove('border-amber-400', 'bg-amber-950/40');
-        b.classList.add('border-slate-600');
-      });
-      const map = { gang: 'btnKosGang', standar: 'btnKosStandar', eksklusif: 'btnKosEksklusif' };
-      const el = document.getElementById(map[kosId]);
-      el.classList.remove('border-slate-600');
-      el.classList.add('border-amber-400', 'bg-amber-950/40');
-    }
-
-    function startNewGame() {
-      const name = document.getElementById('setupName').value || 'Raka';
-      state = createInitialState(name, setupChoice.gender, setupChoice.hair, setupChoice.kos);
-      generateCompetitions();
-      saveGame();
-      document.getElementById('setupModal').classList.add('hidden');
-      renderAll();
-    }
-
-    /* ============================================================================
-       HELPER FUNCTIONS (MONEY, NOTIFICATIONS, CHATS, TROPHIES)
+       HELPERS (CURRENCY, TOAST, CHATS, TROPHIES)
     ============================================================================ */
     function formatRp(num) {
       const sign = num < 0 ? '-' : '';
@@ -689,7 +818,7 @@
       }
       chat.messages.push({ from: 'them', text });
       chat.unread = true;
-      chat.updatedAt = nowStamp; // Ensures newest chat jumps to top!
+      chat.updatedAt = nowStamp; // Automatically jumps newest chat to the top!
       updateUnreadBadge();
     }
 
@@ -718,7 +847,7 @@
     }
 
     /* ============================================================================
-       16-BIT PIXEL ART ROOM & CHARACTER CANVAS RENDERER
+       BRIGHT 16-BIT ROOM & CHARACTER CANVAS RENDERER
     ============================================================================ */
     function renderRoomCanvas() {
       const canvas = document.getElementById('roomCanvas');
@@ -732,24 +861,23 @@
       const house = HOUSING_CATALOG[state.housing];
       const powerOn = house.hasPLN || state.kwh > 0;
 
-      // 1. Wall & Floor based on Housing Tier
+      // Bright, warm Stardew-inspired interior palettes
       const palettes = {
-        gang: { wall: '#57534e', trim: '#44403c', floor: '#3f3f46', floorLine: '#27272a' },
-        standar: { wall: '#d6c7b2', trim: '#a8967e', floor: '#9a6b43', floorLine: '#7c5332' },
-        eksklusif: { wall: '#cbd5e1', trim: '#94a3b8', floor: '#b48356', floorLine: '#8c6239' },
-        apartemen: { wall: '#e2e8f0', trim: '#64748b', floor: '#c29b70', floorLine: '#9c7852' },
-        rumah: { wall: '#fef3c7', trim: '#d97706', floor: '#854d27', floorLine: '#63371a' }
+        gang: { wall: '#e7d8c1', trim: '#b08968', floor: '#c39a6b', floorLine: '#9c7449' },
+        standar: { wall: '#fef3c7', trim: '#d97706', floor: '#d4a373', floorLine: '#a97c50' },
+        eksklusif: { wall: '#e0f2fe', trim: '#0284c7', floor: '#deb887', floorLine: '#b88b58' },
+        apartemen: { wall: '#f0fdf4', trim: '#16a34a', floor: '#e6ccb2', floorLine: '#b08968' },
+        rumah: { wall: '#fffbeb', trim: '#b45309', floor: '#c68b59', floorLine: '#8c582c' }
       };
       const pal = palettes[state.housing] || palettes.gang;
 
-      // Wall
+      // Wall & Baseboard
       ctx.fillStyle = pal.wall;
       ctx.fillRect(0, 0, W, 145);
-      // Baseboard trim
       ctx.fillStyle = pal.trim;
       ctx.fillRect(0, 138, W, 7);
 
-      // Floor planks
+      // Warm Wooden Floor
       ctx.fillStyle = pal.floor;
       ctx.fillRect(0, 145, W, 75);
       ctx.fillStyle = pal.floorLine;
@@ -757,26 +885,31 @@
         ctx.fillRect(0, y, W, 2);
       }
 
-      // 2. Window (shows weather & city skyline in apartment/house)
-      const winX = 128, winY = 24, winW = state.housing === 'apartemen' || state.housing === 'rumah' ? 76 : 52, winH = 44;
-      ctx.fillStyle = '#334155';
+      // Daylight Window
+      const winX = 126, winY = 24, winW = (state.housing === 'apartemen' || state.housing === 'rumah') ? 78 : 54, winH = 44;
+      ctx.fillStyle = '#78350f';
       ctx.fillRect(winX - 3, winY - 3, winW + 6, winH + 6);
-      ctx.fillStyle = state.weather.rain ? '#475569' : '#38bdf8';
+      ctx.fillStyle = state.weather.rain ? '#94a3b8' : '#7dd3fc';
       ctx.fillRect(winX, winY, winW, winH);
-      // Window panes
-      ctx.fillStyle = '#f8fafc';
+      // Sun / Clouds in window
+      if (!state.weather.rain) {
+        ctx.fillStyle = '#fde047';
+        ctx.fillRect(winX + 6, winY + 6, 10, 10);
+      }
+      ctx.fillStyle = '#ffffff';
       ctx.fillRect(winX + Math.floor(winW / 2) - 1, winY, 2, winH);
       ctx.fillRect(winX, winY + Math.floor(winH / 2) - 1, winW, 2);
 
-      // 3. AC or Fan on Wall
+      // AC or Fan
       if (state.coolLevel >= 2 || house.acIncluded) {
-        ctx.fillStyle = '#f8fafc';
+        ctx.fillStyle = '#ffffff';
         ctx.fillRect(220, 18, 56, 16);
-        ctx.fillStyle = '#38bdf8';
+        ctx.strokeStyle = '#94a3b8';
+        ctx.strokeRect(220, 18, 56, 16);
+        ctx.fillStyle = '#0ea5e9';
         ctx.fillRect(224, 30, 48, 2);
       } else if (state.coolLevel === 1) {
-        // Standing Fan
-        ctx.fillStyle = '#94a3b8';
+        ctx.fillStyle = '#64748b';
         ctx.fillRect(268, 95, 4, 48);
         ctx.fillRect(260, 140, 20, 4);
         ctx.fillStyle = '#38bdf8';
@@ -785,119 +918,105 @@
         ctx.fill();
       }
 
-      // 4. Trophy Shelf on Left Wall
-      ctx.fillStyle = '#78350f';
+      // Trophy Shelf
+      ctx.fillStyle = '#92400e';
       ctx.fillRect(22, 46, 78, 5);
       state.trophies.slice(0, 5).forEach((t, idx) => {
-        ctx.fillStyle = '#fbbf24';
+        ctx.fillStyle = '#f59e0b';
         ctx.fillRect(28 + idx * 14, 35, 8, 11);
-        ctx.fillStyle = '#b45309';
+        ctx.fillStyle = '#78350f';
         ctx.fillRect(27 + idx * 14, 44, 10, 2);
       });
 
-      // 5. Wardrobe (Lemari Baju)
-      ctx.fillStyle = '#6b4226';
+      // Wardrobe
+      ctx.fillStyle = '#8c5a3c';
       ctx.fillRect(16, 72, 42, 74);
-      ctx.strokeStyle = '#3e2412';
+      ctx.strokeStyle = '#5c3a21';
       ctx.lineWidth = 2;
       ctx.strokeRect(16, 72, 42, 74);
-      ctx.fillStyle = '#fbbf24';
+      ctx.fillStyle = '#fcd34d';
       ctx.fillRect(34, 106, 2, 8);
       ctx.fillRect(39, 106, 2, 8);
 
-      // 6. Bed on Right Side (changes by bedLevel)
+      // Bed (Reflects Bed Upgrades)
       const bedX = 212, bedY = 122;
       if (state.bedLevel === 1) {
-        // Kasur busa tipis lantai
-        ctx.fillStyle = '#3b82f6';
+        ctx.fillStyle = '#60a5fa';
         ctx.fillRect(bedX, bedY + 16, 92, 14);
-        ctx.fillStyle = '#f8fafc';
+        ctx.fillStyle = '#ffffff';
         ctx.fillRect(bedX + 68, bedY + 12, 20, 7);
       } else if (state.bedLevel === 2) {
-        // Springbed single kayu
-        ctx.fillStyle = '#78350f';
+        ctx.fillStyle = '#92400e';
         ctx.fillRect(bedX - 2, bedY + 4, 96, 28);
-        ctx.fillStyle = '#e2e8f0';
-        ctx.fillRect(bedX + 2, bedY + 6, 88, 14);
-        ctx.fillStyle = '#60a5fa';
-        ctx.fillRect(bedX + 2, bedY + 12, 58, 10);
         ctx.fillStyle = '#ffffff';
+        ctx.fillRect(bedX + 2, bedY + 6, 88, 14);
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillRect(bedX + 2, bedY + 12, 58, 10);
+        ctx.fillStyle = '#fef3c7';
         ctx.fillRect(bedX + 66, bedY + 3, 22, 8);
       } else {
-        // Queen estetik
-        ctx.fillStyle = '#451a03';
+        ctx.fillStyle = '#78350f';
         ctx.fillRect(bedX - 8, bedY - 4, 104, 36);
-        ctx.fillStyle = '#fef3c7';
+        ctx.fillStyle = '#fffbeb';
         ctx.fillRect(bedX - 4, bedY + 2, 96, 18);
-        ctx.fillStyle = '#10b981';
+        ctx.fillStyle = '#34d399';
         ctx.fillRect(bedX - 4, bedY + 10, 64, 14);
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(bedX + 64, bedY - 1, 24, 9);
       }
 
-      // 7. Desk & PC/Laptop Setup (Center-Left)
+      // Desk & Device
       const deskX = 76, deskY = 114;
       const isWideDesk = state.desk === 'mejaluas' || state.housing === 'apartemen' || state.housing === 'rumah';
       const deskW = isWideDesk ? 96 : 68;
-      ctx.fillStyle = isWideDesk ? '#92400e' : '#78350f';
+      ctx.fillStyle = isWideDesk ? '#b45309' : '#92400e';
       ctx.fillRect(deskX, deskY, deskW, 8);
       ctx.fillRect(deskX + 4, deskY + 8, 6, 30);
       ctx.fillRect(deskX + deskW - 10, deskY + 8, 6, 30);
 
-      // Device on Desk
       const dev = DEVICES.find(d => d.id === state.device) || DEVICES[0];
       if (dev.id === 'rakitpc') {
-        // Tower PC + Big Monitor
-        ctx.fillStyle = '#0f172a';
-        ctx.fillRect(deskX + 6, deskY - 26, 16, 26);
-        ctx.fillStyle = '#ec4899';
-        ctx.fillRect(deskX + 9, deskY - 22, 3, 18);
         ctx.fillStyle = '#1e293b';
+        ctx.fillRect(deskX + 6, deskY - 26, 16, 26);
+        ctx.fillStyle = '#f43f5e';
+        ctx.fillRect(deskX + 9, deskY - 22, 3, 18);
+        ctx.fillStyle = '#334155';
         ctx.fillRect(deskX + 28, deskY - 28, 36, 22);
-        ctx.fillStyle = powerOn ? '#38bdf8' : '#090d16';
+        ctx.fillStyle = powerOn ? '#38bdf8' : '#0f172a';
         ctx.fillRect(deskX + 30, deskY - 26, 32, 18);
       } else {
-        // Laptop
-        const lidColor = dev.id === 'pearbook' ? '#e2e8f0' : (dev.id === 'geming' ? '#1e1b4b' : '#475569');
+        const lidColor = dev.id === 'pearbook' ? '#f1f5f9' : (dev.id === 'geming' ? '#312e81' : '#64748b');
         ctx.fillStyle = lidColor;
         ctx.fillRect(deskX + 22, deskY - 18, 26, 16);
-        ctx.fillStyle = powerOn ? '#38bdf8' : '#0f172a';
+        ctx.fillStyle = powerOn ? '#38bdf8' : '#1e293b';
         ctx.fillRect(deskX + 24, deskY - 16, 22, 12);
-        if (dev.id === 'geming') {
-          ctx.fillStyle = '#22c55e';
-          ctx.fillRect(deskX + 22, deskY - 2, 26, 2);
-        }
       }
 
-      // External Monitor if owned
       if (state.peripherals.includes('monitor') && isWideDesk) {
-        ctx.fillStyle = '#1e293b';
+        ctx.fillStyle = '#334155';
         ctx.fillRect(deskX + 60, deskY - 24, 28, 18);
-        ctx.fillStyle = powerOn ? '#a855f7' : '#090d16';
+        ctx.fillStyle = powerOn ? '#c084fc' : '#0f172a';
         ctx.fillRect(deskX + 62, deskY - 22, 24, 14);
       }
 
-      // Cooking Gear Corner (Right of Desk)
+      // Cooking Corner
       if (state.cookingGear.length > 0) {
-        ctx.fillStyle = '#57534e';
+        ctx.fillStyle = '#78716c';
         ctx.fillRect(176, 124, 26, 22);
-        ctx.fillStyle = '#ef4444';
-        ctx.fillRect(181, 114, 16, 10); // Panci/Rice cooker
+        ctx.fillStyle = '#f43f5e';
+        ctx.fillRect(181, 114, 16, 10);
       }
 
-      // 8. 16-Bit Character Sprite (Reflects Gender, Hijab/Hair, & Current Outfit)
+      // 16-Bit Character Sprite (Gender, Hair/Hijab, Outfit)
       const charX = 112, charY = 104;
-      // Head
       ctx.fillStyle = '#fed7aa';
       ctx.fillRect(charX + 6, charY, 14, 14);
-      // Eyes
       ctx.fillStyle = '#1e293b';
       ctx.fillRect(charX + 9, charY + 6, 2, 2);
       ctx.fillRect(charX + 15, charY + 6, 2, 2);
 
-      // Hair or Hijab
       if (state.gender === 'cewek' && state.hair === 'hijab') {
-        ctx.fillStyle = state.wardrobe.currentOutfit === 'formal' ? '#1e3a8a' : '#be185d';
+        ctx.fillStyle = state.wardrobe.currentOutfit === 'formal' ? '#1d4ed8' : '#db2777';
         ctx.fillRect(charX + 4, charY - 2, 18, 18);
         ctx.fillStyle = '#fed7aa';
         ctx.fillRect(charX + 7, charY + 2, 12, 11);
@@ -905,41 +1024,42 @@
         ctx.fillRect(charX + 9, charY + 6, 2, 2);
         ctx.fillRect(charX + 15, charY + 6, 2, 2);
       } else if (state.gender === 'cewek') {
-        ctx.fillStyle = '#1c1917';
+        ctx.fillStyle = '#292524';
         ctx.fillRect(charX + 4, charY - 2, 18, 6);
         ctx.fillRect(charX + 4, charY + 2, 3, 16);
         ctx.fillRect(charX + 19, charY + 2, 3, 16);
+      } else if (state.hair === 'gondrong') {
+        ctx.fillStyle = '#292524';
+        ctx.fillRect(charX + 5, charY - 2, 16, 5);
+        ctx.fillRect(charX + 5, charY + 3, 2, 11);
+        ctx.fillRect(charX + 19, charY + 3, 2, 11);
       } else {
-        ctx.fillStyle = '#1c1917';
+        ctx.fillStyle = '#292524';
         ctx.fillRect(charX + 5, charY - 2, 16, 5);
       }
 
-      // Torso Outfit
-      let shirtColor = '#94a3b8'; // casual kaos
-      if (state.wardrobe.currentOutfit === 'formal') {
-        shirtColor = '#f8fafc'; // kemeja / blouse putih formal
-      } else if (state.wardrobe.currentOutfit === 'agency') {
-        shirtColor = '#f59e0b'; // jaket / cardigan kreatif
-      }
+      let shirtColor = state.gender === 'cewek' ? '#fb7185' : '#38bdf8';
+      if (state.wardrobe.currentOutfit === 'formal') shirtColor = '#ffffff';
+      else if (state.wardrobe.currentOutfit === 'agency') shirtColor = '#f59e0b';
+
       ctx.fillStyle = shirtColor;
       ctx.fillRect(charX + 4, charY + 15, 18, 18);
       if (state.wardrobe.currentOutfit === 'formal') {
-        ctx.fillStyle = '#0284c7'; // tie / collar accent
+        ctx.fillStyle = '#0284c7';
         ctx.fillRect(charX + 12, charY + 16, 2, 12);
       }
 
-      // Pants / Skirt
-      ctx.fillStyle = state.wardrobe.currentOutfit === 'formal' ? '#0f172a' : '#1d4ed8';
+      ctx.fillStyle = state.wardrobe.currentOutfit === 'formal' ? '#1e293b' : '#2563eb';
       ctx.fillRect(charX + 5, charY + 33, 7, 13);
       ctx.fillRect(charX + 14, charY + 33, 7, 13);
 
-      // Dim room overlay if blackout (token 0 & non-PLN)
+      // Blackout alert if token 0
       if (!powerOn) {
-        ctx.fillStyle = 'rgba(5, 8, 20, 0.58)';
+        ctx.fillStyle = 'rgba(30, 27, 24, 0.48)';
         ctx.fillRect(0, 0, W, H);
-        ctx.fillStyle = '#facc15';
+        ctx.fillStyle = '#fef08a';
         ctx.font = '10px "Press Start 2P"';
-        ctx.fillText('MATI LAMPU!', 102, 205);
+        ctx.fillText('TOKEN HABIS!', 98, 205);
       }
     }
 
@@ -955,7 +1075,7 @@
       const house = HOUSING_CATALOG[state.housing];
 
       document.getElementById('hudDate').textContent = `BLN ${month} • TGL ${dayOfMonth} (${weekday})`;
-      document.getElementById('hudWeather').innerHTML = `${state.weather.label} • <span class="text-emerald-300 font-bold">${state.slotsLeft}/3 Slot</span>`;
+      document.getElementById('hudWeather').innerHTML = `${state.weather.label} • <span class="text-emerald-700">${state.slotsLeft}/3 Slot</span>`;
       document.getElementById('hudHousingBadge').textContent = house.name;
       document.getElementById('hudToken').textContent = house.hasPLN ? '⚡ PLN Pascabayar' : `⚡ ${state.kwh} kWh`;
 
@@ -965,22 +1085,21 @@
       document.getElementById('hudStressBar').style.width = `${state.stress}%`;
 
       document.getElementById('phoneClock').textContent = `H${state.day} (${weekday}) • 5G 🔋94%`;
-      document.getElementById('roomJobTag').textContent = state.job ? `💼 ${state.job.title}` : '🎓 Jobseeker / Freelance';
+      document.getElementById('roomJobTag').textContent = state.job ? `💼 ${state.job.title}` : `🎓 ${state.name} (Jobseeker)`;
 
-      // Status Chips
       const chips = [];
       if (state.job) {
-        chips.push(`<span class="bg-emerald-950 border border-emerald-500/50 text-emerald-300 px-2 py-0.5 rounded-md">💰 Gajian ${state.paydayIn} hr lagi</span>`);
+        chips.push(`<span class="bg-emerald-100 border border-emerald-600 text-emerald-900 px-2 py-0.5 rounded-md">💰 Gajian ${state.paydayIn} hr lagi</span>`);
       }
       if (state.pendingComps.length > 0) {
-        chips.push(`<span class="bg-amber-950 border border-amber-500/50 text-amber-300 px-2 py-0.5 rounded-md">🏆 ${state.pendingComps.length} Lomba Nunggu Hasil</span>`);
+        chips.push(`<span class="bg-amber-100 border border-amber-600 text-amber-900 px-2 py-0.5 rounded-md">🏆 ${state.pendingComps.length} Lomba Nunggu Hasil</span>`);
       }
       if (state.gender === 'cewek' && state.isPeriod) {
-        chips.push(`<span class="bg-rose-950 border border-rose-500 text-rose-200 px-2 py-0.5 rounded-md">🩸 Fase Haid (Stres mudah naik)</span>`);
+        chips.push(`<span class="bg-rose-100 border border-rose-600 text-rose-900 px-2 py-0.5 rounded-md">🩸 Fase Haid (Stres mudah naik)</span>`);
       }
       if (state.sick) {
         const sickLabel = state.sick === 'maag' ? '🤢 Sakit Maag' : '🤧 Masuk Angin';
-        chips.push(`<span class="bg-red-900 border border-red-400 text-white px-2 py-0.5 rounded-md">${sickLabel}</span>`);
+        chips.push(`<span class="bg-red-500 text-white px-2 py-0.5 rounded-md">${sickLabel}</span>`);
       }
       document.getElementById('hudStatusChips').innerHTML = chips.join('');
 
@@ -991,7 +1110,7 @@
     }
 
     /* ============================================================================
-       ACTION SHEETS (KOS & HIDUP / KERJA & LOMBA / WARDROBE)
+       ACTION SHEETS (KOS & DAPUR / KERJA & LOMBA / WARDROBE / SUPERMARKET)
     ============================================================================ */
     function openActionSheet(tab) {
       const sheet = document.getElementById('actionSheet');
@@ -1005,31 +1124,31 @@
         const formalLabel = state.gender === 'cewek' ? 'Blouse & Rok/Celana Formal' : 'Kemeja & Celana Formal';
         const agencyLabel = state.gender === 'cewek' ? 'Cardigan / Blazer Agensi' : 'Jaket Coach / Hoodie Agensi';
         body.innerHTML = `
-          <div class="pixel-card p-3 space-y-2">
-            <div class="text-amber-300 font-bold">Outfit Dipakai Sekarang: <span class="uppercase text-white">${w.currentOutfit}</span></div>
+          <div class="cozy-card p-3 space-y-2">
+            <div class="text-amber-900 font-bold">Outfit Dipakai Sekarang: <span class="uppercase text-emerald-700">${w.currentOutfit}</span></div>
             <div class="grid grid-cols-3 gap-2 pt-1">
-              <button onclick="changeOutfit('casual')" class="pixel-btn bg-slate-700 py-2 text-sm">👕 Santai (${w.casualClean})</button>
-              <button onclick="changeOutfit('formal')" class="pixel-btn bg-sky-800 py-2 text-sm">👔 Formal (${w.formalClean})</button>
-              <button onclick="changeOutfit('agency')" class="pixel-btn bg-amber-800 py-2 text-sm">🧥 Agensi (${w.agencyClean})</button>
+              <button onclick="changeOutfit('casual')" class="pixel-btn ${w.currentOutfit === 'casual' ? 'choice-selected' : 'bg-stone-200 text-stone-900'} py-2 text-sm font-bold">👕 Santai (${w.casualClean})</button>
+              <button onclick="changeOutfit('formal')" class="pixel-btn ${w.currentOutfit === 'formal' ? 'choice-selected' : 'bg-sky-200 text-sky-950'} py-2 text-sm font-bold">👔 Formal (${w.formalClean})</button>
+              <button onclick="changeOutfit('agency')" class="pixel-btn ${w.currentOutfit === 'agency' ? 'choice-selected' : 'bg-amber-200 text-amber-950'} py-2 text-sm font-bold">🧥 Agensi (${w.agencyClean})</button>
             </div>
           </div>
 
-          <div class="pixel-card p-3 space-y-1.5 text-base">
-            <div class="font-bold text-white">Stok Lemari Kamu:</div>
-            <div>• ${formalLabel}: <span class="text-emerald-400">${w.formalClean} Bersih</span> / <span class="text-rose-400">${w.formalDirty} Kotor</span></div>
-            <div>• ${agencyLabel}: <span class="text-emerald-400">${w.agencyClean} Bersih</span> / <span class="text-rose-400">${w.agencyDirty} Kotor</span></div>
-            <div>• Baju Santai Kos: <span class="text-emerald-400">${w.casualClean} Bersih</span> / <span class="text-rose-400">${w.casualDirty} Kotor</span></div>
-            <div class="text-sm text-slate-400 pt-1">*Kantor formal mewajibkan punya min. 3 stel baju formal di lemari.</div>
+          <div class="cozy-card p-3 space-y-1.5 text-base">
+            <div class="font-bold text-stone-900">Stok Lemari ${state.name}:</div>
+            <div>• ${formalLabel}: <span class="text-emerald-700 font-bold">${w.formalClean} Bersih</span> / <span class="text-rose-700 font-bold">${w.formalDirty} Kotor</span></div>
+            <div>• ${agencyLabel}: <span class="text-emerald-700 font-bold">${w.agencyClean} Bersih</span> / <span class="text-rose-700 font-bold">${w.agencyDirty} Kotor</span></div>
+            <div>• Baju Santai Kos: <span class="text-emerald-700 font-bold">${w.casualClean} Bersih</span> / <span class="text-rose-700 font-bold">${w.casualDirty} Kotor</span></div>
+            <div class="text-sm text-stone-600 pt-1">*Kantor formal mewajibkan punya min. 3 stel baju formal di lemari.</div>
           </div>
 
           <div class="grid grid-cols-2 gap-2.5">
-            <button onclick="washClothes('self')" class="pixel-btn bg-indigo-700 p-3 text-left">
-              <div class="font-bold text-white">🧼 Cuci & Setrika Sendiri</div>
-              <div class="text-sm text-indigo-200">Gratis • 1 Slot • -2 kWh</div>
+            <button onclick="washClothes('self')" class="pixel-btn bg-indigo-500 border-2 border-indigo-900 p-3 text-left text-white">
+              <div class="font-bold">🧼 Cuci & Setrika</div>
+              <div class="text-xs text-indigo-100">Gratis • 1 Slot • -2 kWh</div>
             </button>
-            <button onclick="washClothes('laundry')" class="pixel-btn bg-teal-700 p-3 text-left">
-              <div class="font-bold text-white">🧺 Laundry Kiloan</div>
-              <div class="text-sm text-teal-200">Rp 18.000 • Tanpa Slot</div>
+            <button onclick="washClothes('laundry')" class="pixel-btn bg-teal-500 border-2 border-teal-900 p-3 text-left text-white">
+              <div class="font-bold">🧺 Laundry Kiloan</div>
+              <div class="text-xs text-teal-100">Rp 18.000 • Tanpa Slot</div>
             </button>
           </div>
         `;
@@ -1037,85 +1156,81 @@
       }
 
       if (tab === 'kos') {
-        title.textContent = '🛏️ AKTIVITAS KOS & HIDUP';
+        title.textContent = '🛏️ AKTIVITAS KOS & DAPUR';
         const p = state.pantry;
         const hasPanci = state.cookingGear.includes('panci');
         const hasRice = state.cookingGear.includes('ricecooker');
         const hasKompor = state.cookingGear.includes('kompor');
 
         body.innerHTML = `
-          <!-- Sleep & Next Day -->
-          <button onclick="sleepNextDay()" class="pixel-btn w-full bg-indigo-700 hover:bg-indigo-600 border-2 border-indigo-400 p-3.5 flex items-center justify-between">
+          <button onclick="sleepNextDay()" class="pixel-btn w-full bg-indigo-500 hover:bg-indigo-400 border-2 border-indigo-950 p-3.5 flex items-center justify-between text-white">
             <div class="text-left">
-              <div class="font-pixel text-[10px] text-white">🌙 TIDUR & LANJUT HARI ESOK</div>
-              <div class="text-sm text-indigo-200 mt-1">Pulihkan energi sesuai kualitas kasur & AC</div>
+              <div class="font-pixel text-[10px]">🌙 TIDUR & LANJUT HARI ESOK</div>
+              <div class="text-sm text-indigo-100 mt-1">Pulihkan energi sesuai kualitas kasur & AC</div>
             </div>
             <span class="text-2xl">💤</span>
           </button>
 
-          <!-- Home Cooking Section -->
-          <div class="pixel-card p-3 space-y-2.5">
+          <div class="cozy-card p-3 space-y-2.5">
             <div class="flex justify-between items-center">
-              <span class="font-bold text-amber-300">🍳 Masak Sendiri di Kos (Lebih Hemat!)</span>
-              <button onclick="openSupermarket()" class="bg-emerald-700 px-2.5 py-1 rounded-lg text-sm font-bold text-white">🛒 Supermarket</button>
+              <span class="font-bold text-amber-900">🍳 Masak Sendiri di Kos (Lebih Hemat!)</span>
+              <button onclick="openSupermarket()" class="bg-emerald-500 border-2 border-emerald-900 px-2.5 py-1 rounded-lg text-sm font-bold text-emerald-950">🛒 Supermarket</button>
             </div>
-            <div class="text-sm text-slate-300">
+            <div class="text-sm text-stone-700">
               Stok Dapur: Mi (${p.mie}) • Telur (${p.telur}) • Beras (${p.beras} porsi) • Sayur/Lauk (${p.sayur}) • Bumbu (${p.bumbu})
             </div>
             <div class="grid grid-cols-2 gap-2">
-              <button onclick="cookMeal('mie')" ${!hasPanci || p.mie < 1 ? 'disabled' : ''} class="pixel-btn bg-slate-800 border border-slate-600 p-2.5 text-left">
-                <div class="font-bold text-white">🍜 Masak Mi + Telur</div>
-                <div class="text-xs text-slate-300">${hasPanci ? 'Butuh 1 Mi (+Telur opsional)' : 'Wajib beli Panci Listrik'}</div>
+              <button onclick="cookMeal('mie')" ${!hasPanci || p.mie < 1 ? 'disabled' : ''} class="pixel-btn bg-amber-100 border-2 border-amber-700 p-2.5 text-left">
+                <div class="font-bold text-stone-900">🍜 Masak Mi + Telur</div>
+                <div class="text-xs text-stone-700">${hasPanci ? 'Butuh 1 Mi (+Telur opsional)' : 'Wajib beli Panci Listrik'}</div>
               </button>
-              <button onclick="cookMeal('lengkap')" ${!hasRice || !hasKompor || p.beras < 1 || p.sayur < 1 || p.bumbu < 1 ? 'disabled' : ''} class="pixel-btn bg-slate-800 border border-slate-600 p-2.5 text-left">
-                <div class="font-bold text-emerald-300">🍛 Nasi + Tumis Sayur Lauk</div>
-                <div class="text-xs text-slate-300">${hasRice && hasKompor ? 'Energi +45% & Sehat!' : 'Wajib Rice Cooker & Kompor'}</div>
+              <button onclick="cookMeal('lengkap')" ${!hasRice || !hasKompor || p.beras < 1 || p.sayur < 1 || p.bumbu < 1 ? 'disabled' : ''} class="pixel-btn bg-emerald-100 border-2 border-emerald-700 p-2.5 text-left">
+                <div class="font-bold text-emerald-950">🍛 Nasi + Tumis Sayur Lauk</div>
+                <div class="text-xs text-emerald-800">${hasRice && hasKompor ? 'Energi +45% & Sehat!' : 'Wajib Rice Cooker & Kompor'}</div>
               </button>
             </div>
           </div>
 
-          <!-- Eat Out Section -->
-          <div class="pixel-card p-3 space-y-2">
-            <div class="font-bold text-amber-300">🍽️ Jajan Luar (Praktis Tanpa Masak)</div>
+          <div class="cozy-card p-3 space-y-2">
+            <div class="font-bold text-amber-900">🍽️ Jajan Luar (Praktis Tanpa Masak)</div>
             <div class="grid grid-cols-3 gap-2">
-              <button onclick="buyFood('warkop', 13000, 24, -4)" class="pixel-btn bg-amber-900/60 border border-amber-600/50 p-2 text-center">
+              <button onclick="buyFood('warkop', 13000, 24, -4)" class="pixel-btn bg-amber-200 border-2 border-amber-700 p-2 text-center">
                 <div class="text-lg">🍜</div>
-                <div class="text-sm font-bold">Indomie Warkop</div>
-                <div class="text-xs text-amber-200">Rp 13rb</div>
+                <div class="text-sm font-bold text-stone-900">Indomie Warkop</div>
+                <div class="text-xs font-bold text-amber-900">Rp 13rb</div>
               </button>
-              <button onclick="buyFood('warteg', 16000, 38, -3)" class="pixel-btn bg-emerald-900/60 border border-emerald-600/50 p-2 text-center">
+              <button onclick="buyFood('warteg', 16000, 38, -3)" class="pixel-btn bg-emerald-200 border-2 border-emerald-700 p-2 text-center">
                 <div class="text-lg">🍱</div>
-                <div class="text-sm font-bold">Nasi Warteg</div>
-                <div class="text-xs text-emerald-200">Rp 16rb</div>
+                <div class="text-sm font-bold text-stone-900">Nasi Warteg</div>
+                <div class="text-xs font-bold text-emerald-900">Rp 16rb</div>
               </button>
-              <button onclick="buyFood('kopi', 24000, 15, -16)" class="pixel-btn bg-rose-900/60 border border-rose-600/50 p-2 text-center">
+              <button onclick="buyFood('kopi', 24000, 15, -16)" class="pixel-btn bg-rose-200 border-2 border-rose-700 p-2 text-center">
                 <div class="text-lg">🧋</div>
-                <div class="text-sm font-bold">Kopi Kekinian</div>
-                <div class="text-xs text-rose-200">Rp 24rb (-Stres)</div>
+                <div class="text-sm font-bold text-stone-900">Kopi Kekinian</div>
+                <div class="text-xs font-bold text-rose-900">Rp 24rb (-Stres)</div>
               </button>
             </div>
           </div>
 
-          <!-- Health & Self Care -->
           <div class="grid grid-cols-2 gap-2.5">
-            <button onclick="useMedicine()" ${p.obat < 1 ? 'disabled' : ''} class="pixel-btn bg-teal-900/70 border border-teal-500 p-3 text-left">
-              <div class="font-bold text-white">💊 Minum Obat (${p.obat})</div>
-              <div class="text-xs text-teal-200">Sembuhkan Masuk Angin/Maag</div>
+            <button onclick="useMedicine()" ${p.obat < 1 ? 'disabled' : ''} class="pixel-btn bg-teal-100 border-2 border-teal-700 p-3 text-left">
+              <div class="font-bold text-teal-950">💊 Minum Obat (${p.obat})</div>
+              <div class="text-xs text-teal-800">Sembuhkan Masuk Angin/Maag</div>
             </button>
             ${state.gender === 'cewek' ? `
-              <button onclick="usePeriodCare()" ${p.pembalut < 1 ? 'disabled' : ''} class="pixel-btn bg-pink-900/70 border border-pink-500 p-3 text-left">
-                <div class="font-bold text-white">🩸 Pembalut & Kompres (${p.pembalut})</div>
-                <div class="text-xs text-pink-200">Redakan nyeri & stres haid</div>
+              <button onclick="usePeriodCare()" ${p.pembalut < 1 ? 'disabled' : ''} class="pixel-btn bg-pink-100 border-2 border-pink-700 p-3 text-left">
+                <div class="font-bold text-pink-950">🩸 Pembalut & Kompres (${p.pembalut})</div>
+                <div class="text-xs text-pink-800">Redakan nyeri & stres haid</div>
               </button>
             ` : `
-              <button onclick="relaxAtKos()" class="pixel-btn bg-purple-900/70 border border-purple-500 p-3 text-left">
-                <div class="font-bold text-white">🎮 Santai / Nonton (1 Slot)</div>
-                <div class="text-xs text-purple-200">Kurangi stres secara gratis</div>
+              <button onclick="relaxAtKos()" class="pixel-btn bg-purple-100 border-2 border-purple-700 p-3 text-left">
+                <div class="font-bold text-purple-950">🎮 Santai / Nonton (1 Slot)</div>
+                <div class="text-xs text-purple-800">Kurangi stres secara gratis</div>
               </button>
             `}
           </div>
           ${state.gender === 'cewek' ? `
-            <button onclick="relaxAtKos()" class="pixel-btn w-full bg-purple-900/70 border border-purple-500 p-2.5 text-center font-bold">
+            <button onclick="relaxAtKos()" class="pixel-btn w-full bg-purple-100 border-2 border-purple-700 p-2.5 text-center font-bold text-purple-950">
               🎬 Santai & Istirahat di Kos (1 Slot • Turunkan Stres)
             </button>
           ` : ''}
@@ -1129,56 +1244,53 @@
         const isWeekend = ((state.day - 1) % 7) >= 5;
 
         body.innerHTML = `
-          <!-- Daily Job Shift -->
-          <div class="pixel-card p-3 space-y-2">
-            <div class="font-bold text-emerald-300">🏢 Pekerjaan Utama</div>
+          <div class="cozy-card p-3 space-y-2">
+            <div class="font-bold text-emerald-800">🏢 Pekerjaan Utama</div>
             ${state.job ? `
-              <div class="text-base text-white font-bold">${state.job.title} (${state.job.portal})</div>
-              <div class="text-sm text-slate-300">Hari kerja bulan ini: <span class="text-amber-300 font-bold">${state.unpaidWorkDays} hari</span> • Gajian ${state.paydayIn} hari lagi</div>
-              <button onclick="doWorkShift()" ${isWeekend ? 'disabled' : ''} class="pixel-btn w-full bg-emerald-600 py-3 font-bold text-white">
+              <div class="text-base text-stone-900 font-bold">${state.job.title} (${state.job.portal})</div>
+              <div class="text-sm text-stone-700">Hari kerja bulan ini: <span class="text-amber-800 font-bold">${state.unpaidWorkDays} hari</span> • Gajian ${state.paydayIn} hari lagi</div>
+              <button onclick="doWorkShift()" ${isWeekend ? 'disabled' : ''} class="pixel-btn w-full bg-emerald-500 border-2 border-emerald-950 py-3 font-bold text-emerald-950">
                 ${isWeekend ? '🏖️ Akhir Pekan (Kantor Libur)' : `💼 Berangkat Kerja Shift (1 Slot • -${state.job.energy} Energi)`}
               </button>
             ` : `
-              <div class="text-sm text-slate-300">Kamu belum punya pekerjaan tetap. Buka aplikasi <b>LokerHub</b> di HP untuk melamar!</div>
+              <div class="text-sm text-stone-700">Kamu belum punya pekerjaan tetap. Buka aplikasi <b>LokerHub</b> di HP untuk melamar!</div>
             `}
           </div>
 
-          <!-- Freelance & MicroStok -->
           <div class="grid grid-cols-2 gap-2.5">
-            <button onclick="startFreelanceGig()" class="pixel-btn bg-sky-800 border border-sky-400/60 p-3 text-left">
-              <div class="font-bold text-white">🎨 Proyek Freelance</div>
-              <div class="text-xs text-sky-200">1 Slot • Cair 1-2 hari setelah ACC</div>
+            <button onclick="startFreelanceGig()" class="pixel-btn bg-sky-200 border-2 border-sky-800 p-3 text-left">
+              <div class="font-bold text-sky-950">🎨 Proyek Freelance</div>
+              <div class="text-xs text-sky-900">1 Slot • Cair 1 hari setelah ACC</div>
             </button>
-            <button onclick="uploadMicrostok()" class="pixel-btn bg-amber-800 border border-amber-400/60 p-3 text-left">
-              <div class="font-bold text-white">🖼️ Upload MicroStok</div>
-              <div class="text-xs text-amber-200">1 Slot • Saldo: ${formatRp(state.microstokBalance)}</div>
+            <button onclick="uploadMicrostok()" class="pixel-btn bg-amber-200 border-2 border-amber-800 p-3 text-left">
+              <div class="font-bold text-amber-950">🖼️ Upload MicroStok</div>
+              <div class="text-xs text-amber-900">1 Slot • Saldo: ${formatRp(state.microstokBalance)}</div>
             </button>
           </div>
           ${state.microstokBalance >= 100000 ? `
-            <button onclick="withdrawMicrostok()" class="pixel-btn w-full bg-emerald-700 py-2 text-sm font-bold text-white">
+            <button onclick="withdrawMicrostok()" class="pixel-btn w-full bg-emerald-500 border-2 border-emerald-900 py-2 text-sm font-bold text-emerald-950">
               💸 Tarik Saldo MicroStok (${formatRp(state.microstokBalance)}) ke JagoanBank
             </button>
           ` : ''}
 
-          <!-- Design Competitions (Unique, 5-Day Delayed Payout, Local & Intl USD) -->
-          <div class="pixel-card p-3 space-y-2.5">
+          <div class="cozy-card p-3 space-y-2.5">
             <div class="flex justify-between items-center">
-              <span class="font-bold text-amber-300">🏆 Sayembara Desain Aktif</span>
-              <span class="text-xs text-slate-400">Cair H+5 • 1x Ikut</span>
+              <span class="font-bold text-amber-900">🏆 Sayembara Desain Aktif</span>
+              <span class="text-xs text-stone-600 font-bold">Cair H+5 • 1x Ikut</span>
             </div>
             ${state.availableComps.map(c => `
-              <div class="bg-slate-900/90 border border-slate-700 rounded-xl p-2.5 space-y-1.5">
+              <div class="bg-amber-50 border-2 border-amber-700/40 rounded-xl p-2.5 space-y-1.5">
                 <div class="flex justify-between items-start gap-2">
-                  <div class="font-bold text-white text-base leading-tight">${c.title}</div>
+                  <div class="font-bold text-stone-900 text-base leading-tight">${c.title}</div>
                   ${c.isIntl
-                    ? `<span class="bg-indigo-900 text-indigo-200 px-2 py-0.5 rounded text-xs font-bold shrink-0">🌍 $${c.usd} (Kena Pajak)</span>`
-                    : `<span class="bg-emerald-900 text-emerald-200 px-2 py-0.5 rounded text-xs font-bold shrink-0">🇮🇩 ${formatRp(c.grossIdr)}</span>`
+                    ? `<span class="bg-indigo-100 border border-indigo-600 text-indigo-900 px-2 py-0.5 rounded text-xs font-bold shrink-0">🌍 $${c.usd} (Kena Pajak)</span>`
+                    : `<span class="bg-emerald-100 border border-emerald-600 text-emerald-900 px-2 py-0.5 rounded text-xs font-bold shrink-0">🇮🇩 ${formatRp(c.grossIdr)}</span>`
                   }
                 </div>
-                <div class="text-xs text-slate-400">
+                <div class="text-xs text-stone-700">
                   Syarat: Device Lv.${c.reqDevice} ${c.reqEnglish ? '• Kursus English' : ''} ${c.reqCourse ? `• Kursus ${c.reqCourse.toUpperCase()}` : ''}
                 </div>
-                <button onclick="enterCompetition('${c.id}')" class="pixel-btn w-full bg-amber-600 hover:bg-amber-500 py-1.5 text-sm font-bold text-white">
+                <button onclick="enterCompetition('${c.id}')" class="pixel-btn w-full bg-amber-400 hover:bg-amber-300 border-2 border-amber-900 py-1.5 text-sm font-bold text-amber-950">
                   🚀 Kerjakan & Submit Karya (1 Slot)
                 </button>
               </div>
@@ -1193,7 +1305,7 @@
     }
 
     /* ============================================================================
-       SUPERMARKET MODAL (INSIDE ACTION SHEET)
+       SUPERMARKET MODAL
     ============================================================================ */
     function openSupermarket() {
       document.getElementById('sheetTitle').textContent = '🛒 SUPERMARKET INDOMART';
@@ -1211,29 +1323,26 @@
       }
 
       document.getElementById('sheetBody').innerHTML = `
-        <div class="text-sm text-slate-300 bg-slate-900 p-2.5 rounded-xl border border-slate-700">
+        <div class="text-sm text-stone-800 bg-amber-100 p-2.5 rounded-xl border border-amber-700/40">
           Pembayaran langsung auto-debit rekening <b>JagoanBank</b>.
         </div>
         ${items.map(it => `
-          <div class="pixel-card p-3 flex items-center justify-between gap-3">
+          <div class="cozy-card p-3 flex items-center justify-between gap-3">
             <div>
-              <div class="font-bold text-white">${it.name}</div>
-              <div class="text-sm text-slate-300">${it.desc} • Stok: <b>${p[it.key]}</b></div>
+              <div class="font-bold text-stone-900">${it.name}</div>
+              <div class="text-sm text-stone-700">${it.desc} • Stok: <b>${p[it.key]}</b></div>
             </div>
-            <button onclick="buyGrocery('${it.key}', ${it.qty}, ${it.price}, '${it.name}')" class="pixel-btn bg-emerald-600 px-3 py-2 text-sm font-bold text-white shrink-0">
+            <button onclick="buyGrocery('${it.key}', ${it.qty}, ${it.price}, '${it.name}')" class="pixel-btn bg-emerald-500 border-2 border-emerald-900 px-3 py-2 text-sm font-bold text-emerald-950 shrink-0">
               ${formatRp(it.price)}
             </button>
           </div>
         `).join('')}
-        <button onclick="openActionSheet('kos')" class="pixel-btn w-full bg-slate-700 py-2.5 text-sm font-bold">← Kembali ke Kos</button>
+        <button onclick="openActionSheet('kos')" class="pixel-btn w-full bg-stone-300 border-2 border-stone-700 py-2.5 text-sm font-bold text-stone-900">← Kembali ke Kos</button>
       `;
     }
 
     function buyGrocery(key, qty, price, label) {
-      if (state.balance < price) {
-        showToast('❌', 'Saldo JagoanBank tidak cukup!');
-        return;
-      }
+      if (state.balance < price) return showToast('❌', 'Saldo JagoanBank tidak cukup!');
       addTransaction(`Supermarket: ${label}`, -price);
       state.pantry[key] += qty;
       showToast('🛒', `Beli ${label} berhasil!`);
@@ -1242,7 +1351,7 @@
     }
 
     /* ============================================================================
-       DAILY SURVIVAL ACTIONS (COOKING, EATING, LAUNDRY, WORK, SLEEP)
+       DAILY SURVIVAL ACTIONS
     ============================================================================ */
     function changeOutfit(type) {
       const w = state.wardrobe;
@@ -1361,7 +1470,6 @@
       if (state.slotsLeft < 1) return showToast('⏳', 'Slot waktu hari ini sudah habis!');
       if (state.energy < state.job.energy) return showToast('⚡', 'Energi terlalu rendah! Makan atau tidur dulu.');
 
-      // Dress code & dirty clothes logic
       const w = state.wardrobe;
       let dressPenalty = false;
       if (state.job.dress === 'formal') {
@@ -1382,7 +1490,6 @@
         }
       }
 
-      // Commute cost & rain risk
       const veh = VEHICLES.find(v => v.id === state.vehicle) || VEHICLES[0];
       if (!state.job.isIntl && state.balance >= veh.commuteCost) {
         addTransaction(`Transport Kerja (${veh.name})`, -veh.commuteCost);
@@ -1393,7 +1500,6 @@
         }
       }
 
-      // Launch fast 3-question design mini-game!
       closeActionSheet();
       launchDesignMiniGame(`SHIFT: ${state.job.title.toUpperCase()}`, 3, (scoreRatio) => {
         state.slotsLeft -= 1;
@@ -1413,9 +1519,9 @@
 
         if (dressPenalty) {
           state.reputation = Math.max(0, state.reputation - 3);
-          setSpeech('⚠️', 'TEGURAN HRD DRESS CODE', `Shift dicatat (${state.unpaidWorkDays} hari), tapi kamu ditegur karena stok baju formal kurang dari 3 stel!`);
+          setSpeech('⚠️', 'TEGURAN HRD DRESS CODE', `Shift dicatat (${state.unpaidWorkDays} hari), tapi ${state.name} ditegur karena stok baju formal kurang dari 3 stel!`);
         } else {
-          setSpeech('💼', 'SHIFT KERJA SELESAI', `Absensi tercatat (${state.unpaidWorkDays} hari kerja). Gaji akan ditransfer saat tanggal gajian!`);
+          setSpeech('💼', 'SHIFT KERJA SELESAI', `Absensi ${state.name} tercatat (${state.unpaidWorkDays} hari kerja). Gaji akan ditransfer saat tanggal gajian!`);
         }
         renderAll();
       });
@@ -1440,7 +1546,6 @@
         const basePay = 250000 + (dev.tier * 95000) + (state.completedCourses.length * 120000);
         const finalPay = Math.round(basePay * (0.7 + scoreRatio * 0.6));
 
-        // Delayed 1-2 day payout via pendingComps queue
         state.pendingComps.push({
           id: 'fl_' + Date.now(),
           title: 'Invoice Freelance Klien',
@@ -1451,7 +1556,7 @@
           guaranteedWin: true
         });
         state.portfolio.push({ id: 'p_' + Date.now(), title: `Proyek Klien (${formatRp(finalPay)})`, tag: 'basic' });
-        setSpeech('🎨', 'FILE FINAL DIKIRIM KE KLIEN', `Klien puas! Pembayaran ${formatRp(finalPay)} dijadwalkan cair besok.`);
+        setSpeech('🎨', 'FILE FINAL DIKIRIM KE KLIEN', `Klien puas dengan hasil karya ${state.name}! Pembayaran ${formatRp(finalPay)} cair besok.`);
         renderAll();
       });
     }
@@ -1497,7 +1602,6 @@
         state.energy -= 25;
         state.stress += (state.gender === 'cewek' && state.isPeriod) ? 18 : 13;
 
-        // Permanently remove this competition so it NEVER repeats!
         state.usedCompSignatures.push(comp.signature);
         state.availableComps.splice(idx, 1);
         generateCompetitions();
@@ -1528,7 +1632,6 @@
       state.slotsLeft = 3;
       state.weather = WEATHERS[Math.floor(Math.random() * WEATHERS.length)];
 
-      // Energy recovery based on Bed & AC/Cooler
       const house = HOUSING_CATALOG[state.housing];
       const maxRecover = state.bedLevel === 3 ? 100 : (state.bedLevel === 2 ? 90 : 76);
       const acBonus = (state.coolLevel >= 2 || house.acIncluded) ? 10 : 0;
@@ -1536,22 +1639,20 @@
       state.energy = Math.min(100, Math.max(45, maxRecover + acBonus + sickPenalty));
       state.stress = Math.max(0, state.stress - 8 + house.stressMod);
 
-      // Daily electricity token drain
       if (!house.hasPLN) {
         const acDrain = state.coolLevel >= 2 ? 2 : 1;
         state.kwh = Math.max(0, state.kwh - acDrain);
       }
 
-      // Female 28-day cycle check
       if (state.gender === 'cewek') {
         state.cycleDay = (state.cycleDay % 28) + 1;
-        state.isPeriod = state.cycleDay >= 25; // Days 25-28
+        state.isPeriod = state.cycleDay >= 25;
         if (state.isPeriod && state.cycleDay === 25) {
-          pushChatMessage('ibu', 'Ibu di Kampung ❤️', 'Keluarga', 'Nak, jaga kesehatan ya kalau lagi datang bulan. Jangan lupa sedia pembalut & minuman hangat.');
+          pushChatMessage('ibu', 'Ibu di Kampung ❤️', 'Keluarga', `Assalamualaikum ${state.name}, kalau lagi datang bulan jaga kesehatan ya Nak. Jangan lupa sedia pembalut & minuman hangat.`);
         }
       }
 
-      // Pending Competitions & Freelance Payouts (5-day countdown)
+      // Pending Competitions & Freelance Payouts (H+5)
       const stillPending = [];
       state.pendingComps.forEach(item => {
         item.daysLeft -= 1;
@@ -1560,11 +1661,11 @@
             addTransaction(`Cair: ${item.title}`, item.rewardIdr);
             unlockTrophy('first_win', 'Juara Sayembara Desain');
             const taxNote = item.isIntl
-              ? `Hadiah $${item.usd} (${formatRp(item.grossIdr)}) dipotong pajak & biaya kurs 25%. Bersih masuk rekening: ${formatRp(item.rewardIdr)}!`
-              : `Selamat! Dana sebesar ${formatRp(item.rewardIdr)} sudah ditransfer ke JagoanBank.`;
+              ? `Selamat ${state.name}! Hadiah $${item.usd} (${formatRp(item.grossIdr)}) dipotong pajak & biaya kurs 25%. Bersih masuk rekening: ${formatRp(item.rewardIdr)}!`
+              : `Selamat ${state.name}! Dana sebesar ${formatRp(item.rewardIdr)} sudah ditransfer ke JagoanBank.`;
             pushChatMessage('panitia', 'Panitia & Klien Resmi', 'Notifikasi Hadiah', `🎉 ${item.title}: ${taxNote}`);
           } else {
-            pushChatMessage('panitia', 'Panitia & Klien Resmi', 'Info Sayembara', `Terima kasih telah berpartisipasi di ${item.title}. Karyamu belum juara kali ini, tetap semangat!`);
+            pushChatMessage('panitia', 'Panitia & Klien Resmi', 'Info Sayembara', `Halo ${state.name}, terima kasih telah berpartisipasi di ${item.title}. Karyamu belum juara kali ini, tetap semangat berkarya!`);
           }
         } else {
           stillPending.push(item);
@@ -1572,20 +1673,19 @@
       });
       state.pendingComps = stillPending;
 
-      // Tunas Investment Redemption Delay (1-2 days)
+      // Tunas Investment Redemption Delay
       const remainingTunas = [];
       state.tunas.pendingWithdrawals.forEach(w => {
         w.daysLeft -= 1;
         if (w.daysLeft <= 0) {
           addTransaction('Pencairan Reksadana Tunas', w.amount);
-          pushChatMessage('tunas_bot', 'Tunas Investasi', 'Keuangan', `Pencairan dana sebesar ${formatRp(w.amount)} telah masuk ke saldo JagoanBank.`);
+          pushChatMessage('tunas_bot', 'Tunas Investasi', 'Keuangan', `Halo ${state.name}, pencairan dana sebesar ${formatRp(w.amount)} telah masuk ke saldo JagoanBank.`);
         } else {
           remainingTunas.push(w);
         }
       });
       state.tunas.pendingWithdrawals = remainingTunas;
 
-      // Daily investment fluctuation
       if (state.tunas.pasarUang > 0) state.tunas.pasarUang = Math.round(state.tunas.pasarUang * 1.0002);
       if (state.tunas.saham > 0) {
         const swing = 1 + ((Math.random() * 0.04) - 0.016);
@@ -1603,13 +1703,13 @@
           const netSalary = grossSalary - bpjsTax;
           addTransaction(`Gaji Bulanan: ${state.job.title}`, netSalary);
           unlockTrophy('first_payday', 'Gajian Pertama Anak Rantau');
-          pushChatMessage('hrd', 'HRD & Finance Kantor', 'Perusahaan', `Slip Gaji Bulan Ini (${state.unpaidWorkDays} hari hadir): Gaji bersih ${formatRp(netSalary)} sudah ditransfer ke JagoanBank!`);
+          pushChatMessage('hrd', 'HRD & Finance Kantor', 'Perusahaan', `Halo ${state.name}, Slip Gaji Bulan Ini (${state.unpaidWorkDays} hari hadir): Gaji bersih ${formatRp(netSalary)} sudah ditransfer ke JagoanBank!`);
           state.unpaidWorkDays = 0;
           state.paydayIn = 30;
         }
       }
 
-      // Monthly Rent & Subscriptions Cycle
+      // Monthly Rent & Subscriptions
       state.rentDueIn -= 1;
       if (state.rentDueIn === 3 && !house.isOwned) {
         pushChatMessage('ibu_kos', 'Ibu Kos', 'Hunian', `Halo ${state.name}, mengingatkan 3 hari lagi jatuh tempo sewa ${house.name} sebesar ${formatRp(house.rent)} ya.`);
@@ -1618,21 +1718,24 @@
         state.rentDueIn = 30;
         if (!house.isOwned) {
           addTransaction(`Sewa Bulanan: ${house.name}`, -house.rent);
-          pushChatMessage('ibu_kos', 'Ibu Kos', 'Hunian', `Auto-debit sewa bulanan ${house.name} (${formatRp(house.rent)}) sudah dicatat.`);
+          pushChatMessage('ibu_kos', 'Ibu Kos', 'Hunian', `Terima kasih ${state.name}, pembayaran sewa bulanan ${house.name} (${formatRp(house.rent)}) sudah diterima.`);
         }
-        // Auto-debit active subscriptions
         state.subs.forEach(subId => {
           const sub = SUBSCRIPTIONS.find(s => s.id === subId);
           if (sub) addTransaction(`Langganan: ${sub.name}`, -sub.price);
         });
       }
 
-      // Random Kos Event
-      if (Math.random() < 0.25) {
+      // Personalized Random Events
+      if (Math.random() < 0.28) {
+        const friendName = state.gender === 'cewek' ? 'Rani (Teman Kuliah)' : 'Dimas (Teman Kuliah)';
         const events = [
           () => {
             addTransaction('Kiriman Uang Jajan dari Ibu', 150000);
-            pushChatMessage('ibu', 'Ibu di Kampung ❤️', 'Keluarga', 'Ibu baru transfer Rp 150.000 buat tambah-tambah beli lauk ya Nak.');
+            pushChatMessage('ibu', 'Ibu di Kampung ❤️', 'Keluarga', `Assalamualaikum ${state.name}, Ibu baru transfer Rp 150.000 buat tambah-tambah beli lauk & buah ya Nak.`);
+          },
+          () => {
+            pushChatMessage('teman', friendName, 'Sesama Desainer', `Halo ${state.name}, lagi sibuk ngerjain proyek apa nih? Jangan lupa kurasi 3 karya terbaikmu di LokerHub biar dilirik HRD!`);
           },
           () => {
             state.stress += 6;
@@ -1640,19 +1743,19 @@
           },
           () => {
             state.reputation += 2;
-            setSpeech('✨', 'POSTINGAN PORTOFOLIO RAMAI', 'Karya desainmu di medsos dapat banyak apresiasi dari sesama kreator!');
+            setSpeech('✨', 'POSTINGAN PORTOFOLIO RAMAI', `Karya desain ${state.name} di medsos dapat banyak apresiasi dari sesama kreator!`);
           }
         ];
         events[Math.floor(Math.random() * events.length)]();
       } else {
-        setSpeech('🌅', `HARI KE-${state.day} DIMULAI`, `Cuaca hari ini ${state.weather.label}. Energi pulih menjadi ${state.energy}%.`);
+        setSpeech('🌅', `HARI KE-${state.day} DIMULAI`, `Selamat pagi ${state.name}! Cuaca hari ini ${state.weather.label}. Energi pulih menjadi ${state.energy}%.`);
       }
 
       renderAll();
     }
 
     /* ============================================================================
-       FULLSCREEN SMARTPHONE ("RANTAU-OS 16") APPS
+       BRIGHT FULLSCREEN SMARTPHONE ("RANTAU-OS 16") APPS
     ============================================================================ */
     function openPhone() {
       document.getElementById('phoneOverlay').classList.remove('hidden');
@@ -1667,27 +1770,27 @@
     function renderPhoneHome() {
       const unreadCount = state.chats.filter(c => c.unread).length;
       const apps = [
-        { id: 'bank', icon: '🏦', name: 'JagoanBank', color: 'bg-emerald-700', badge: 0 },
-        { id: 'whatsup', icon: '💬', name: 'WhatsUp', color: 'bg-green-600', badge: unreadCount },
-        { id: 'loker', icon: '💼', name: 'LokerHub', color: 'bg-sky-700', badge: 0 },
-        { id: 'toko', icon: '🛒', name: 'TukuPedia', color: 'bg-amber-600', badge: 0 },
-        { id: 'kursus', icon: '🎓', name: 'SkillAkademi', color: 'bg-indigo-700', badge: 0 },
-        { id: 'properti', icon: '🏠', name: 'Kos & Motor', color: 'bg-purple-700', badge: 0 },
-        { id: 'tunas', icon: '🌱', name: 'Tunas Invest', color: 'bg-teal-700', badge: 0 },
-        { id: 'save', icon: '⚙️', name: 'Save & Info', color: 'bg-slate-700', badge: 0 }
+        { id: 'bank', icon: '🏦', name: 'JagoanBank', color: 'bg-emerald-400 border-emerald-900 text-emerald-950', badge: 0 },
+        { id: 'whatsup', icon: '💬', name: 'WhatsUp', color: 'bg-green-400 border-green-900 text-green-950', badge: unreadCount },
+        { id: 'loker', icon: '💼', name: 'LokerHub', color: 'bg-sky-400 border-sky-900 text-sky-950', badge: 0 },
+        { id: 'toko', icon: '🛒', name: 'TukuPedia', color: 'bg-amber-400 border-amber-900 text-amber-950', badge: 0 },
+        { id: 'kursus', icon: '🎓', name: 'SkillAkademi', color: 'bg-indigo-300 border-indigo-900 text-indigo-950', badge: 0 },
+        { id: 'properti', icon: '🏠', name: 'Kos & Motor', color: 'bg-purple-300 border-purple-900 text-purple-950', badge: 0 },
+        { id: 'tunas', icon: '🌱', name: 'Tunas Invest', color: 'bg-teal-300 border-teal-900 text-teal-950', badge: 0 },
+        { id: 'save', icon: '⚙️', name: 'Save & Info', color: 'bg-stone-300 border-stone-800 text-stone-950', badge: 0 }
       ];
 
       document.getElementById('phoneScreen').innerHTML = `
-        <div class="text-center pt-2 pb-1">
-          <div class="font-pixel text-[10px] text-sky-300">HALO, ${state.name.toUpperCase()}</div>
-          <div class="text-sm text-slate-400">Semua keuangan, lowongan, & belanja ada di HP</div>
+        <div class="text-center pt-1 pb-1">
+          <div class="font-pixel text-[10px] text-sky-900">HALO, ${state.name.toUpperCase()}</div>
+          <div class="text-sm text-stone-600 font-bold">Semua keuangan, lowongan, & belanja ada di HP</div>
         </div>
-        <div class="grid grid-cols-2 gap-3.5 pt-2">
+        <div class="grid grid-cols-2 gap-3.5 pt-1">
           ${apps.map(app => `
-            <button onclick="openPhoneApp('${app.id}')" class="pixel-btn relative ${app.color} border-2 border-white/20 p-4 flex flex-col items-center justify-center gap-1.5">
-              ${app.badge > 0 ? `<span class="absolute -top-2 -right-1 bg-rose-600 border-2 border-white text-white font-pixel text-[9px] px-2 py-0.5 rounded-full">${app.badge}</span>` : ''}
+            <button onclick="openPhoneApp('${app.id}')" class="pixel-btn relative ${app.color} border-2 p-4 flex flex-col items-center justify-center gap-1.5">
+              ${app.badge > 0 ? `<span class="absolute -top-2 -right-1 bg-rose-600 border-2 border-white text-white font-pixel text-[9px] px-2 py-0.5 rounded-full shadow">${app.badge}</span>` : ''}
               <span class="text-3xl">${app.icon}</span>
-              <span class="font-pixel text-[9px] text-white text-center">${app.name}</span>
+              <span class="font-pixel text-[9px] text-center">${app.name}</span>
             </button>
           `).join('')}
         </div>
@@ -1700,40 +1803,40 @@
       if (appId === 'bank') {
         const house = HOUSING_CATALOG[state.housing];
         scr.innerHTML = `
-          <div class="font-pixel text-xs text-emerald-400">🏦 JAGOANBANK MOBILE</div>
-          <div class="bg-gradient-to-br from-emerald-800 to-teal-950 border-2 border-emerald-400/60 rounded-2xl p-4 space-y-1">
-            <div class="text-sm text-emerald-200">Saldo Rekening Aktif</div>
-            <div class="font-pixel text-base text-white">${formatRp(state.balance)}</div>
-            ${state.loan > 0 ? `<div class="text-sm text-rose-300">Pinjaman Darurat: ${formatRp(state.loan)}</div>` : ''}
+          <div class="font-pixel text-xs text-emerald-800">🏦 JAGOANBANK MOBILE</div>
+          <div class="bg-gradient-to-br from-emerald-400 to-teal-500 border-2 border-emerald-900 rounded-2xl p-4 space-y-1 shadow">
+            <div class="text-sm font-bold text-emerald-950">Saldo Rekening ${state.name}</div>
+            <div class="font-pixel text-base text-stone-950">${formatRp(state.balance)}</div>
+            ${state.loan > 0 ? `<div class="text-sm font-bold text-rose-900">Pinjaman Darurat: ${formatRp(state.loan)}</div>` : ''}
           </div>
 
           ${!house.hasPLN ? `
-            <div class="pixel-card p-3 space-y-2">
-              <div class="font-bold text-yellow-300">⚡ Isi Token Listrik Kos (Sisa: ${state.kwh} kWh)</div>
+            <div class="cozy-card p-3 space-y-2">
+              <div class="font-bold text-amber-900">⚡ Isi Token Listrik Kos (Sisa: ${state.kwh} kWh)</div>
               <div class="grid grid-cols-2 gap-2">
-                <button onclick="buyToken(25000, 20)" class="pixel-btn bg-amber-700 py-2 text-sm font-bold">Rp 25rb (+20 kWh)</button>
-                <button onclick="buyToken(55000, 50)" class="pixel-btn bg-amber-600 py-2 text-sm font-bold">Rp 55rb (+50 kWh)</button>
+                <button onclick="buyToken(25000, 20)" class="pixel-btn bg-amber-300 border-2 border-amber-800 py-2 text-sm font-bold text-amber-950">Rp 25rb (+20 kWh)</button>
+                <button onclick="buyToken(55000, 50)" class="pixel-btn bg-amber-400 border-2 border-amber-900 py-2 text-sm font-bold text-amber-950">Rp 55rb (+50 kWh)</button>
               </div>
             </div>
           ` : ''}
 
-          <div class="pixel-card p-3 space-y-2">
-            <div class="font-bold text-rose-300">🆘 Dana Darurat Teman/Pinjol Legal</div>
+          <div class="cozy-card p-3 space-y-2">
+            <div class="font-bold text-rose-800">🆘 Dana Darurat Teman/Pinjol Legal</div>
             <div class="grid grid-cols-2 gap-2">
-              <button onclick="takeEmergencyLoan(500000)" class="pixel-btn bg-slate-800 border border-slate-600 py-2 text-sm">Pinjam Rp 500rb</button>
-              <button onclick="repayLoan()" ${state.loan <= 0 ? 'disabled' : ''} class="pixel-btn bg-emerald-800 py-2 text-sm">Lunasi Pinjaman</button>
+              <button onclick="takeEmergencyLoan(500000)" class="pixel-btn bg-stone-200 border-2 border-stone-600 py-2 text-sm font-bold text-stone-900">Pinjam Rp 500rb</button>
+              <button onclick="repayLoan()" ${state.loan <= 0 ? 'disabled' : ''} class="pixel-btn bg-emerald-400 border-2 border-emerald-900 py-2 text-sm font-bold text-emerald-950">Lunasi Pinjaman</button>
             </div>
           </div>
 
           <div class="space-y-1.5">
-            <div class="font-bold text-slate-300">Mutasi Rekening Terakhir:</div>
+            <div class="font-bold text-stone-800">Mutasi Rekening Terakhir:</div>
             ${state.transactions.slice(0, 12).map(t => `
-              <div class="bg-slate-900/90 border border-slate-800 px-3 py-2 rounded-xl flex justify-between items-center text-base">
+              <div class="bg-white border-2 border-stone-200 px-3 py-2 rounded-xl flex justify-between items-center text-base">
                 <div>
-                  <div class="text-white leading-tight">${t.desc}</div>
-                  <div class="text-xs text-slate-400">Hari ke-${t.day}</div>
+                  <div class="text-stone-900 font-bold leading-tight">${t.desc}</div>
+                  <div class="text-xs text-stone-500">Hari ke-${t.day}</div>
                 </div>
-                <div class="font-bold ${t.amount >= 0 ? 'text-emerald-400' : 'text-rose-400'} shrink-0">
+                <div class="font-bold ${t.amount >= 0 ? 'text-emerald-700' : 'text-rose-700'} shrink-0">
                   ${t.amount >= 0 ? '+' : ''}${formatRp(t.amount)}
                 </div>
               </div>
@@ -1743,28 +1846,27 @@
       }
 
       if (appId === 'whatsup') {
-        // ALWAYS sort newest / unread conversations to the very top!
         const sortedChats = [...state.chats].sort((a, b) => {
           if (a.unread !== b.unread) return a.unread ? -1 : 1;
           return b.updatedAt - a.updatedAt;
         });
 
         scr.innerHTML = `
-          <div class="font-pixel text-xs text-green-400">💬 WHATSUP MESSENGER</div>
-          <div class="text-xs text-slate-400">Chat terbaru & belum dibaca otomatis di urutan paling atas.</div>
+          <div class="font-pixel text-xs text-green-800">💬 WHATSUP MESSENGER</div>
+          <div class="text-xs text-stone-600 font-bold">Chat terbaru & belum dibaca otomatis naik ke urutan paling atas.</div>
           <div class="space-y-2.5">
             ${sortedChats.map(c => {
               const lastMsg = c.messages[c.messages.length - 1];
               return `
-                <button onclick="openChatDetail('${c.id}')" class="w-full pixel-card p-3 text-left flex items-start justify-between gap-2 ${c.unread ? 'border-green-400 bg-green-950/30' : ''}">
+                <button onclick="openChatDetail('${c.id}')" class="w-full cozy-card p-3 text-left flex items-start justify-between gap-2 ${c.unread ? 'border-green-600 bg-green-100/80' : ''}">
                   <div class="min-w-0 flex-1">
                     <div class="flex items-center gap-2">
-                      <span class="font-bold text-white truncate">${c.name}</span>
-                      ${c.unread ? '<span class="bg-green-500 text-black text-xs font-bold px-1.5 rounded">BARU</span>' : ''}
+                      <span class="font-bold text-stone-900 truncate">${c.name}</span>
+                      ${c.unread ? '<span class="bg-green-600 text-white text-xs font-bold px-1.5 rounded">BARU</span>' : ''}
                     </div>
-                    <div class="text-sm text-slate-300 truncate mt-0.5">${lastMsg ? lastMsg.text : ''}</div>
+                    <div class="text-sm text-stone-700 truncate mt-0.5">${lastMsg ? lastMsg.text : ''}</div>
                   </div>
-                  <span class="text-slate-400 text-sm">›</span>
+                  <span class="text-stone-500 font-bold text-base">›</span>
                 </button>
               `;
             }).join('')}
@@ -1772,44 +1874,30 @@
         `;
       }
 
-      if (appId === 'loker') {
-        renderLokerApp('jobs');
-      }
-
-      if (appId === 'toko') {
-        renderTokoApp('device');
-      }
-
-      if (appId === 'kursus') {
-        renderKursusApp();
-      }
-
-      if (appId === 'properti') {
-        renderPropertiApp();
-      }
-
-      if (appId === 'tunas') {
-        renderTunasApp();
-      }
+      if (appId === 'loker') renderLokerApp('jobs');
+      if (appId === 'toko') renderTokoApp('device');
+      if (appId === 'kursus') renderKursusApp();
+      if (appId === 'properti') renderPropertiApp();
+      if (appId === 'tunas') renderTunasApp();
 
       if (appId === 'save') {
         const exportStr = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
         scr.innerHTML = `
-          <div class="font-pixel text-xs text-slate-300">⚙️ PENGATURAN & SAVE CODE</div>
-          <div class="pixel-card p-3 space-y-2">
-            <div class="font-bold text-amber-300">Backup / Pindah Perangkat</div>
-            <div class="text-sm text-slate-300">Salin kode save ini untuk memindahkan progres game antara HP dan Laptop.</div>
-            <textarea id="saveCodeArea" readonly rows="3" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-emerald-300 font-mono">${exportStr}</textarea>
-            <button onclick="copySaveCode()" class="pixel-btn w-full bg-sky-700 py-2 text-sm font-bold text-white">📋 Salin Kode Save</button>
+          <div class="font-pixel text-xs text-stone-800">⚙️ PENGATURAN & SAVE CODE</div>
+          <div class="cozy-card p-3 space-y-2">
+            <div class="font-bold text-amber-900">Backup / Pindah Perangkat</div>
+            <div class="text-sm text-stone-700">Salin kode save ini untuk memindahkan progres game antara HP dan Laptop.</div>
+            <textarea id="saveCodeArea" readonly rows="3" class="w-full bg-amber-50 border-2 border-amber-700/40 rounded-lg p-2 text-xs text-stone-900 font-mono">${exportStr}</textarea>
+            <button onclick="copySaveCode()" class="pixel-btn w-full bg-sky-400 border-2 border-sky-900 py-2 text-sm font-bold text-sky-950">📋 Salin Kode Save</button>
           </div>
 
-          <div class="pixel-card p-3 space-y-2">
-            <div class="font-bold text-sky-300">Muat Kode Save</div>
-            <textarea id="importCodeArea" rows="2" placeholder="Tempel kode save di sini..." class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-white font-mono"></textarea>
-            <button onclick="importSaveCode()" class="pixel-btn w-full bg-emerald-700 py-2 text-sm font-bold text-white">📥 Muat Progres</button>
+          <div class="cozy-card p-3 space-y-2">
+            <div class="font-bold text-sky-900">Muat Kode Save</div>
+            <textarea id="importCodeArea" rows="2" placeholder="Tempel kode save di sini..." class="w-full bg-white border-2 border-stone-400 rounded-lg p-2 text-xs text-stone-900 font-mono"></textarea>
+            <button onclick="importSaveCode()" class="pixel-btn w-full bg-emerald-400 border-2 border-emerald-900 py-2 text-sm font-bold text-emerald-950">📥 Muat Progres</button>
           </div>
 
-          <button onclick="resetFullGame()" class="pixel-btn w-full bg-rose-800 py-2.5 text-sm font-bold text-white">🗑️ Reset & Mulai Baru</button>
+          <button onclick="resetFullGame()" class="pixel-btn w-full bg-rose-500 border-2 border-rose-900 py-2.5 text-sm font-bold text-white">🗑️ Reset & Mulai Baru</button>
         `;
       }
     }
@@ -1822,16 +1910,16 @@
       saveGame();
 
       document.getElementById('phoneScreen').innerHTML = `
-        <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+        <div class="flex items-center justify-between border-b-2 border-stone-200 pb-2">
           <div>
-            <div class="font-bold text-white">${chat.name}</div>
-            <div class="text-xs text-green-400">${chat.role} • Online</div>
+            <div class="font-bold text-stone-900">${chat.name}</div>
+            <div class="text-xs text-green-700 font-bold">${chat.role} • Online</div>
           </div>
-          <button onclick="openPhoneApp('whatsup')" class="bg-slate-800 px-2.5 py-1 rounded-lg text-sm">← Daftar Chat</button>
+          <button onclick="openPhoneApp('whatsup')" class="bg-stone-200 border border-stone-400 px-2.5 py-1 rounded-lg text-sm font-bold text-stone-900">← Daftar Chat</button>
         </div>
         <div class="space-y-2.5 py-2">
           ${chat.messages.map(m => `
-            <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-3 text-base text-slate-100 leading-snug">
+            <div class="bg-white border-2 border-green-600/40 rounded-2xl p-3 text-base text-stone-900 leading-snug shadow-xs">
               ${m.text}
             </div>
           `).join('')}
@@ -1850,7 +1938,7 @@
 
     function takeEmergencyLoan(amount) {
       if (state.loan >= 1500000) return showToast('⚠️', 'Batas pinjaman darurat tercapai!');
-      state.loan += Math.round(amount * 1.1); // 10% admin fee
+      state.loan += Math.round(amount * 1.1);
       addTransaction('Pencairan Dana Darurat', amount);
       showToast('🆘', `Dana darurat ${formatRp(amount)} masuk ke rekening.`);
       openPhoneApp('bank');
@@ -1873,13 +1961,11 @@
     ============================================================================ */
     function renderLokerApp(subTab) {
       const scr = document.getElementById('phoneScreen');
-      const dev = DEVICES.find(d => d.id === state.device) || DEVICES[0];
-
       scr.innerHTML = `
-        <div class="font-pixel text-xs text-sky-400">💼 LOKERHUB & KURASI CV</div>
+        <div class="font-pixel text-xs text-sky-900">💼 LOKERHUB & KURASI CV</div>
         <div class="grid grid-cols-2 gap-2">
-          <button onclick="renderLokerApp('jobs')" class="py-2 rounded-xl font-bold text-sm ${subTab === 'jobs' ? 'bg-sky-600 text-white' : 'bg-slate-800 text-slate-300'}">📋 Daftar Loker</button>
-          <button onclick="renderLokerApp('cv')" class="py-2 rounded-xl font-bold text-sm ${subTab === 'cv' ? 'bg-sky-600 text-white' : 'bg-slate-800 text-slate-300'}">🗂️ Kurasi CV (${state.curatedPortfolio.length}/3)</button>
+          <button onclick="renderLokerApp('jobs')" class="py-2 rounded-xl font-bold text-sm border-2 ${subTab === 'jobs' ? 'choice-selected' : 'choice-unselected'}">📋 Daftar Loker</button>
+          <button onclick="renderLokerApp('cv')" class="py-2 rounded-xl font-bold text-sm border-2 ${subTab === 'cv' ? 'choice-selected' : 'choice-unselected'}">🗂️ Kurasi CV (${state.curatedPortfolio.length}/3)</button>
         </div>
 
         ${subTab === 'jobs' ? `
@@ -1887,22 +1973,22 @@
             ${JOBS_LIST.map(j => {
               const isCurrent = state.job && state.job.id === j.id;
               return `
-                <div class="pixel-card p-3 space-y-1.5">
+                <div class="cozy-card p-3 space-y-1.5">
                   <div class="flex justify-between items-start gap-2">
                     <div>
-                      <span class="bg-sky-950 text-sky-300 px-2 py-0.5 rounded text-xs font-bold">${j.portal}</span>
-                      <div class="font-bold text-white text-base mt-1">${j.title}</div>
+                      <span class="bg-sky-100 border border-sky-600 text-sky-950 px-2 py-0.5 rounded text-xs font-bold">${j.portal}</span>
+                      <div class="font-bold text-stone-900 text-base mt-1">${j.title}</div>
                     </div>
-                    <div class="text-right font-bold text-emerald-400 text-sm shrink-0">${formatRp(j.salary)}/bln</div>
+                    <div class="text-right font-bold text-emerald-700 text-sm shrink-0">${formatRp(j.salary)}/bln</div>
                   </div>
-                  <div class="text-xs text-slate-300">${j.desc}</div>
-                  <div class="flex flex-wrap gap-1 text-xs pt-1">
-                    <span class="bg-slate-900 px-2 py-0.5 rounded text-amber-200">Dress: ${j.dress.toUpperCase()}</span>
-                    ${j.reqCert ? '<span class="bg-slate-900 px-2 py-0.5 rounded text-purple-300">Wajib BNSP</span>' : ''}
-                    ${j.reqAdobee ? '<span class="bg-rose-950 px-2 py-0.5 rounded text-rose-200">Wajib Adobee Ori</span>' : ''}
-                    ${j.reqEnglish ? '<span class="bg-indigo-950 px-2 py-0.5 rounded text-indigo-200">Wajib English</span>' : ''}
+                  <div class="text-xs text-stone-700">${j.desc}</div>
+                  <div class="flex flex-wrap gap-1 text-xs font-bold pt-1">
+                    <span class="bg-amber-100 border border-amber-600 px-2 py-0.5 rounded text-amber-950">Dress: ${j.dress.toUpperCase()}</span>
+                    ${j.reqCert ? '<span class="bg-purple-100 border border-purple-600 px-2 py-0.5 rounded text-purple-950">Wajib BNSP</span>' : ''}
+                    ${j.reqAdobee ? '<span class="bg-rose-100 border border-rose-600 px-2 py-0.5 rounded text-rose-950">Wajib Adobee Ori</span>' : ''}
+                    ${j.reqEnglish ? '<span class="bg-indigo-100 border border-indigo-600 px-2 py-0.5 rounded text-indigo-950">Wajib English</span>' : ''}
                   </div>
-                  <button onclick="applyJob('${j.id}')" ${isCurrent ? 'disabled' : ''} class="pixel-btn w-full ${isCurrent ? 'bg-slate-700' : 'bg-emerald-600'} py-2 text-sm font-bold text-white mt-1">
+                  <button onclick="applyJob('${j.id}')" ${isCurrent ? 'disabled' : ''} class="pixel-btn w-full ${isCurrent ? 'bg-stone-300 text-stone-700' : 'bg-emerald-500 border-2 border-emerald-950 text-emerald-950'} py-2 text-sm font-bold mt-1">
                     ${isCurrent ? '✅ Pekerjaan Kamu Saat Ini' : '📩 Lamar Posisi Ini'}
                   </button>
                 </div>
@@ -1910,16 +1996,16 @@
             }).join('')}
           </div>
         ` : `
-          <div class="pixel-card p-3 space-y-2">
-            <div class="font-bold text-amber-300">Pilih Maksimal 3 Karya Terbaik untuk CV:</div>
-            <div class="text-xs text-slate-300">Karya yang relevan meningkatkan peluang diterima HRD.</div>
+          <div class="cozy-card p-3 space-y-2">
+            <div class="font-bold text-amber-900">Pilih Maksimal 3 Karya Terbaik untuk CV ${state.name}:</div>
+            <div class="text-xs text-stone-700">Karya yang relevan meningkatkan peluang diterima HRD.</div>
             <div class="space-y-2 pt-1">
               ${state.portfolio.map(p => {
                 const selected = state.curatedPortfolio.includes(p.id);
                 return `
-                  <button onclick="toggleCuratePorto('${p.id}')" class="w-full p-2.5 rounded-xl border text-left flex justify-between items-center ${selected ? 'bg-emerald-950/60 border-emerald-400 text-white' : 'bg-slate-900 border-slate-700 text-slate-300'}">
+                  <button onclick="toggleCuratePorto('${p.id}')" class="w-full p-2.5 rounded-xl border-2 text-left flex justify-between items-center font-bold ${selected ? 'choice-selected' : 'choice-unselected'}">
                     <span>${p.title}</span>
-                    <span>${selected ? '✅ Dipajang' : '+ Pilih'}</span>
+                    <span>${selected ? '✓ DIPAJANG' : '+ Pilih'}</span>
                   </button>
                 `;
               }).join('')}
@@ -1980,14 +2066,14 @@
         contentHtml = DEVICES.map(d => {
           const owned = state.device === d.id;
           return `
-            <div class="pixel-card p-3 space-y-1.5">
+            <div class="cozy-card p-3 space-y-1.5">
               <div class="flex justify-between items-start gap-2">
-                <div class="font-bold text-white">${d.name} <span class="text-xs text-amber-300">(Lv.${d.tier})</span></div>
-                <div class="font-bold text-emerald-400 text-sm shrink-0">${d.price === 0 ? 'Bawaan' : formatRp(d.price)}</div>
+                <div class="font-bold text-stone-900">${d.name} <span class="text-xs text-amber-800">(Lv.${d.tier})</span></div>
+                <div class="font-bold text-emerald-700 text-sm shrink-0">${d.price === 0 ? 'Bawaan' : formatRp(d.price)}</div>
               </div>
-              <div class="text-xs text-slate-300">${d.desc}</div>
-              <button onclick="buyDevice('${d.id}')" ${owned || d.price === 0 ? 'disabled' : ''} class="pixel-btn w-full ${owned ? 'bg-slate-700' : 'bg-amber-600'} py-1.5 text-sm font-bold text-white">
-                ${owned ? '✅ Terpasang di Meja' : '🛒 Beli & Pasang'}
+              <div class="text-xs text-stone-700">${d.desc}</div>
+              <button onclick="buyDevice('${d.id}')" ${owned || d.price === 0 ? 'disabled' : ''} class="pixel-btn w-full ${owned ? 'bg-stone-300 text-stone-700' : 'bg-amber-400 border-2 border-amber-900 text-amber-950'} py-1.5 text-sm font-bold">
+                ${owned ? '✓ Terpasang di Meja' : '🛒 Beli & Pasang'}
               </button>
             </div>
           `;
@@ -1996,14 +2082,14 @@
         contentHtml = PERIPHERALS.map(p => {
           const owned = state.peripherals.includes(p.id);
           return `
-            <div class="pixel-card p-3 space-y-1.5">
+            <div class="cozy-card p-3 space-y-1.5">
               <div class="flex justify-between items-start">
-                <div class="font-bold text-white">${p.name}</div>
-                <div class="font-bold text-emerald-400 text-sm">${formatRp(p.price)}</div>
+                <div class="font-bold text-stone-900">${p.name}</div>
+                <div class="font-bold text-emerald-700 text-sm">${formatRp(p.price)}</div>
               </div>
-              <div class="text-xs text-slate-300">${p.desc}</div>
-              <button onclick="buyPeripheral('${p.id}')" ${owned ? 'disabled' : ''} class="pixel-btn w-full ${owned ? 'bg-slate-700' : 'bg-amber-600'} py-1.5 text-sm font-bold text-white">
-                ${owned ? '✅ Sudah Dimiliki' : '🛒 Beli Sekarang'}
+              <div class="text-xs text-stone-700">${p.desc}</div>
+              <button onclick="buyPeripheral('${p.id}')" ${owned ? 'disabled' : ''} class="pixel-btn w-full ${owned ? 'bg-stone-300 text-stone-700' : 'bg-amber-400 border-2 border-amber-900 text-amber-950'} py-1.5 text-sm font-bold">
+                ${owned ? '✓ Sudah Dimiliki' : '🛒 Beli Sekarang'}
               </button>
             </div>
           `;
@@ -2017,14 +2103,14 @@
           if (f.type === 'cool' && state.coolLevel >= f.level) owned = true;
           if (f.type === 'cook' && state.cookingGear.includes(f.id)) owned = true;
           return `
-            <div class="pixel-card p-3 space-y-1.5">
+            <div class="cozy-card p-3 space-y-1.5">
               <div class="flex justify-between items-start">
-                <div class="font-bold text-white">${f.name}</div>
-                <div class="font-bold text-emerald-400 text-sm">${formatRp(f.price)}</div>
+                <div class="font-bold text-stone-900">${f.name}</div>
+                <div class="font-bold text-emerald-700 text-sm">${formatRp(f.price)}</div>
               </div>
-              <div class="text-xs text-slate-300">${f.desc}</div>
-              <button onclick="buyFurniture('${f.id}')" ${owned ? 'disabled' : ''} class="pixel-btn w-full ${owned ? 'bg-slate-700' : 'bg-amber-600'} py-1.5 text-sm font-bold text-white">
-                ${owned ? '✅ Terpasang di Kamar' : '🛒 Beli & Taruh di Kos'}
+              <div class="text-xs text-stone-700">${f.desc}</div>
+              <button onclick="buyFurniture('${f.id}')" ${owned ? 'disabled' : ''} class="pixel-btn w-full ${owned ? 'bg-stone-300 text-stone-700' : 'bg-amber-400 border-2 border-amber-900 text-amber-950'} py-1.5 text-sm font-bold">
+                ${owned ? '✓ Terpasang di Kamar' : '🛒 Beli & Taruh di Kos'}
               </button>
             </div>
           `;
@@ -2038,14 +2124,14 @@
           { key: 'raincoat', name: 'Jas Hujan Setelan Tebal', price: 85000, desc: 'Anti masuk angin saat kehujanan naik motor.' }
         ];
         contentHtml = outfits.map(o => `
-          <div class="pixel-card p-3 space-y-1.5">
+          <div class="cozy-card p-3 space-y-1.5">
             <div class="flex justify-between items-start">
-              <div class="font-bold text-white">${o.name}</div>
-              <div class="font-bold text-emerald-400 text-sm">${formatRp(o.price)}</div>
+              <div class="font-bold text-stone-900">${o.name}</div>
+              <div class="font-bold text-emerald-700 text-sm">${formatRp(o.price)}</div>
             </div>
-            <div class="text-xs text-slate-300">${o.desc}</div>
-            <button onclick="buyOutfit('${o.key}', ${o.price}, '${o.name}')" ${o.key === 'raincoat' && state.wardrobe.hasRaincoat ? 'disabled' : ''} class="pixel-btn w-full bg-amber-600 py-1.5 text-sm font-bold text-white">
-              ${o.key === 'raincoat' && state.wardrobe.hasRaincoat ? '✅ Sudah Punya Jas Hujan' : '🛒 Beli ke Lemari'}
+            <div class="text-xs text-stone-700">${o.desc}</div>
+            <button onclick="buyOutfit('${o.key}', ${o.price}, '${o.name}')" ${o.key === 'raincoat' && state.wardrobe.hasRaincoat ? 'disabled' : ''} class="pixel-btn w-full bg-amber-400 border-2 border-amber-900 py-1.5 text-sm font-bold text-amber-950">
+              ${o.key === 'raincoat' && state.wardrobe.hasRaincoat ? '✓ Sudah Punya Jas Hujan' : '🛒 Beli ke Lemari'}
             </button>
           </div>
         `).join('');
@@ -2053,13 +2139,13 @@
         contentHtml = SUBSCRIPTIONS.map(s => {
           const active = state.subs.includes(s.id);
           return `
-            <div class="pixel-card p-3 space-y-1.5">
+            <div class="cozy-card p-3 space-y-1.5">
               <div class="flex justify-between items-start">
-                <div class="font-bold text-white">${s.name}</div>
-                <div class="font-bold text-sky-300 text-sm">${formatRp(s.price)}/bln</div>
+                <div class="font-bold text-stone-900">${s.name}</div>
+                <div class="font-bold text-sky-800 text-sm">${formatRp(s.price)}/bln</div>
               </div>
-              <div class="text-xs text-slate-300">${s.desc}</div>
-              <button onclick="toggleSub('${s.id}')" class="pixel-btn w-full ${active ? 'bg-rose-700' : 'bg-emerald-600'} py-1.5 text-sm font-bold text-white">
+              <div class="text-xs text-stone-700">${s.desc}</div>
+              <button onclick="toggleSub('${s.id}')" class="pixel-btn w-full ${active ? 'bg-rose-500 border-2 border-rose-900 text-white' : 'bg-emerald-500 border-2 border-emerald-950 text-emerald-950'} py-1.5 text-sm font-bold">
                 ${active ? '✕ Berhenti Langganan' : '✓ Aktifkan Langganan'}
               </button>
             </div>
@@ -2068,10 +2154,10 @@
       }
 
       scr.innerHTML = `
-        <div class="font-pixel text-xs text-amber-400">🛒 TUKUPEDIA & SUBS</div>
+        <div class="font-pixel text-xs text-amber-900">🛒 TUKUPEDIA & SUBS</div>
         <div class="flex gap-1.5 overflow-x-auto pb-1">
           ${tabs.map(t => `
-            <button onclick="renderTokoApp('${t.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold shrink-0 ${cat === t.id ? 'bg-amber-600 text-white' : 'bg-slate-800 text-slate-300'}">${t.label}</button>
+            <button onclick="renderTokoApp('${t.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold shrink-0 border-2 ${cat === t.id ? 'choice-selected' : 'choice-unselected'}">${t.label}</button>
           `).join('')}
         </div>
         <div class="space-y-2.5">${contentHtml}</div>
@@ -2148,44 +2234,40 @@
     }
 
     /* ============================================================================
-       SKILLAKADEMI (MULTI-SESSION COURSES & CERTIFICATION)
+       SKILLAKADEMI
     ============================================================================ */
     function renderKursusApp() {
       const scr = document.getElementById('phoneScreen');
-      const dev = DEVICES.find(d => d.id === state.device) || DEVICES[0];
-
       scr.innerHTML = `
-        <div class="font-pixel text-xs text-indigo-400">🎓 SKILLAKADEMI & SERTIFIKASI</div>
-        <div class="text-xs text-slate-300">Selesaikan beberapa sesi kursus untuk membuka karier spesialis & gaji lebih besar.</div>
+        <div class="font-pixel text-xs text-indigo-900">🎓 SKILLAKADEMI & SERTIFIKASI</div>
+        <div class="text-xs text-stone-700">Selesaikan beberapa sesi kursus untuk membuka karier spesialis & gaji lebih besar.</div>
 
-        <!-- LSP Certification -->
-        <div class="pixel-card p-3 border-purple-500/60 space-y-1.5">
+        <div class="cozy-card p-3 border-purple-500 space-y-1.5">
           <div class="flex justify-between items-start">
-            <div class="font-bold text-purple-300">📜 Sertifikasi Kompetensi BNSP / LSP</div>
-            <div class="font-bold text-emerald-400 text-sm">Rp 400rb</div>
+            <div class="font-bold text-purple-900">📜 Sertifikasi Kompetensi BNSP / LSP</div>
+            <div class="font-bold text-emerald-700 text-sm">Rp 400rb</div>
           </div>
-          <div class="text-xs text-slate-300">Ujian sertifikasi resmi (1x ujian mini-game). Syarat masuk perusahaan korporat.</div>
-          <button onclick="takeCertExam()" ${state.hasCert ? 'disabled' : ''} class="pixel-btn w-full ${state.hasCert ? 'bg-slate-700' : 'bg-purple-600'} py-1.5 text-sm font-bold text-white">
-            ${state.hasCert ? '✅ Tersertifikasi Resmi' : '📝 Ikut Ujian Sertifikasi (1 Slot)'}
+          <div class="text-xs text-stone-700">Ujian sertifikasi resmi (1x ujian mini-game). Syarat masuk perusahaan korporat.</div>
+          <button onclick="takeCertExam()" ${state.hasCert ? 'disabled' : ''} class="pixel-btn w-full ${state.hasCert ? 'bg-stone-300 text-stone-700' : 'bg-purple-400 border-2 border-purple-950 text-purple-950'} py-1.5 text-sm font-bold">
+            ${state.hasCert ? '✓ Tersertifikasi Resmi' : '📝 Ikut Ujian Sertifikasi (1 Slot)'}
           </button>
         </div>
 
-        <!-- Multi-Session Courses -->
         <div class="space-y-2.5">
           ${COURSES.map(c => {
             const done = state.completedCourses.includes(c.id);
             const prog = state.courseProgress[c.id] || 0;
             const enrolled = prog > 0 || done;
             return `
-              <div class="pixel-card p-3 space-y-1.5">
+              <div class="cozy-card p-3 space-y-1.5">
                 <div class="flex justify-between items-start gap-2">
-                  <div class="font-bold text-white">${c.name}</div>
-                  <div class="font-bold text-amber-300 text-xs shrink-0">${done ? 'LULUS' : `${prog}/${c.sessions} Sesi`}</div>
+                  <div class="font-bold text-stone-900">${c.name}</div>
+                  <div class="font-bold text-amber-800 text-xs shrink-0">${done ? 'LULUS' : `${prog}/${c.sessions} Sesi`}</div>
                 </div>
-                <div class="text-xs text-slate-300">Membuka: ${c.unlocks}</div>
-                <div class="text-xs text-slate-400">Biaya Daftar: ${formatRp(c.price)} • Syarat Device Lv.${c.reqDevice}</div>
-                <button onclick="attendCourse('${c.id}')" ${done ? 'disabled' : ''} class="pixel-btn w-full ${done ? 'bg-slate-700' : 'bg-indigo-600'} py-1.5 text-sm font-bold text-white">
-                  ${done ? '✅ Sertifikat & Porto Didapat' : (enrolled ? `📚 Lanjut Sesi ${prog + 1}/${c.sessions} (1 Slot)` : `💳 Daftar & Mulai Sesi 1 (${formatRp(c.price)})`)}
+                <div class="text-xs text-stone-700">Membuka: ${c.unlocks}</div>
+                <div class="text-xs text-stone-500">Biaya Daftar: ${formatRp(c.price)} • Syarat Device Lv.${c.reqDevice}</div>
+                <button onclick="attendCourse('${c.id}')" ${done ? 'disabled' : ''} class="pixel-btn w-full ${done ? 'bg-stone-300 text-stone-700' : 'bg-indigo-400 border-2 border-indigo-950 text-indigo-950'} py-1.5 text-sm font-bold">
+                  ${done ? '✓ Sertifikat & Porto Didapat' : (enrolled ? `📚 Lanjut Sesi ${prog + 1}/${c.sessions} (1 Slot)` : `💳 Daftar & Mulai Sesi 1 (${formatRp(c.price)})`)}
                 </button>
               </div>
             `;
@@ -2212,14 +2294,14 @@
       state.slotsLeft -= 1;
       state.energy -= 18;
       state.stress += 5;
-      const step = state.subs.includes('metube') ? 2 : 1; // MeTube No-Ads accelerates learning!
+      const step = state.subs.includes('metube') ? 2 : 1;
       prog = Math.min(c.sessions, prog + step);
       state.courseProgress[cid] = prog;
 
       if (prog >= c.sessions) {
         state.completedCourses.push(cid);
         state.portfolio.push({ id: 'p_' + Date.now(), title: c.portoTitle, tag: c.portoTag });
-        showToast('🎓', `Selamat! Lulus ${c.name} & karya masuk portofolio!`);
+        showToast('🎓', `Selamat ${state.name}! Lulus ${c.name} & karya masuk portofolio!`);
       } else {
         showToast('📚', `Progres ${c.name}: ${prog}/${c.sessions} sesi selesai!`);
       }
@@ -2238,7 +2320,7 @@
         if (ratio >= 0.75) {
           state.hasCert = true;
           unlockTrophy('bnsp_cert', 'Desainer Tersertifikasi BNSP');
-          setSpeech('📜', 'LULUS SERTIFIKASI BNSP!', 'Kamu resmi menyandang gelar Junior Graphic Designer tersertifikasi!');
+          setSpeech('📜', 'LULUS SERTIFIKASI BNSP!', `Selamat ${state.name}, kamu resmi menyandang gelar Junior Graphic Designer tersertifikasi!`);
         } else {
           setSpeech('😥', 'BELUM LULUS UJIAN', 'Skor ujian sertifikasi kurang dari 75%. Coba pelajari dasar desain lagi.');
         }
@@ -2247,27 +2329,27 @@
     }
 
     /* ============================================================================
-       PROPERTI (PINDAH KOS / APARTEMEN / BELI RUMAH) & DEALER MOTOR
+       PROPERTI & DEALER MOTOR
     ============================================================================ */
     function renderPropertiApp() {
       const scr = document.getElementById('phoneScreen');
       scr.innerHTML = `
-        <div class="font-pixel text-xs text-purple-400">🏠 HUNIAN & DEALER MOTOR</div>
+        <div class="font-pixel text-xs text-purple-900">🏠 HUNIAN & DEALER MOTOR</div>
 
         <div class="space-y-2">
-          <div class="font-bold text-amber-300">Pindah Kos / Apartemen / Beli Rumah:</div>
+          <div class="font-bold text-amber-900">Pindah Kos / Apartemen / Beli Rumah:</div>
           ${Object.values(HOUSING_CATALOG).map(h => {
             const current = state.housing === h.id;
             const costLabel = h.isOwned ? formatRp(h.price) : `${formatRp(h.rent)}/bln`;
             return `
-              <div class="pixel-card p-3 space-y-1">
+              <div class="cozy-card p-3 space-y-1">
                 <div class="flex justify-between items-start">
-                  <div class="font-bold text-white">${h.name}</div>
-                  <div class="font-bold text-emerald-400 text-sm">${costLabel}</div>
+                  <div class="font-bold text-stone-900">${h.name}</div>
+                  <div class="font-bold text-emerald-700 text-sm">${costLabel}</div>
                 </div>
-                <div class="text-xs text-slate-300">${h.desc}</div>
-                <button onclick="moveHousing('${h.id}')" ${current ? 'disabled' : ''} class="pixel-btn w-full ${current ? 'bg-slate-700' : 'bg-purple-600'} py-1.5 text-sm font-bold text-white">
-                  ${current ? '✅ Hunian Saat Ini' : (h.isOwned ? '🏡 Beli Rumah Pribadi' : '🚚 Pindah ke Sini')}
+                <div class="text-xs text-stone-700">${h.desc}</div>
+                <button onclick="moveHousing('${h.id}')" ${current ? 'disabled' : ''} class="pixel-btn w-full ${current ? 'bg-stone-300 text-stone-700' : 'bg-purple-400 border-2 border-purple-950 text-purple-950'} py-1.5 text-sm font-bold">
+                  ${current ? '✓ Hunian Saat Ini' : (h.isOwned ? '🏡 Beli Rumah Pribadi' : '🚚 Pindah ke Sini')}
                 </button>
               </div>
             `;
@@ -2275,18 +2357,18 @@
         </div>
 
         <div class="space-y-2 pt-2">
-          <div class="font-bold text-amber-300">🏍️ Dealer Motor (Second & Baru):</div>
+          <div class="font-bold text-amber-900">🏍️ Dealer Motor (Second & Baru):</div>
           ${VEHICLES.map(v => {
             const current = state.vehicle === v.id;
             return `
-              <div class="pixel-card p-3 space-y-1">
+              <div class="cozy-card p-3 space-y-1">
                 <div class="flex justify-between items-start">
-                  <div class="font-bold text-white">${v.name}</div>
-                  <div class="font-bold text-sky-300 text-sm">${v.price === 0 ? 'Umum' : formatRp(v.price)}</div>
+                  <div class="font-bold text-stone-900">${v.name}</div>
+                  <div class="font-bold text-sky-800 text-sm">${v.price === 0 ? 'Umum' : formatRp(v.price)}</div>
                 </div>
-                <div class="text-xs text-slate-300">${v.desc}</div>
-                <button onclick="buyVehicle('${v.id}')" ${current || v.price === 0 ? 'disabled' : ''} class="pixel-btn w-full ${current ? 'bg-slate-700' : 'bg-sky-600'} py-1.5 text-sm font-bold text-white">
-                  ${current ? '✅ Kendaraan Aktif' : '🔑 Beli Motor Ini'}
+                <div class="text-xs text-stone-700">${v.desc}</div>
+                <button onclick="buyVehicle('${v.id}')" ${current || v.price === 0 ? 'disabled' : ''} class="pixel-btn w-full ${current ? 'bg-stone-300 text-stone-700' : 'bg-sky-400 border-2 border-sky-950 text-sky-950'} py-1.5 text-sm font-bold">
+                  ${current ? '✓ Kendaraan Aktif' : '🔑 Beli Motor Ini'}
                 </button>
               </div>
             `;
@@ -2320,41 +2402,41 @@
     }
 
     /* ============================================================================
-       TUNAS INVESTMENT APP (1-2 DAY REDEMPTION DELAY)
+       TUNAS INVESTMENT APP
     ============================================================================ */
     function renderTunasApp() {
       const scr = document.getElementById('phoneScreen');
       const pendingTotal = state.tunas.pendingWithdrawals.reduce((acc, w) => acc + w.amount, 0);
 
       scr.innerHTML = `
-        <div class="font-pixel text-xs text-teal-400">🌱 TUNAS REKSADANA</div>
-        <div class="text-xs text-slate-300">Pencairan dana membutuhkan waktu <b>1-2 hari bursa</b> masuk ke rekening.</div>
+        <div class="font-pixel text-xs text-teal-900">🌱 TUNAS REKSADANA</div>
+        <div class="text-xs text-stone-700">Pencairan dana membutuhkan waktu <b>1-2 hari bursa</b> masuk ke rekening.</div>
 
-        <div class="pixel-card p-3 space-y-2">
+        <div class="cozy-card p-3 space-y-2">
           <div class="flex justify-between">
-            <span class="font-bold text-white">Reksadana Pasar Uang (Stabil)</span>
-            <span class="font-bold text-emerald-400">${formatRp(state.tunas.pasarUang)}</span>
+            <span class="font-bold text-stone-900">Reksadana Pasar Uang (Stabil)</span>
+            <span class="font-bold text-emerald-700">${formatRp(state.tunas.pasarUang)}</span>
           </div>
           <div class="grid grid-cols-2 gap-2">
-            <button onclick="investTunas('pasarUang', 200000)" class="pixel-btn bg-teal-700 py-1.5 text-sm font-bold">+ Beli Rp 200rb</button>
-            <button onclick="redeemTunas('pasarUang', 1)" ${state.tunas.pasarUang <= 0 ? 'disabled' : ''} class="pixel-btn bg-slate-700 py-1.5 text-sm">Jual (Cair H+1)</button>
+            <button onclick="investTunas('pasarUang', 200000)" class="pixel-btn bg-teal-400 border-2 border-teal-900 py-1.5 text-sm font-bold text-teal-950">+ Beli Rp 200rb</button>
+            <button onclick="redeemTunas('pasarUang', 1)" ${state.tunas.pasarUang <= 0 ? 'disabled' : ''} class="pixel-btn bg-stone-200 border-2 border-stone-600 py-1.5 text-sm font-bold text-stone-900">Jual (Cair H+1)</button>
           </div>
         </div>
 
-        <div class="pixel-card p-3 space-y-2">
+        <div class="cozy-card p-3 space-y-2">
           <div class="flex justify-between">
-            <span class="font-bold text-white">Reksadana Saham (Fluktuatif)</span>
-            <span class="font-bold text-amber-300">${formatRp(state.tunas.saham)}</span>
+            <span class="font-bold text-stone-900">Reksadana Saham (Fluktuatif)</span>
+            <span class="font-bold text-amber-800">${formatRp(state.tunas.saham)}</span>
           </div>
           <div class="grid grid-cols-2 gap-2">
-            <button onclick="investTunas('saham', 300000)" class="pixel-btn bg-teal-700 py-1.5 text-sm font-bold">+ Beli Rp 300rb</button>
-            <button onclick="redeemTunas('saham', 2)" ${state.tunas.saham <= 0 ? 'disabled' : ''} class="pixel-btn bg-slate-700 py-1.5 text-sm">Jual (Cair H+2)</button>
+            <button onclick="investTunas('saham', 300000)" class="pixel-btn bg-teal-400 border-2 border-teal-900 py-1.5 text-sm font-bold text-teal-950">+ Beli Rp 300rb</button>
+            <button onclick="redeemTunas('saham', 2)" ${state.tunas.saham <= 0 ? 'disabled' : ''} class="pixel-btn bg-stone-200 border-2 border-stone-600 py-1.5 text-sm font-bold text-stone-900">Jual (Cair H+2)</button>
           </div>
         </div>
 
         ${pendingTotal > 0 ? `
-          <div class="bg-amber-950/60 border border-amber-500 p-3 rounded-xl text-sm text-amber-200">
-            ⏳ Dana dalam proses pencairan bursa: <b>${formatRp(pendingTotal)}</b>
+          <div class="bg-amber-100 border-2 border-amber-600 p-3 rounded-xl text-sm text-amber-950 font-bold">
+            ⏳ Dana dalam proses pencairan bursa: ${formatRp(pendingTotal)}
           </div>
         ` : ''}
       `;
@@ -2425,10 +2507,9 @@
     let mgSession = null;
 
     function generateDistinctColorQuestion(usedHues) {
-      // Pick a base hue at least 45 degrees away from previously used hues in this session
       let baseHue = Math.floor(Math.random() * 360);
       let tries = 0;
-      while (usedHues.some(h => Math.abs(h - baseHue) < 45) && tries < 20) {
+      while (usedHues.some(h => Math.abs(h - baseHue) < 48) && tries < 20) {
         baseHue = (baseHue + 67) % 360;
         tries++;
       }
@@ -2436,21 +2517,21 @@
 
       const compHue = (baseHue + 180) % 360;
       const wrongHue1 = (baseHue + 65) % 360;
-      const wrongHue2 = (baseHue + 280) % 360;
+      const wrongHue2 = (baseHue + 285) % 360;
 
-      const baseHex = `hsl(${baseHue}, 78%, 52%)`;
-      const compHex = `hsl(${compHue}, 78%, 52%)`;
-      const w1Hex = `hsl(${wrongHue1}, 75%, 52%)`;
-      const w2Hex = `hsl(${wrongHue2}, 75%, 52%)`;
+      const baseHex = `hsl(${baseHue}, 78%, 50%)`;
+      const compHex = `hsl(${compHue}, 78%, 50%)`;
+      const w1Hex = `hsl(${wrongHue1}, 75%, 50%)`;
+      const w2Hex = `hsl(${wrongHue2}, 75%, 50%)`;
 
       return {
         visualHtml: `
           <div class="flex items-center justify-center gap-4">
-            <div class="w-16 h-16 rounded-xl border-2 border-white shadow-lg" style="background:${baseHex}"></div>
-            <span class="text-2xl">+</span>
-            <div class="w-16 h-16 rounded-xl border-2 border-dashed border-slate-400 flex items-center justify-center text-2xl">?</div>
+            <div class="w-16 h-16 rounded-xl border-2 border-stone-800 shadow" style="background:${baseHex}"></div>
+            <span class="text-2xl font-bold">+</span>
+            <div class="w-16 h-16 rounded-xl border-2 border-dashed border-stone-500 flex items-center justify-center text-2xl font-bold">?</div>
           </div>
-          <div class="text-xs text-slate-400 mt-2">Hue Utama: ${baseHue}°</div>
+          <div class="text-xs text-stone-600 font-bold mt-2">Hue Utama: ${baseHue}°</div>
         `,
         q: 'Pilih pasangan warna Komplementer (kontras berseberangan) yang paling tepat!',
         colorSwatches: [compHex, w1Hex, w2Hex],
@@ -2490,7 +2571,6 @@
       document.getElementById('mgVisualBox').innerHTML = qObj.visualHtml;
       document.getElementById('mgQuestion').textContent = qObj.q;
 
-      // Shuffle answer positions cleanly
       const indexedOpts = qObj.opts.map((text, idx) => ({
         text,
         isCorrect: idx === qObj.ans,
@@ -2498,9 +2578,9 @@
       })).sort(() => Math.random() - 0.5);
 
       document.getElementById('mgOptions').innerHTML = indexedOpts.map(o => `
-        <button onclick="answerMiniGame(${o.isCorrect})" class="pixel-btn w-full bg-slate-800 hover:bg-slate-700 border-2 border-slate-600 p-3 text-left flex items-center gap-3">
-          ${o.swatch ? `<span class="w-7 h-7 rounded-lg border border-white shrink-0" style="background:${o.swatch}"></span>` : ''}
-          <span class="text-lg text-white">${o.text}</span>
+        <button onclick="answerMiniGame(${o.isCorrect})" class="pixel-btn w-full bg-white hover:bg-amber-100 border-2 border-amber-800 p-3 text-left flex items-center gap-3">
+          ${o.swatch ? `<span class="w-7 h-7 rounded-lg border-2 border-stone-800 shrink-0" style="background:${o.swatch}"></span>` : ''}
+          <span class="text-lg font-bold text-stone-900">${o.text}</span>
         </button>
       `).join('');
     }
@@ -2523,6 +2603,7 @@
        BOOT ON WINDOW LOAD
     ============================================================================ */
     window.onload = function () {
+      renderSetupHairOptions();
       if (loadGame()) {
         document.getElementById('setupModal').classList.add('hidden');
         generateCompetitions();
