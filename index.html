@@ -1,0 +1,2809 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Desain Survival: Anak Rantau 16-Bit</title>
+    <!-- 16-Bit Cozy Retro Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            /* Warm Stardew Valley-inspired Wood & Parchment Palette */
+            --bg-sky: #251d29;
+            --wood-dark: #3b2316;
+            --wood-mid: #5c3722;
+            --wood-light: #855233;
+            --wood-border: #24130a;
+            --parchment: #f5e6c8;
+            --parchment-dark: #e3cfa8;
+            --ink-dark: #2c1b10;
+            --ink-muted: #6b4c35;
+            --gold-accent: #f4b41b;
+            --green-stardew: #48a842;
+            --red-stardew: #d94338;
+            --blue-stardew: #3b82c4;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-sky);
+            background-image: radial-gradient(#382c3e 1px, transparent 1px);
+            background-size: 16px 16px;
+            color: var(--ink-dark);
+            font-family: 'VT323', monospace;
+            font-size: 20px;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            image-rendering: pixelated;
+        }
+
+        .font-pixel {
+            font-family: 'Press Start 2P', cursive;
+            line-height: 1.45;
+        }
+
+        .font-vt {
+            font-family: 'VT323', monospace;
+        }
+
+        /* Stardew-Style Wooden Frame & Warm Parchment Box */
+        .wood-frame {
+            background-color: var(--parchment);
+            border: 4px solid var(--wood-border);
+            box-shadow:
+                inset 0 0 0 3px var(--wood-light),
+                inset 0 0 0 6px var(--wood-dark),
+                0 5px 0 rgba(0, 0, 0, 0.55);
+            border-radius: 8px;
+        }
+
+        .wood-header {
+            background-color: var(--wood-mid);
+            color: #fff3d6;
+            border-bottom: 4px solid var(--wood-border);
+            box-shadow: inset 0 2px 0 var(--wood-light);
+        }
+
+        .parchment-card {
+            background-color: var(--parchment-dark);
+            border: 3px solid #9c7a54;
+            box-shadow: inset 2px 2px 0 #fff5e0, inset -2px -2px 0 #c4a379;
+            border-radius: 6px;
+        }
+
+        /* Tactile Pixel Buttons */
+        .pixel-btn {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 9px;
+            padding: 9px 11px;
+            border: 3px solid var(--wood-border);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.06s ease, filter 0.1s ease;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            box-shadow: inset 2px 2px 0 rgba(255,255,255,0.35), inset -2px -2px 0 rgba(0,0,0,0.3), 0 3px 0 var(--wood-border);
+        }
+
+        .pixel-btn:hover:not(:disabled) {
+            filter: brightness(1.08);
+        }
+
+        .pixel-btn:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: inset 2px 2px 0 rgba(0,0,0,0.3), 0 0px 0 var(--wood-border);
+        }
+
+        .pixel-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            filter: grayscale(0.75);
+        }
+
+        .btn-wood    { background-color: var(--wood-light); color: #fff6e5; }
+        .btn-gold    { background-color: var(--gold-accent); color: #24130a; }
+        .btn-green   { background-color: var(--green-stardew); color: #fff; }
+        .btn-red     { background-color: var(--red-stardew); color: #fff; }
+        .btn-blue    { background-color: var(--blue-stardew); color: #fff; }
+        .btn-purple  { background-color: #7e57c2; color: #fff; }
+
+        .tab-active {
+            background-color: var(--gold-accent) !important;
+            color: #24130a !important;
+            transform: translateY(2px);
+        }
+
+        /* Progress Bars */
+        .bar-shell {
+            background-color: #24130a;
+            border: 2px solid #6b4c35;
+            height: 15px;
+            padding: 2px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            transition: width 0.25s steps(8);
+        }
+
+        /* Smartphone Pixel Chassis */
+        .phone-chassis {
+            background-color: #1f2430;
+            border: 5px solid #0d1017;
+            border-radius: 22px;
+            box-shadow:
+                inset 0 0 0 3px #3b4459,
+                0 12px 30px rgba(0,0,0,0.8);
+        }
+
+        .phone-screen {
+            background-color: #eef2f7;
+            border: 3px solid #0d1017;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        #sceneCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--parchment-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--wood-light);
+            border: 2px solid var(--parchment-dark);
+            border-radius: 4px;
+        }
+
+        @keyframes bobble {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+        .animate-bobble {
+            animation: bobble 1.6s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- ==================== ONBOARDING / SETUP MODAL ==================== -->
+    <div id="setupModal" class="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-3 overflow-y-auto">
+        <div class="wood-frame max-w-2xl w-full p-4 sm:p-6 my-auto">
+            <div class="text-center border-b-3 border-[#9c7a54] pb-3 mb-4">
+                <span class="inline-block bg-[#48a842] text-white font-pixel text-[9px] px-2.5 py-1 rounded border-2 border-[#24130a] mb-2">
+                    16-BIT COZY LIFE & DESIGN SIM
+                </span>
+                <h1 class="font-pixel text-base sm:text-xl text-[#3b2316]">DESAIN SURVIVAL:<br>ANAK RANTAU 16-BIT</h1>
+                <p class="text-[#5c3722] text-lg sm:text-xl mt-1.5">
+                    Lulusan DKV bermodal nekad merantau ke ibu kota bawa <b>Lptp Warisan Kuliah</b>, sisa tabungan Rp 2.500.000, dan mimpi jadi desainer sukses!
+                </p>
+            </div>
+
+            <div class="space-y-3.5">
+                <!-- Nama Karakter -->
+                <div class="parchment-card p-3">
+                    <label class="font-pixel text-[10px] text-[#3b2316] block mb-1.5">1. NAMA DESAINER PERANTAU:</label>
+                    <input id="inputName" type="text" maxlength="16" value="Bima" placeholder="Ketik namamu..."
+                        class="w-full bg-[#fff9ed] border-3 border-[#5c3722] rounded px-3 py-1.5 text-[#2c1b10] font-pixel text-xs focus:outline-none focus:border-[#f4b41b]">
+                </div>
+
+                <!-- Pilihan Kos Awal -->
+                <div class="parchment-card p-3">
+                    <label class="font-pixel text-[10px] text-[#3b2316] block mb-2">2. PILIH TIPE KOS AWAL (Tagihan Tiap 30 Hari):</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div onclick="selectSetup('kos', 'gang')" id="setup-kos-gang"
+                            class="cursor-pointer border-3 border-[#f4b41b] bg-[#fff8e7] p-2.5 rounded transition">
+                            <div class="font-pixel text-[10px] text-[#3b2316]">🏠 KOS GANG SEMPIT</div>
+                            <div class="text-[#48a842] text-lg font-bold">Rp 650.000 / bulan</div>
+                            <div class="text-[#5c3722] text-base leading-tight mt-1">Murah meriah! Tapi jauh dari pusat kota (-12 Energi & +10 Stres tiap WFO).</div>
+                        </div>
+                        <div onclick="selectSetup('kos', 'kota')" id="setup-kos-kota"
+                            class="cursor-pointer border-3 border-[#9c7a54] bg-[#e3cfa8] p-2.5 rounded transition opacity-80">
+                            <div class="font-pixel text-[10px] text-[#3b2316]">🏢 KOS EKSKLUSIF KOTA</div>
+                            <div class="text-[#d94338] text-lg font-bold">Rp 1.650.000 / bulan</div>
+                            <div class="text-[#5c3722] text-base leading-tight mt-1">Dekat stasiun & kantor! Hemat Energi (-4 Energi, +3 Stres), tapi sewa mencekik.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pilihan Transportasi -->
+                <div class="parchment-card p-3">
+                    <label class="font-pixel text-[10px] text-[#3b2316] block mb-2">3. PILIH TRANSPORTASI HARIAN:</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div onclick="selectSetup('transport', 'transum')" id="setup-trans-transum"
+                            class="cursor-pointer border-3 border-[#f4b41b] bg-[#fff8e7] p-2.5 rounded transition">
+                            <div class="font-pixel text-[10px] text-[#3b82c4]">🚆 KRL & TRANSKOTA</div>
+                            <div class="text-[#48a842] text-lg font-bold">Rp 12.000 / perjalanan</div>
+                            <div class="text-[#5c3722] text-base leading-tight mt-1">Irit ongkos & bebas servis, tapi desak-desakan jam sibuk bikin Stres naik.</div>
+                        </div>
+                        <div onclick="selectSetup('transport', 'motor')" id="setup-trans-motor"
+                            class="cursor-pointer border-3 border-[#9c7a54] bg-[#e3cfa8] p-2.5 rounded transition opacity-80">
+                            <div class="font-pixel text-[10px] text-[#d97706]">🛵 MOTOR BEBEK KAMPUNG</div>
+                            <div class="text-[#d94338] text-lg font-bold">Pertamini Rp 25.000 / isi</div>
+                            <div class="text-[#5c3722] text-base leading-tight mt-1">Sat-set & hemat waktu, tapi wajib isi bensin & rawan ban bocor/ganti oli!</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-2 pt-1">
+                    <button onclick="startNewGame()" class="pixel-btn btn-green flex-1 py-3 text-xs">
+                        ▶ MULAI MERANTAU SEKARANG!
+                    </button>
+                    <button id="btnContinueSave" onclick="loadSavedGame()" class="pixel-btn btn-blue hidden py-3 text-xs">
+                        💾 LANJUTKAN SAVE
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOP WOODEN HUD BAR ==================== -->
+    <header class="wood-header px-2.5 py-2 sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <!-- Calendar & Weather -->
+            <div class="flex items-center gap-2">
+                <div class="bg-[#24130a] border-2 border-[#855233] rounded px-2.5 py-1">
+                    <div class="font-pixel text-[10px] sm:text-xs text-[#f4b41b]" id="hudCalendar">BLN 1 • HARI 1 (SEN)</div>
+                    <div class="text-sm sm:text-base text-[#f5e6c8] leading-none mt-1" id="hudTimeWeather">☀️ PAGI • CERAH</div>
+                </div>
+                <div class="bg-[#24130a] border-2 border-[#855233] rounded px-2.5 py-1 hidden sm:block">
+                    <div class="font-pixel text-[10px] text-[#7dd3fc]" id="hudNameRole">Bima • Jobseeker</div>
+                    <div class="text-sm text-[#e3cfa8] leading-none mt-1" id="hudRentLeft">Sewa Kos: 29 hari lagi</div>
+                </div>
+            </div>
+
+            <!-- Vital Stats: Cash, Token Listrik, Energy, Mood/Stress -->
+            <div class="flex flex-wrap items-center gap-2 flex-1 justify-end">
+                <!-- Rekening Utama -->
+                <div onclick="openPhoneApp('bank')" class="cursor-pointer bg-[#1b3319] border-2 border-[#48a842] rounded px-2.5 py-1 hover:brightness-110" title="Klik buka JagoanBank">
+                    <div class="font-pixel text-[8px] text-[#a7f3d0]">JAGOANBANK</div>
+                    <div class="font-pixel text-[10px] sm:text-xs text-[#6ee7b7] mt-0.5" id="hudMoney">Rp 2.500.000</div>
+                </div>
+
+                <!-- Token Listrik -->
+                <div onclick="openPhoneApp('shop')" class="cursor-pointer bg-[#2b2210] border-2 border-[#f4b41b] rounded px-2 py-1 hover:brightness-110" title="Meteran Token Listrik Kos">
+                    <div class="font-pixel text-[8px] text-[#fde68a]">⚡ TOKEN KOS</div>
+                    <div class="font-pixel text-[10px] text-[#f4b41b] mt-0.5" id="hudToken">65 kWh</div>
+                </div>
+
+                <!-- Energy -->
+                <div class="bg-[#24130a] border-2 border-[#855233] rounded px-2 py-1 min-w-[96px] sm:min-w-[115px]">
+                    <div class="flex justify-between font-pixel text-[8px] text-[#fde047] mb-1">
+                        <span>ENERGI</span>
+                        <span id="hudEnergyTxt">100%</span>
+                    </div>
+                    <div class="bar-shell">
+                        <div id="hudEnergyBar" class="bar-fill bg-[#facc15]" style="width: 100%"></div>
+                    </div>
+                </div>
+
+                <!-- Stress -->
+                <div class="bg-[#24130a] border-2 border-[#855233] rounded px-2 py-1 min-w-[96px] sm:min-w-[115px]">
+                    <div class="flex justify-between font-pixel text-[8px] text-[#fda4af] mb-1">
+                        <span>STRES</span>
+                        <span id="hudStressTxt">15%</span>
+                    </div>
+                    <div class="bar-shell">
+                        <div id="hudStressBar" class="bar-fill bg-[#f43f5e]" style="width: 15%"></div>
+                    </div>
+                </div>
+
+                <!-- OPEN SMARTPHONE BUTTON (STAR FEATURE) -->
+                <button onclick="togglePhoneModal()" class="pixel-btn btn-gold relative !py-2 !px-2.5 animate-bobble" title="Buka Smartphone Anak Rantau">
+                    📱 BUKA HP
+                    <span id="phoneNotifBadge" class="hidden absolute -top-2 -right-2 bg-[#d94338] text-white font-pixel text-[8px] px-1.5 py-0.5 rounded-full border-2 border-[#24130a]">1</span>
+                </button>
+
+                <!-- Audio & Save -->
+                <div class="flex gap-1">
+                    <button onclick="toggleSound()" id="btnSound" class="pixel-btn btn-wood !p-2" title="Suara 16-Bit">🔊</button>
+                    <button onclick="saveGame(true)" class="pixel-btn btn-blue !p-2" title="Simpan Game">💾</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN GAMEPLAY LAYOUT ==================== -->
+    <main class="max-w-6xl w-full mx-auto p-2.5 sm:p-3 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-3">
+        
+        <!-- LEFT PANEL: 16-BIT PIXEL ROOM CANVAS + STATUS + LOGS (5 cols) -->
+        <div class="lg:col-span-5 flex flex-col gap-3">
+            <!-- Stardew-style Cozy Room Canvas -->
+            <div class="wood-frame relative overflow-hidden aspect-[16/10] bg-[#1e1824]">
+                <canvas id="sceneCanvas"></canvas>
+
+                <!-- Room Location Pill -->
+                <div class="absolute top-2 left-2 bg-[#24130a]/90 border-2 border-[#f4b41b] px-2 py-0.5 rounded">
+                    <span id="sceneBadge" class="font-pixel text-[8px] text-[#f4b41b]">📍 KAMAR KOS</span>
+                </div>
+
+                <!-- Token Beeping / Blackout Warning -->
+                <div id="tokenWarningPill" class="hidden absolute top-2 right-2 bg-[#d94338] border-2 border-white px-2 py-0.5 rounded animate-pulse">
+                    <span id="tokenWarningText" class="font-pixel text-[8px] text-white">⚡ TIT.. TIT.. TOKEN HABIS!</span>
+                </div>
+
+                <!-- Floating Toast -->
+                <div id="canvasToast" class="hidden absolute bottom-2 left-2 right-2 bg-[#24130a]/95 border-2 border-[#f4b41b] p-2 rounded text-center">
+                    <p id="canvasToastText" class="font-pixel text-[9px] text-[#fff3d6]"></p>
+                </div>
+            </div>
+
+            <!-- Designer Profile & Day Time Progression -->
+            <div class="wood-frame p-3">
+                <div class="grid grid-cols-3 gap-2 text-center">
+                    <div class="parchment-card p-2">
+                        <div class="font-pixel text-[8px] text-[#6b4c35]">SKILL DESAIN</div>
+                        <div class="font-pixel text-xs text-[#7e57c2] mt-1" id="statSkill">Lv. 1</div>
+                        <div class="text-sm text-[#5c3722]" id="statXp">XP: 0/100</div>
+                    </div>
+                    <div class="parchment-card p-2">
+                        <div class="font-pixel text-[8px] text-[#6b4c35]">PORTFOLIO</div>
+                        <div class="font-pixel text-xs text-[#3b82c4] mt-1" id="statPorto">15%</div>
+                        <div class="text-sm text-[#5c3722]" id="statReputasi">Rep: 60%</div>
+                    </div>
+                    <div class="parchment-card p-2">
+                        <div class="font-pixel text-[8px] text-[#6b4c35]">INVEST TUNAS</div>
+                        <div class="font-pixel text-[10px] text-[#48a842] mt-1" id="statInvestTotal">Rp 0</div>
+                        <div class="text-sm text-[#5c3722]" id="statPassive">Stok: Rp 0/hr</div>
+                    </div>
+                </div>
+
+                <!-- Time Slot & Sleep Bar -->
+                <div class="mt-2.5 parchment-card p-2.5 flex items-center justify-between gap-2">
+                    <div>
+                        <div class="font-pixel text-[9px] text-[#3b2316]">SLOT WAKTU HARI INI:</div>
+                        <div class="text-lg font-bold text-[#5c3722]" id="timeSlotText">3 / 3 Slot Tersisa</div>
+                    </div>
+                    <button onclick="sleepNextDay()" class="pixel-btn btn-purple py-2.5">
+                        🌙 TIDUR & LANJUT HARI
+                    </button>
+                </div>
+            </div>
+
+            <!-- Activity Journal -->
+            <div class="wood-frame p-3 flex-1 flex flex-col min-h-[165px] max-h-[235px]">
+                <div class="flex justify-between items-center border-b-2 border-[#9c7a54] pb-1 mb-1.5">
+                    <span class="font-pixel text-[9px] text-[#3b2316]">📖 CATATAN HARIAN ANAK RANTAU</span>
+                    <button onclick="confirmResetModal()" class="text-sm underline text-[#d94338] font-bold">Reset Game</button>
+                </div>
+                <div id="eventLog" class="overflow-y-auto space-y-1 pr-1 text-lg leading-snug flex-1">
+                    <!-- Logs injected dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT PANEL: ACTION WORKSPACE & PORTALS (7 cols) -->
+        <div class="lg:col-span-7 flex flex-col gap-3">
+            <!-- Navigation Tabs -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <button onclick="switchTab('work')" id="tab-work" class="pixel-btn btn-wood tab-active py-2.5">
+                    🎨 KERJA & KOS
+                </button>
+                <button onclick="switchTab('jobs')" id="tab-jobs" class="pixel-btn btn-wood py-2.5">
+                    💼 LOKERHUB
+                </button>
+                <button onclick="switchTab('hustle')" id="tab-hustle" class="pixel-btn btn-wood py-2.5">
+                    🏆 LOMBA & GIGS
+                </button>
+                <button onclick="switchTab('shop')" id="tab-shop" class="pixel-btn btn-wood py-2.5">
+                    🛒 TOKO & SUBS
+                </button>
+            </div>
+
+            <!-- Dynamic Workspace Container -->
+            <div id="tabContent" class="wood-frame p-3 sm:p-4 flex-1 overflow-y-auto min-h-[430px]">
+                <!-- Rendered via JS -->
+            </div>
+        </div>
+    </main>
+
+    <!-- ==================== INTERACTIVE 16-BIT SMARTPHONE MODAL ==================== -->
+    <div id="phoneModal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-3">
+        <div class="phone-chassis w-full max-w-[390px] p-3 flex flex-col">
+            <!-- Speaker Notch -->
+            <div class="flex justify-center items-center gap-2 mb-2">
+                <div class="w-12 h-1.5 bg-[#0d1017] rounded-full"></div>
+                <div class="w-2 h-2 bg-[#3b82c4] rounded-full"></div>
+            </div>
+
+            <!-- Phone Screen -->
+            <div class="phone-screen flex flex-col h-[530px] max-h-[82vh]">
+                <!-- Status Bar -->
+                <div class="bg-[#111827] text-white px-3 py-1.5 flex justify-between items-center font-pixel text-[8px]">
+                    <span id="phoneClock">09:00 • 4G+</span>
+                    <div class="flex items-center gap-2">
+                        <span id="phoneBatteryText" class="text-[#4ade80]">🔋 85%</span>
+                    </div>
+                </div>
+
+                <!-- App Header -->
+                <div id="phoneAppHeader" class="bg-[#1e293b] text-white px-3 py-2 flex justify-between items-center border-b-2 border-[#0f172a]">
+                    <button onclick="openPhoneApp('home')" id="phoneBackBtn" class="hidden font-pixel text-[9px] text-[#facc15]">◀ HOME</button>
+                    <span id="phoneAppTitle" class="font-pixel text-[10px] text-white">📱 RANTAU-OS 16</span>
+                    <button onclick="chargePhoneAction()" class="bg-[#22c55e] text-black font-pixel text-[8px] px-1.5 py-0.5 rounded" title="Cas HP pakai listrik kos / Powerbank">⚡ CAS</button>
+                </div>
+
+                <!-- App Dynamic Body -->
+                <div id="phoneBody" class="flex-1 overflow-y-auto p-3 bg-[#f1f5f9] text-[#0f172a]">
+                    <!-- Rendered dynamically by phone router -->
+                </div>
+            </div>
+
+            <!-- Physical Home / Close Button -->
+            <div class="mt-2.5 flex justify-center">
+                <button onclick="togglePhoneModal()" class="pixel-btn btn-red w-full !py-2">
+                    ✖ TUTUP SMARTPHONE
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== GRAPHIC DESIGN MINI-GAME MODAL ==================== -->
+    <div id="minigameModal" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-3">
+        <div class="wood-frame max-w-xl w-full p-4">
+            <div class="flex justify-between items-center border-b-3 border-[#9c7a54] pb-2 mb-3">
+                <div>
+                    <span class="bg-[#3b82c4] text-white font-pixel text-[8px] px-2 py-0.5 rounded">SPRINT DESAIN 16-BIT</span>
+                    <h2 id="mgTitle" class="font-pixel text-xs text-[#3b2316] mt-1">KERJAKAN REVISI KLIEN!</h2>
+                </div>
+                <div class="text-right">
+                    <div class="font-pixel text-xs text-[#d94338]" id="mgTimer">⏱️ 15.0s</div>
+                    <div class="font-pixel text-[10px] text-[#48a842]" id="mgScore">0 / 5</div>
+                </div>
+            </div>
+
+            <div id="mgBuffsBanner" class="text-base text-[#5c3722] mb-2 font-bold">
+                <!-- Active software/hardware buffs -->
+            </div>
+
+            <div class="bg-[#24130a] border-4 border-[#5c3722] rounded p-3 min-h-[235px] flex flex-col justify-between">
+                <div class="bg-[#3b2316] border-2 border-[#f4b41b] p-2 rounded text-center mb-2">
+                    <span class="font-pixel text-[9px] sm:text-[10px] text-[#f4b41b]" id="mgPrompt">KLIK LAYER YANG BENAR!</span>
+                </div>
+
+                <div id="mgGrid" class="grid grid-cols-3 gap-2 my-auto">
+                    <!-- Mini-game buttons -->
+                </div>
+
+                <div id="mgLagWarning" class="hidden mt-2 text-center font-pixel text-[8px] text-[#fda4af] animate-pulse">
+                    ⚠️ LPTP WARISAN NGE-FREEZE! RAM PENUH...
+                </div>
+            </div>
+
+            <div class="mt-3 flex justify-between items-center">
+                <span class="text-base text-[#5c3722]" id="mgTip">Hindari tombol merah revisi dadakan!</span>
+                <button onclick="abortMiniGame()" class="pixel-btn btn-red !text-[8px]">BATALKAN</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== GENERAL DIALOG / EVENT MODAL ==================== -->
+    <div id="dialogModal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-3">
+        <div class="wood-frame max-w-md w-full p-4 text-center">
+            <h3 id="dlgTitle" class="font-pixel text-xs text-[#3b2316] border-b-2 border-[#9c7a54] pb-2 mb-3">NOTIFIKASI</h3>
+            <div id="dlgBody" class="parchment-card p-3 text-left text-lg text-[#2c1b10] mb-4 max-h-[280px] overflow-y-auto"></div>
+            <div id="dlgActions" class="flex justify-center gap-2 flex-wrap"></div>
+        </div>
+    </div>
+
+    <!-- ==================== ENDING / GAME OVER MODAL ==================== -->
+    <div id="endingModal" class="hidden fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-3">
+        <div class="wood-frame max-w-lg w-full p-5 text-center">
+            <div id="endEmoji" class="text-5xl mb-2">🏆</div>
+            <h2 id="endTitle" class="font-pixel text-sm sm:text-base text-[#3b2316] mb-2">ENDING TERCAPAI!</h2>
+            <p id="endDesc" class="text-xl text-[#5c3722] mb-4"></p>
+
+            <div class="parchment-card p-3 text-left mb-4 space-y-1 text-lg">
+                <div class="font-pixel text-[9px] text-[#3b2316] mb-1">📊 REKAP PERJALANAN MERANTAU:</div>
+                <div>• Lama Merantau: <b id="endDays">0 Hari</b></div>
+                <div>• Karir Tertinggi: <b id="endJob">-</b></div>
+                <div>• Total Kekayaan Bersih: <b id="endWealth">Rp 0</b></div>
+                <div>• Skill & Portfolio: <b id="endSkill">Lv. 1 (0%)</b></div>
+            </div>
+
+            <button onclick="resetToSetup()" class="pixel-btn btn-green w-full py-3">
+                🔄 MAIN LAGI DARI AWAL
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================================================
+           1. 16-BIT RETRO AUDIO SYNTHESIZER (WEB AUDIO API - ZERO EXTERNAL URLS)
+           ========================================================================== */
+        class ChiptuneSFX {
+            constructor() {
+                this.ctx = null;
+                this.muted = false;
+            }
+            init() {
+                if (!this.ctx) {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AC();
+                }
+                if (this.ctx.state === 'suspended') this.ctx.resume();
+            }
+            tone(freq, type = 'square', dur = 0.09, vol = 0.07, delay = 0) {
+                if (this.muted) return;
+                try {
+                    this.init();
+                    const o = this.ctx.createOscillator();
+                    const g = this.ctx.createGain();
+                    o.type = type;
+                    o.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+                    g.gain.setValueAtTime(vol, this.ctx.currentTime + delay);
+                    g.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + dur);
+                    o.connect(g);
+                    g.connect(this.ctx.destination);
+                    o.start(this.ctx.currentTime + delay);
+                    o.stop(this.ctx.currentTime + delay + dur);
+                } catch (e) {}
+            }
+            click() { this.tone(540, 'square', 0.05, 0.05); }
+            notif() {
+                this.tone(880, 'sine', 0.08, 0.08, 0);
+                this.tone(1174.66, 'sine', 0.14, 0.08, 0.08);
+            }
+            coin() {
+                this.tone(987.77, 'square', 0.07, 0.07, 0);
+                this.tone(1318.51, 'square', 0.16, 0.07, 0.07);
+            }
+            success() {
+                this.tone(523.25, 'triangle', 0.09, 0.09, 0);
+                this.tone(659.25, 'triangle', 0.09, 0.09, 0.09);
+                this.tone(783.99, 'triangle', 0.09, 0.09, 0.18);
+                this.tone(1046.50, 'triangle', 0.22, 0.09, 0.27);
+            }
+            error() {
+                this.tone(210, 'sawtooth', 0.14, 0.08, 0);
+                this.tone(160, 'sawtooth', 0.22, 0.08, 0.13);
+            }
+            beepToken() {
+                this.tone(1400, 'square', 0.06, 0.05, 0);
+            }
+        }
+        const sfx = new ChiptuneSFX();
+
+        /* ==========================================================================
+           2. PARODIED GAME DATA (HARDWARE, SUBSCRIPTIONS, PORTALS, CONTESTS)
+           ========================================================================== */
+        const DAYS_OF_WEEK = ['SEN', 'SEL', 'RAB', 'KAM', 'JUM', 'SAB', 'MIN'];
+
+        const DEVICES = [
+            {
+                id: 'warisan',
+                name: 'Lptp Warisan Kuliah',
+                short: 'Lptp Warisan',
+                price: 0,
+                tier: 1,
+                lagChance: 0.42,
+                stressMod: 5,
+                timeBonus: 0,
+                desc: 'RAM 4GB, baterai bocor, kipas bunyi kayak helikopter kalau buka Potoshop + Ilustrador barengan.'
+            },
+            {
+                id: 'kantoran',
+                name: 'Lptp Kantoran Bekas',
+                short: 'Lptp Kantoran',
+                price: 3800000,
+                tier: 2,
+                lagChance: 0.12,
+                stressMod: 0,
+                timeBonus: 2,
+                desc: 'RAM 16GB SSD bekas lelang kantor! Badak buat ngerjain revisi agensi & PigMa tanpa drama.'
+            },
+            {
+                id: 'geming',
+                name: 'Lptp Geming RGB / PearBook',
+                short: 'Lptp Geming RGB',
+                price: 9800000,
+                tier: 3,
+                lagChance: 0.0,
+                stressMod: -4,
+                timeBonus: 4,
+                desc: 'Layar 100% DCI-P3, render 3D & motion kilat! Syarat wajib buat loker bergaji tinggi di LinkUp.'
+            }
+        ];
+
+        const SUBSCRIPTIONS = [
+            {
+                id: 'spotipie',
+                name: 'Spotipie Premium',
+                price: 55000,
+                icon: '🎧',
+                desc: 'Dengerin lo-fi & playlist kerja tanpa iklan: Stres kerja & KRL berkurang -4 poin!'
+            },
+            {
+                id: 'metube',
+                name: 'MeTube No-Ads',
+                price: 69000,
+                icon: '📺',
+                desc: 'Nonton tutorial desain lancar jaya: XP Skill & naik Portfolio 2x lebih cepat!'
+            },
+            {
+                id: 'kanpa',
+                name: 'Kanpa Pro',
+                price: 95000,
+                icon: '✨',
+                desc: 'Akses template instan: Mini-game desain hanya butuh 4 langkah (bukan 5) & +2s waktu!'
+            },
+            {
+                id: 'sigma',
+                name: 'Sigma Pro (UI/UX)',
+                price: 145000,
+                icon: '📐',
+                desc: 'Wajib punya buat loker UI/UX bergaji besar & menaikkan bayaran freelance +20%!'
+            },
+            {
+                id: 'netplik',
+                name: 'Netplik HD',
+                price: 65000,
+                icon: '🎬',
+                desc: 'Nonton maraton di kos akhir pekan: Turunkan Stres -28 poin tanpa keluar duit jajan!'
+            }
+        ];
+
+        const HOUSING = {
+            gang: { id: 'gang', name: 'Kos Gang Sempit', rent: 650000, energyCost: 12, stressCost: 10 },
+            kota: { id: 'kota', name: 'Kos Eksklusif Kota', rent: 1650000, energyCost: 4, stressCost: 3 }
+        };
+
+        // Gaji magang disesuaikan realita Rp 1.1jt - 1.5jt/bulan (~Rp 50rb - 68rb/hari kerja)
+        const JOBS = [
+            {
+                id: 'mk_umkm',
+                portal: 'MagangKuy',
+                title: 'Intern Desain Konten UMKM',
+                company: 'Warung Kopi Senja',
+                type: 'Magang',
+                mode: 'WFO',
+                dailyPay: 52000,
+                monthlyEst: 1150000,
+                reqSkill: 1,
+                reqPorto: 10,
+                reqDevice: 1,
+                reqSigma: false,
+                chance: 0.88,
+                desc: 'Uang saku Rp 1,15jt/bln. Bikin feed sosmed & promo menu. Bebas cabut kapan aja kalau dapet Full-Time!'
+            },
+            {
+                id: 'mk_studio',
+                portal: 'MagangKuy',
+                title: 'Junior Graphic Intern',
+                company: 'Studio Kreasi Lokal',
+                type: 'Magang',
+                mode: 'Hybrid',
+                dailyPay: 68000,
+                monthlyEst: 1500000,
+                reqSkill: 2,
+                reqPorto: 22,
+                reqDevice: 1,
+                reqSigma: false,
+                chance: 0.75,
+                desc: 'Uang saku Rp 1,5jt/bln. Banyak belajar layout & revisi langsung dari Art Director.'
+            },
+            {
+                id: 'glitz_socmed',
+                portal: 'Glitz',
+                title: 'Social Media Designer',
+                company: 'PT Kilat Digital Startup',
+                type: 'Full-Time',
+                mode: 'WFO',
+                dailyPay: 185000,
+                monthlyEst: 4100000,
+                reqSkill: 2,
+                reqPorto: 30,
+                reqDevice: 1,
+                reqSigma: false,
+                chance: 0.55,
+                desc: 'Startup anak muda! Kerja sat-set bikin carousel & ads. Gaji Full-Time standar fresh grad.'
+            },
+            {
+                id: 'jobgang_inhouse',
+                portal: 'JobGang',
+                title: 'In-House Graphic Designer',
+                company: 'CV Sari Roti & Pangan',
+                type: 'Full-Time',
+                mode: 'WFO',
+                dailyPay: 215000,
+                monthlyEst: 4750000,
+                reqSkill: 3,
+                reqPorto: 38,
+                reqDevice: 2,
+                reqSigma: false,
+                chance: 0.48,
+                desc: 'Perusahaan stabil, wajib bawa laptop pribadi minimal Lptp Kantoran Bekas.'
+            },
+            {
+                id: 'glitz_uiux',
+                portal: 'Glitz',
+                title: 'Product & UI Designer',
+                company: 'NusaPay Fintech',
+                type: 'Full-Time',
+                mode: 'Hybrid',
+                dailyPay: 270000,
+                monthlyEst: 5950000,
+                reqSkill: 4,
+                reqPorto: 52,
+                reqDevice: 2,
+                reqSigma: true,
+                chance: 0.40,
+                desc: 'Wajib punya langganan Sigma Pro & Lptp Kantoran untuk kolaborasi design system!'
+            },
+            {
+                id: 'linkup_remote',
+                portal: 'LinkUp',
+                title: 'Remote Visual Brand Designer',
+                company: 'PixelCraft SG (Remote)',
+                type: 'Full-Time',
+                mode: 'WFH / Remote',
+                dailyPay: 390000,
+                monthlyEst: 8600000,
+                reqSkill: 6,
+                reqPorto: 72,
+                reqDevice: 2,
+                reqSigma: true,
+                chance: 0.30,
+                desc: 'Full WFH dari kamar kos tanpa ongkos KRL! Saingan ketat, portofolio wajib tajam.'
+            },
+            {
+                id: 'linkup_senior',
+                portal: 'LinkUp',
+                title: 'Lead Creative & Motion Designer',
+                company: 'Aether Studio Global',
+                type: 'Full-Time',
+                mode: 'WFH / Remote',
+                dailyPay: 540000,
+                monthlyEst: 11800000,
+                reqSkill: 8,
+                reqPorto: 88,
+                reqDevice: 3,
+                reqSigma: true,
+                chance: 0.24,
+                desc: 'Loker sultan! Wajib Lptp Geming RGB / PearBook & Sigma Pro. Gaji tembus 11 jutaan!'
+            }
+        ];
+
+        const FREELANCE_GIGS = [
+            { id: 'fg_banner', title: 'Spanduk & Menu Warung Pecel', pay: 110000, energy: 20, stress: 12, xp: 22, porto: 3, reqSkill: 1, reqSigma: false },
+            { id: 'fg_feed', title: 'Paket 6 Feed IG Olshop Skincare', pay: 210000, energy: 26, stress: 16, xp: 32, porto: 5, reqSkill: 2, reqSigma: false },
+            { id: 'fg_logo', title: 'Redesign Logo & Kemasan Kopi', pay: 360000, energy: 32, stress: 20, xp: 45, porto: 7, reqSkill: 3, reqSigma: false },
+            { id: 'fg_app', title: 'Wireframe & UI Aplikasi Kurir', pay: 620000, energy: 38, stress: 24, xp: 65, porto: 10, reqSkill: 5, reqSigma: true }
+        ];
+
+        const CONTESTS = [
+            {
+                id: 'ct_poster',
+                title: 'Lomba Poster Festival Kopi Nusantara',
+                fee: 25000,
+                prize1: 750000,
+                prize2: 300000,
+                portoWin: 8,
+                reqSkill: 1,
+                winChance: 0.38,
+                desc: 'Biaya daftar ringan, cocok buat asah mental & nambah isi portofolio!'
+            },
+            {
+                id: 'ct_jersey',
+                title: 'Sayembara Desain Jersey Tim E-Sport',
+                fee: 50000,
+                prize1: 1800000,
+                prize2: 650000,
+                portoWin: 13,
+                reqSkill: 3,
+                winChance: 0.28,
+                desc: 'Peserta ramai! Butuh permainan tipografi & pola geometris yang berani.'
+            },
+            {
+                id: 'ct_logo_kota',
+                title: 'Sayembara Nasional Logo HUT Kota',
+                fee: 75000,
+                prize1: 4500000,
+                prize2: 1500000,
+                portoWin: 20,
+                reqSkill: 5,
+                winChance: 0.20,
+                desc: 'Hadiah utama Rp 4,5 Juta! Kalau menang, reputasi & portofolio langsung meroket.'
+            }
+        ];
+
+        /* ==========================================================================
+           3. GAME STATE & INITIALIZATION
+           ========================================================================== */
+        let setupData = { kos: 'gang', transport: 'transum' };
+        let state = null;
+        let currentTab = 'work';
+        let portalFilter = 'All';
+        let phoneOpen = false;
+        let phoneRoute = 'home';
+        let activeChatId = null;
+
+        function createInitialState(name, kosId, transportId) {
+            return {
+                name: name || 'Bima',
+                day: 1,
+                month: 1,
+                slotsLeft: 3,
+                maxSlots: 3,
+                money: 2500000,
+                tokenKwh: 65, // Meteran token listrik kos
+                phoneBattery: 85,
+                hasPowerbank: false,
+                hasFan: false,
+                hasAC: false,
+                energy: 100,
+                stress: 15,
+                skillLevel: 1,
+                skillXp: 0,
+                portfolio: 15,
+                reputation: 60,
+                kos: kosId,
+                transport: transportId,
+                fuel: transportId === 'motor' ? 100 : 0,
+                deviceId: 'warisan',
+                subs: {
+                    spotipie: false,
+                    metube: false,
+                    kanpa: false,
+                    sigma: false,
+                    netplik: false
+                },
+                // Microstock Passive Income
+                microstockAssets: 0,
+                // Current Job
+                currentJob: null,
+                daysWorkedInJob: 0,
+                fullTimeDays: 0,
+                workedToday: false,
+                appliedToday: [],
+                highestCareer: 'Fresh Graduate Jobseeker',
+                // JagoanBank Mutations
+                mutations: [
+                    { day: 1, title: 'Saldo Awal Merantau', amount: 2500000, type: 'in' }
+                ],
+                // Tunas Mutual Funds (Ala Bibit - Cair dalam 1-2 hari kerja!)
+                tunas: {
+                    pasarUang: 0, // Safe, +0.15%/day, 1 day redemption
+                    saham: 0,     // Volatile (-1.5% to +2.5%/day), 2 days redemption
+                    pendingWithdrawals: [] // { id, fundName, amount, daysLeft }
+                },
+                // Peer Loan (Utang kita ke teman)
+                myDebtToFriend: 0,
+                debtDueDay: 0,
+                // WhatsUp Chat Threads
+                chats: [
+                    {
+                        id: 'ibu',
+                        name: 'Ibu di Kampung ❤️',
+                        avatar: '👩',
+                        unread: true,
+                        messages: [
+                            { sender: 'them', text: 'Nak, sudah sampai kos dengan selamat? Jangan lupa makan ya, uang saku dihemat-hemat.', day: 1 }
+                        ],
+                        actionType: 'family_check'
+                    },
+                    {
+                        id: 'teman_kos',
+                        name: 'Dimas (Teman Kuliah)',
+                        avatar: '🧑',
+                        unread: true,
+                        messages: [
+                            { sender: 'them', text: 'Woy desainerrr! Gimana kosan baru? Kalo tanggal tua kepepet kabarin aja, atau kalo lo lagi banyak duit gue boleh pinjem hehe.', day: 1 }
+                        ],
+                        actionType: 'friend_idle',
+                        lentToFriend: 0,
+                        friendRepayDay: 0
+                    },
+                    {
+                        id: 'kantor',
+                        name: 'Grup Kantor / Klien 💼',
+                        avatar: '🏢',
+                        unread: false,
+                        messages: [
+                            { sender: 'them', text: 'Selamat datang! Lamar kerja di LokerHub atau ambil proyek freelance dulu ya.', day: 1 }
+                        ],
+                        actionType: 'none'
+                    }
+                ],
+                logs: [
+                    { day: 1, text: `Hari pertama merantau di kota besar! Token listrik kos terisi 65 kWh.`, type: 'info' },
+                    { day: 1, text: `Cek tombol [📱 BUKA HP] di atas untuk lihat JagoanBank, WhatsUp, dan Investasi Tunas!`, type: 'tip' }
+                ]
+            };
+        }
+
+        window.onload = function() {
+            const saved = localStorage.getItem('desain_survival_16bit_v2');
+            if (saved) {
+                document.getElementById('btnContinueSave').classList.remove('hidden');
+            }
+            initCanvas();
+            startCanvasLoop();
+        };
+
+        function selectSetup(cat, val) {
+            sfx.click();
+            setupData[cat] = val;
+            if (cat === 'kos') {
+                document.getElementById('setup-kos-gang').className = val === 'gang'
+                    ? 'cursor-pointer border-3 border-[#f4b41b] bg-[#fff8e7] p-2.5 rounded transition'
+                    : 'cursor-pointer border-3 border-[#9c7a54] bg-[#e3cfa8] p-2.5 rounded transition opacity-80';
+                document.getElementById('setup-kos-kota').className = val === 'kota'
+                    ? 'cursor-pointer border-3 border-[#f4b41b] bg-[#fff8e7] p-2.5 rounded transition'
+                    : 'cursor-pointer border-3 border-[#9c7a54] bg-[#e3cfa8] p-2.5 rounded transition opacity-80';
+            } else {
+                document.getElementById('setup-trans-transum').className = val === 'transum'
+                    ? 'cursor-pointer border-3 border-[#f4b41b] bg-[#fff8e7] p-2.5 rounded transition'
+                    : 'cursor-pointer border-3 border-[#9c7a54] bg-[#e3cfa8] p-2.5 rounded transition opacity-80';
+                document.getElementById('setup-trans-motor').className = val === 'motor'
+                    ? 'cursor-pointer border-3 border-[#f4b41b] bg-[#fff8e7] p-2.5 rounded transition'
+                    : 'cursor-pointer border-3 border-[#9c7a54] bg-[#e3cfa8] p-2.5 rounded transition opacity-80';
+            }
+        }
+
+        function startNewGame() {
+            sfx.success();
+            const rawName = document.getElementById('inputName').value.trim();
+            state = createInitialState(rawName || 'Bima', setupData.kos, setupData.transport);
+            document.getElementById('setupModal').classList.add('hidden');
+            saveGame(false);
+            updateAllUI();
+        }
+
+        function saveGame(toast = true) {
+            if (!state) return;
+            localStorage.setItem('desain_survival_16bit_v2', JSON.stringify(state));
+            if (toast) {
+                sfx.coin();
+                showCanvasToast('💾 Game berhasil disimpan!');
+            }
+        }
+
+        function loadSavedGame() {
+            try {
+                const raw = localStorage.getItem('desain_survival_16bit_v2');
+                if (!raw) return;
+                state = JSON.parse(raw);
+                sfx.success();
+                document.getElementById('setupModal').classList.add('hidden');
+                updateAllUI();
+            } catch (e) {
+                openDialog('⚠️ Gagal Memuat Save', 'File penyimpanan rusak. Silakan mulai permainan baru.');
+            }
+        }
+
+        function confirmResetModal() {
+            sfx.click();
+            openDialog(
+                '🔄 RESET PERMAINAN?',
+                'Semua progress merantau, tabungan Tunas, dan portofolio akan dihapus. Yakin?',
+                `<button onclick="resetToSetup()" class="pixel-btn btn-red">YA, RESET</button>
+                 <button onclick="closeDialog()" class="pixel-btn btn-wood">BATAL</button>`
+            );
+        }
+
+        function resetToSetup() {
+            sfx.click();
+            closeDialog();
+            document.getElementById('endingModal').classList.add('hidden');
+            document.getElementById('setupModal').classList.remove('hidden');
+        }
+
+        function toggleSound() {
+            sfx.muted = !sfx.muted;
+            document.getElementById('btnSound').textContent = sfx.muted ? '🔇' : '🔊';
+            if (!sfx.muted) sfx.click();
+        }
+
+        /* ==========================================================================
+           4. CORE ECONOMY, BANK MUTATIONS, ELECTRIC TOKEN & DAY CYCLE
+           ========================================================================== */
+        function rp(num) {
+            return 'Rp ' + Math.floor(num).toLocaleString('id-ID');
+        }
+
+        function getDevice() {
+            return DEVICES.find(d => d.id === state.deviceId) || DEVICES[0];
+        }
+
+        function recordTransaction(title, amount, type) {
+            // type: 'in' or 'out'
+            if (type === 'in') state.money += amount;
+            else state.money -= amount;
+
+            state.mutations.unshift({
+                day: state.day,
+                title,
+                amount,
+                type
+            });
+            if (state.mutations.length > 35) state.mutations.pop();
+        }
+
+        function addLog(text, type = 'normal') {
+            state.logs.unshift({ day: state.day, text, type });
+            if (state.logs.length > 45) state.logs.pop();
+            renderLogs();
+        }
+
+        function showCanvasToast(msg) {
+            const box = document.getElementById('canvasToast');
+            document.getElementById('canvasToastText').textContent = msg;
+            box.classList.remove('hidden');
+            clearTimeout(window._cToast);
+            window._cToast = setTimeout(() => box.classList.add('hidden'), 3400);
+        }
+
+        function gainSkillAndPorto(xpAmount, portoAmount) {
+            const mult = state.subs.metube ? 2 : 1;
+            const finalXp = xpAmount * mult;
+            const finalPorto = Math.round(portoAmount * (state.subs.metube ? 1.5 : 1));
+
+            state.skillXp += finalXp;
+            const req = state.skillLevel * 100;
+            if (state.skillXp >= req) {
+                state.skillXp -= req;
+                state.skillLevel++;
+                sfx.success();
+                addLog(`⭐ LEVEL UP! Skill Desain naik menjadi Lv. ${state.skillLevel}!`, 'success');
+                showCanvasToast(`⭐ SKILL DESAIN LV. ${state.skillLevel}!`);
+            }
+            state.portfolio = Math.min(100, Math.max(0, state.portfolio + finalPorto));
+        }
+
+        function adjustVitals({ energy = 0, stress = 0 }) {
+            state.energy = Math.max(0, Math.min(100, state.energy + energy));
+            state.stress = Math.max(0, Math.min(100, state.stress + stress));
+            checkEndingsAndGameOver();
+        }
+
+        function useTimeSlot(count = 1) {
+            if (state.slotsLeft < count) {
+                sfx.error();
+                showCanvasToast('🌙 Waktu hari ini habis! Klik [Tidur & Lanjut Hari].');
+                return false;
+            }
+            state.slotsLeft -= count;
+            // Battery drains slightly each time slot
+            state.phoneBattery = Math.max(0, state.phoneBattery - 12);
+            // Token listrik drains if room power is on
+            if (state.tokenKwh > 0) {
+                const drain = state.hasAC ? 5 : 3;
+                state.tokenKwh = Math.max(0, state.tokenKwh - drain);
+                if (state.tokenKwh > 0 && state.tokenKwh <= 15) {
+                    sfx.beepToken();
+                    addLog(`⚡ Meteran token listrik bunyi "Tit.. tit.. tit.." (Sisa ${state.tokenKwh} kWh)! Segera beli token!`, 'warn');
+                } else if (state.tokenKwh === 0) {
+                    sfx.error();
+                    addLog(`🌑 MATI LAMPU! Token listrik kos habis (0 kWh)! Tidak bisa kerja dari kos & ngecas HP.`, 'danger');
+                }
+            }
+            return true;
+        }
+
+        function checkRoomPowerRequired() {
+            if (state.tokenKwh <= 0) {
+                sfx.error();
+                openDialog(
+                    '🌑 LISTRIK KOS MATI (0 kWh)!',
+                    'Meteran token listrik kosmu habis! Lampu, Wi-Fi, dan colokan charger mati.<br><br>Beli <b>Token Listrik Kos</b> dulu di tab <b>[Toko & Subs]</b> atau lewat aplikasi <b>TukuPedia</b> di HP!'
+                );
+                return false;
+            }
+            return true;
+        }
+
+        function sleepNextDay() {
+            sfx.click();
+            state.day++;
+            state.slotsLeft = state.maxSlots;
+            state.appliedToday = [];
+
+            // 1. Check if skipped work
+            if (state.currentJob && !state.workedToday) {
+                state.reputation = Math.max(0, state.reputation - 12);
+                state.stress = Math.min(100, state.stress + 12);
+                addLog(`⚠️ Kamu absen tanpa kabar dari ${state.currentJob.company}! Reputasi turun (-12%) & Stres +12.`, 'danger');
+                if (state.reputation <= 15) {
+                    addLog(`❌ DIPECAT! Kontrakmu di ${state.currentJob.company} diputus karena sering bolos.`, 'danger');
+                    state.currentJob = null;
+                }
+            }
+            state.workedToday = false;
+
+            // 2. Sleep Energy & Stress Recovery (Affected by Electric Token & AC/Fan!)
+            let energyRecover = state.kos === 'kota' ? 42 : 34;
+            let stressRecover = 8;
+            if (state.tokenKwh <= 0) {
+                energyRecover = Math.floor(energyRecover * 0.5);
+                stressRecover = 0;
+                addLog(`🥵 Tidur gerah tanpa kipas/listrik karena token habis! Energi hanya pulih +${energyRecover}%.`, 'warn');
+            } else {
+                state.tokenKwh = Math.max(0, state.tokenKwh - (state.hasAC ? 6 : 3));
+                if (state.hasAC) { energyRecover += 15; stressRecover += 6; }
+                else if (state.hasFan) { energyRecover += 6; stressRecover += 2; }
+            }
+
+            state.energy = Math.min(100, state.energy + energyRecover);
+            state.stress = Math.max(0, state.stress - stressRecover);
+
+            // 3. Microstock Passive Income Payout every 3 days
+            if (state.microstockAssets > 0 && state.day % 3 === 0) {
+                const passive = state.microstockAssets * 18000;
+                recordTransaction(`Royalti MicroStok (${state.microstockAssets} aset)`, passive, 'in');
+                addLog(`🎨 Royalti pasif MicroStok masuk ke JagoanBank: +${rp(passive)}!`, 'success');
+            }
+
+            // 4. Tunas Mutual Fund Daily Yield & Pending Withdrawals
+            processTunasDaily();
+
+            // 5. Friend Loan Repayment Check
+            const friendChat = state.chats.find(c => c.id === 'teman_kos');
+            if (friendChat && friendChat.lentToFriend > 0 && state.day >= friendChat.friendRepayDay) {
+                const repaid = friendChat.lentToFriend;
+                recordTransaction('Transfer Masuk: Dimas Bayar Utang', repaid, 'in');
+                friendChat.lentToFriend = 0;
+                friendChat.unread = true;
+                friendChat.messages.push({
+                    sender: 'them',
+                    text: `Bro! Ini gue transfer balik ${rp(repaid)} ya. Makasih banyak udah bantuin pas tanggal tua kemaren! 🙏`,
+                    day: state.day
+                });
+                state.reputation = Math.min(100, state.reputation + 5);
+                addLog(`📱 WhatsUp dari Dimas: Utang ${rp(repaid)} sudah ditransfer balik ke JagoanBank!`, 'success');
+            }
+
+            // Check my own debt due
+            if (state.myDebtToFriend > 0 && state.day > state.debtDueDay) {
+                state.reputation = Math.max(0, state.reputation - 15);
+                state.stress = Math.min(100, state.stress + 10);
+                addLog(`⚠️ Kamu telat bayar pinjaman ke Dimas! Reputasi turun -15% & Stres +10.`, 'danger');
+            }
+
+            // 6. Trigger Random WhatsUp Drama Events (Boss revision / Friend asking loan / Mom)
+            triggerRandomWhatsUpEvent();
+
+            // 7. Monthly Rent & Subscriptions Billing every 30 days
+            if (state.day % 30 === 0) {
+                state.month++;
+                const rent = HOUSING[state.kos].rent;
+                recordTransaction(`Bayar Sewa ${HOUSING[state.kos].name}`, rent, 'out');
+                
+                let subTotal = 0;
+                SUBSCRIPTIONS.forEach(s => {
+                    if (state.subs[s.id]) {
+                        subTotal += s.price;
+                        recordTransaction(`Auto-Debit ${s.name}`, s.price, 'out');
+                    }
+                });
+
+                addLog(`🧾 TAGIHAN BULAN KE-${state.month}: Sewa Kos -${rp(rent)} & Langganan Apps -${rp(subTotal)}.`, 'danger');
+                openDialog(
+                    `🧾 TAGIHAN BULAN KE-${state.month}`,
+                    `Waktunya pembayaran rutin bulanan:<br><br>
+                    • Sewa ${HOUSING[state.kos].name}: <b>-${rp(rent)}</b><br>
+                    • Langganan Digital Aktif: <b>-${rp(subTotal)}</b><br>
+                    <hr class="my-2 border-[#9c7a54]">
+                    Total Terpotong dari JagoanBank: <b class="text-[#d94338]">-${rp(rent + subTotal)}</b>`
+                );
+            } else {
+                addLog(`--- HARI KE-${state.day} (${DAYS_OF_WEEK[(state.day - 1) % 7]}) --- Tidur nyenyak (+${energyRecover}% Energi, -${stressRecover} Stres).`, 'info');
+            }
+
+            if (!checkEndingsAndGameOver()) {
+                saveGame(false);
+                updateAllUI();
+            }
+        }
+
+        function processTunasDaily() {
+            // Pasar Uang: steady +0.15% daily
+            if (state.tunas.pasarUang > 0) {
+                const gain = Math.max(150, Math.round(state.tunas.pasarUang * 0.0015));
+                state.tunas.pasarUang += gain;
+            }
+            // Reksadana Saham: volatile -1.4% to +2.4% daily
+            if (state.tunas.saham > 0) {
+                const rate = (Math.random() * 0.038) - 0.014;
+                state.tunas.saham = Math.max(0, Math.round(state.tunas.saham * (1 + rate)));
+            }
+            // Pending withdrawals countdown
+            const stillPending = [];
+            state.tunas.pendingWithdrawals.forEach(w => {
+                w.daysLeft--;
+                if (w.daysLeft <= 0) {
+                    recordTransaction(`Pencairan Tunas (${w.fundName})`, w.amount, 'in');
+                    addLog(`📈 Dana pencairan Tunas (${w.fundName}) sebesar ${rp(w.amount)} sudah cair ke JagoanBank!`, 'success');
+                } else {
+                    stillPending.push(w);
+                }
+            });
+            state.tunas.pendingWithdrawals = stillPending;
+        }
+
+        function triggerRandomWhatsUpEvent() {
+            const roll = Math.random();
+            if (state.currentJob && roll < 0.28) {
+                // Late night boss revision chat
+                const chat = state.chats.find(c => c.id === 'kantor');
+                chat.unread = true;
+                chat.actionType = 'boss_revisi';
+                chat.messages.push({
+                    sender: 'them',
+                    text: `Halo ${state.name}, sori ganggu! Klien minta revisi warna & ukuran logo buat dipresentasiin besok pagi. Bisa tolong beresin sekarang?`,
+                    day: state.day
+                });
+                sfx.notif();
+                addLog(`📱 WhatsUp baru dari Grup Kantor! Cek HP untuk merespons.`, 'warn');
+            } else if (roll >= 0.28 && roll < 0.48) {
+                // Friend asking to borrow money
+                const friend = state.chats.find(c => c.id === 'teman_kos');
+                if (friend.lentToFriend === 0) {
+                    friend.unread = true;
+                    friend.actionType = 'friend_borrow';
+                    friend.messages.push({
+                        sender: 'them',
+                        text: `Bro ${state.name}, lagi pegang duit lebih gak? Gue pinjem Rp 150.000 dulu dong buat bayar servis motor, 4 hari lagi gajian pasti gue balikin! 🙏`,
+                        day: state.day
+                    });
+                    sfx.notif();
+                    addLog(`📱 WhatsUp masuk dari Dimas (Teman Kuliah)!`, 'info');
+                }
+            } else if (roll >= 0.48 && roll < 0.65) {
+                // Family check-in
+                const ibu = state.chats.find(c => c.id === 'ibu');
+                ibu.unread = true;
+                ibu.actionType = 'family_check';
+                ibu.messages.push({
+                    sender: 'them',
+                    text: `Assalamualaikum ${state.name}, gimana kerjaan di kota? Adikmu mau bayar buku sekolah minggu ini, kalau ada rezeki lebih kabari Ibu ya nak.`,
+                    day: state.day
+                });
+                sfx.notif();
+                addLog(`📱 Pesan WhatsUp dari Ibu di Kampung ❤️`, 'info');
+            }
+        }
+
+        function checkEndingsAndGameOver() {
+            const netWorth = state.money + state.tunas.pasarUang + state.tunas.saham - state.myDebtToFriend;
+
+            // Game Over Conditions
+            if (state.stress >= 100) {
+                sfx.error();
+                showEnding('😵', 'GAME OVER: BURNOUT TOTAL!', 'Stres menyentuh 100%. Kamu kelelahan mental menghadapi revisi & tekanan hidup kota, lalu memutuskan pulang kampung.');
+                return true;
+            }
+            if (state.money < -150000) {
+                sfx.error();
+                showEnding('💸', 'GAME OVER: KEHABISAN BEKAL!', 'Saldo JagoanBank minus dan kamu tidak sanggup bayar makan maupun token listrik. Terpaksa mudik lebih awal!');
+                return true;
+            }
+
+            // Victory Endings
+            if (netWorth >= 15000000 && state.portfolio >= 90 && state.deviceId === 'geming') {
+                sfx.success();
+                showEnding('🏢', 'ENDING 3: FOUNDER STUDIO DESAIN!', 'Dengan tabungan Rp 15 Juta+, Portfolio 90%+, dan Lptp Geming RGB, kamu resmi mendirikan agensi kreatifmu sendiri!');
+                return true;
+            }
+            if (netWorth >= 20000000) {
+                sfx.success();
+                showEnding('👑', 'ENDING 2: SULTAN ANAK RANTAU!', 'Total kekayaan bersihmu menembus Rp 20.000.000! Dari anak kos tanggal tua kini jadi panutan perantau.');
+                return true;
+            }
+            if (state.fullTimeDays >= 45) {
+                sfx.success();
+                showEnding('🎓', 'ENDING 1: LULUS PROBATION FULL-TIME!', 'Selamat! Kamu berhasil bertahan melewati masa percobaan kerja Full-Time dan resmi menjadi Desainer Tetap!');
+                return true;
+            }
+            return false;
+        }
+
+        function showEnding(emoji, title, desc) {
+            const netWorth = state.money + state.tunas.pasarUang + state.tunas.saham - state.myDebtToFriend;
+            document.getElementById('endEmoji').textContent = emoji;
+            document.getElementById('endTitle').textContent = title;
+            document.getElementById('endDesc').textContent = desc;
+            document.getElementById('endDays').textContent = `${state.day} Hari (Bulan ke-${state.month})`;
+            document.getElementById('endJob').textContent = state.highestCareer;
+            document.getElementById('endWealth').textContent = rp(netWorth);
+            document.getElementById('endSkill').textContent = `Lv. ${state.skillLevel} (Porto ${state.portfolio}%)`;
+            document.getElementById('endingModal').classList.remove('hidden');
+            localStorage.removeItem('desain_survival_16bit_v2');
+        }
+
+        /* ==========================================================================
+           5. SMARTPHONE OS ROUTER & APPS (JAGOANBANK, WHATSUP, TUNAS, TUKUPEDIA)
+           ========================================================================== */
+        function togglePhoneModal() {
+            sfx.click();
+            phoneOpen = !phoneOpen;
+            const modal = document.getElementById('phoneModal');
+            if (phoneOpen) {
+                if (state.phoneBattery <= 0) {
+                    sfx.error();
+                    phoneOpen = false;
+                    openDialog(
+                        '🪫 BATERAI HP HABIS (0%)!',
+                        'HP-mu mati total! Pastikan <b>Token Listrik Kos</b> menyala (atau punya <b>Powerbank</b>), lalu cas HP dulu.'
+                    );
+                    return;
+                }
+                modal.classList.remove('hidden');
+                openPhoneApp('home');
+            } else {
+                modal.classList.add('hidden');
+            }
+        }
+
+        function openPhoneApp(appName) {
+            sfx.click();
+            if (!phoneOpen) {
+                if (state.phoneBattery <= 0) {
+                    sfx.error();
+                    openDialog('🪫 BATERAI HP HABIS!', 'Nyalakan listrik kos / beli token dulu untuk mengecas HP!');
+                    return;
+                }
+                phoneOpen = true;
+                document.getElementById('phoneModal').classList.remove('hidden');
+            }
+            phoneRoute = appName;
+            renderPhoneScreen();
+        }
+
+        function chargePhoneAction() {
+            if (state.tokenKwh <= 0 && !state.hasPowerbank) {
+                sfx.error();
+                showCanvasToast('🌑 Token listrik habis & tidak punya Powerbank!');
+                return;
+            }
+            if (state.tokenKwh > 0) {
+                state.tokenKwh = Math.max(0, state.tokenKwh - 1);
+            }
+            state.phoneBattery = 100;
+            sfx.coin();
+            renderPhoneScreen();
+            updateAllUI();
+        }
+
+        function renderPhoneScreen() {
+            const body = document.getElementById('phoneBody');
+            const backBtn = document.getElementById('phoneBackBtn');
+            const titleEl = document.getElementById('phoneAppTitle');
+            const batEl = document.getElementById('phoneBatteryText');
+
+            const slotHours = ['08:30', '13:15', '17:45', '21:20'];
+            document.getElementById('phoneClock').textContent = `${slotHours[3 - state.slotsLeft]} • 4G+`;
+            batEl.textContent = `🔋 ${state.phoneBattery}%`;
+            batEl.className = state.phoneBattery <= 20 ? 'text-[#f87171] animate-pulse' : 'text-[#4ade80]';
+
+            if (phoneRoute === 'home') {
+                backBtn.classList.add('hidden');
+                titleEl.textContent = '📱 RANTAU-OS 16';
+                const unreadChats = state.chats.filter(c => c.unread).length;
+                const pendingTunas = state.tunas.pendingWithdrawals.length;
+
+                body.innerHTML = `
+                    <div class="bg-gradient-to-r from-[#1e3a8a] to-[#3b82f6] text-white p-3 rounded-xl mb-3 shadow">
+                        <div class="text-xs opacity-80">Saldo Aktif JagoanBank</div>
+                        <div class="font-pixel text-sm mt-1">${rp(state.money)}</div>
+                        <div class="text-sm mt-1 text-[#fde047]">Investasi Tunas: ${rp(state.tunas.pasarUang + state.tunas.saham)}</div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2.5 text-center">
+                        <button onclick="openPhoneApp('bank')" class="bg-white p-2.5 rounded-xl border-2 border-[#cbd5e1] shadow-sm hover:bg-[#eff6ff] flex flex-col items-center">
+                            <span class="text-2xl">🏦</span>
+                            <span class="font-pixel text-[8px] mt-1 text-[#1e3a8a]">JagoanBank</span>
+                        </button>
+
+                        <button onclick="openPhoneApp('whatsup')" class="relative bg-white p-2.5 rounded-xl border-2 border-[#cbd5e1] shadow-sm hover:bg-[#f0fdf4] flex flex-col items-center">
+                            <span class="text-2xl">💬</span>
+                            <span class="font-pixel text-[8px] mt-1 text-[#15803d]">WhatsUp</span>
+                            ${unreadChats > 0 ? `<span class="absolute -top-1 -right-1 bg-red-500 text-white font-pixel text-[8px] px-1.5 rounded-full">${unreadChats}</span>` : ''}
+                        </button>
+
+                        <button onclick="openPhoneApp('tunas')" class="relative bg-white p-2.5 rounded-xl border-2 border-[#cbd5e1] shadow-sm hover:bg-[#ecfdf5] flex flex-col items-center">
+                            <span class="text-2xl">🌱</span>
+                            <span class="font-pixel text-[8px] mt-1 text-[#047857]">Tunas Invest</span>
+                            ${pendingTunas > 0 ? `<span class="absolute -top-1 -right-1 bg-amber-500 text-black font-pixel text-[8px] px-1.5 rounded-full">${pendingTunas}</span>` : ''}
+                        </button>
+
+                        <button onclick="togglePhoneModal(); switchTab('jobs');" class="bg-white p-2.5 rounded-xl border-2 border-[#cbd5e1] shadow-sm hover:bg-[#fefce8] flex flex-col items-center">
+                            <span class="text-2xl">💼</span>
+                            <span class="font-pixel text-[8px] mt-1 text-[#b45309]">LokerHub</span>
+                        </button>
+
+                        <button onclick="togglePhoneModal(); switchTab('shop');" class="bg-white p-2.5 rounded-xl border-2 border-[#cbd5e1] shadow-sm hover:bg-[#faf5ff] flex flex-col items-center">
+                            <span class="text-2xl">🛍️</span>
+                            <span class="font-pixel text-[8px] mt-1 text-[#6b21a8]">TukuPedia</span>
+                        </button>
+
+                        <button onclick="togglePhoneModal(); switchTab('hustle');" class="bg-white p-2.5 rounded-xl border-2 border-[#cbd5e1] shadow-sm hover:bg-[#fff1f2] flex flex-col items-center">
+                            <span class="text-2xl">🎨</span>
+                            <span class="font-pixel text-[8px] mt-1 text-[#be123c]">MicroStok</span>
+                        </button>
+                    </div>
+
+                    <div class="mt-3 bg-white p-2.5 rounded-xl border border-[#cbd5e1] text-base">
+                        <div class="font-pixel text-[8px] text-[#475569] mb-1">STATUS PERANGKAT & KOS:</div>
+                        <div>• Token Listrik: <b>${state.tokenKwh} kWh</b> ${state.tokenKwh <= 15 ? '<span class="text-red-600 font-bold">(KRITIS!)</span>' : ''}</div>
+                        <div>• Powerbank: <b>${state.hasPowerbank ? 'Punya (Cadangan Aman)' : 'Belum Punya'}</b></div>
+                        ${state.myDebtToFriend > 0 ? `<div class="text-red-600 font-bold">• Utang ke Dimas: ${rp(state.myDebtToFriend)} (Jatuh tempo H${state.debtDueDay})</div>` : ''}
+                    </div>
+                `;
+            } else if (phoneRoute === 'bank') {
+                backBtn.classList.remove('hidden');
+                titleEl.textContent = '🏦 JAGOANBANK MOBILE';
+                body.innerHTML = `
+                    <div class="bg-[#1e3a8a] text-white p-3 rounded-xl mb-3">
+                        <div class="text-xs text-blue-200">Rekening Utama • ${state.name}</div>
+                        <div class="font-pixel text-sm text-[#fde047] mt-1">${rp(state.money)}</div>
+                    </div>
+
+                    <!-- Emergency Loan Feature -->
+                    <div class="bg-white p-2.5 rounded-xl border border-[#cbd5e1] mb-3">
+                        <div class="font-pixel text-[8px] text-[#1e3a8a] mb-1">🤝 PINJAMAN DARURAT TEMAN (0% BUNGA)</div>
+                        ${state.myDebtToFriend > 0 ? `
+                            <div class="text-base text-red-600 mb-1.5">Tagihan Aktif: <b>${rp(state.myDebtToFriend)}</b> (Tempo Hari ${state.debtDueDay})</div>
+                            <button onclick="repayFriendDebt()" ${state.money < state.myDebtToFriend ? 'disabled' : ''} class="pixel-btn btn-green w-full !text-[8px]">
+                                💸 LUNASI UTANG SEKARANG
+                            </button>
+                        ` : `
+                            <div class="text-base text-gray-600 mb-1.5">Kepepet bayar token/makan? Pinjam Rp 300.000 ke Dimas (wajib lunas dalam 7 hari).</div>
+                            <button onclick="borrowFromFriend()" class="pixel-btn btn-blue w-full !text-[8px]">
+                                🙏 PINJAM RP 300.000
+                            </button>
+                        `}
+                    </div>
+
+                    <div class="font-pixel text-[9px] text-[#334155] mb-1.5">📜 MUTASI REKENING TERAKHIR:</div>
+                    <div class="space-y-1.5 max-h-[210px] overflow-y-auto">
+                        ${state.mutations.map(m => `
+                            <div class="bg-white px-2.5 py-1.5 rounded border border-[#e2e8f0] flex justify-between items-center text-base">
+                                <div>
+                                    <div class="font-bold text-[#1e293b] leading-tight">${m.title}</div>
+                                    <div class="text-xs text-gray-400">Hari ke-${m.day}</div>
+                                </div>
+                                <div class="font-bold ${m.type === 'in' ? 'text-green-600' : 'text-red-600'}">
+                                    ${m.type === 'in' ? '+' : '-'}${rp(m.amount)}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            } else if (phoneRoute === 'whatsup') {
+                backBtn.classList.remove('hidden');
+                titleEl.textContent = '💬 WHATSUP MESSENGER';
+                body.innerHTML = `
+                    <div class="space-y-2">
+                        ${state.chats.map(c => {
+                            const lastMsg = c.messages[c.messages.length - 1];
+                            return `
+                            <div onclick="openChatThread('${c.id}')" class="cursor-pointer bg-white p-2.5 rounded-xl border-2 ${c.unread ? 'border-[#22c55e]' : 'border-[#cbd5e1]'} flex items-center gap-2.5 hover:bg-[#f0fdf4]">
+                                <div class="text-2xl bg-[#e2e8f0] w-10 h-10 rounded-full flex items-center justify-center">${c.avatar}</div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex justify-between items-center">
+                                        <span class="font-bold text-[#0f172a] truncate">${c.name}</span>
+                                        ${c.unread ? '<span class="bg-[#22c55e] text-white font-pixel text-[7px] px-1.5 py-0.5 rounded">BARU</span>' : ''}
+                                    </div>
+                                    <div class="text-sm text-gray-600 truncate">${lastMsg ? lastMsg.text : ''}</div>
+                                </div>
+                            </div>`;
+                        }).join('')}
+                    </div>
+                `;
+            } else if (phoneRoute === 'chat_detail') {
+                backBtn.classList.remove('hidden');
+                const chat = state.chats.find(c => c.id === activeChatId);
+                if (!chat) return openPhoneApp('whatsup');
+                chat.unread = false;
+                updatePhoneBadge();
+                titleEl.textContent = chat.name;
+
+                let actionButtons = '';
+                if (chat.actionType === 'boss_revisi') {
+                    actionButtons = `
+                        <div class="bg-amber-50 p-2 rounded border border-amber-300 space-y-1.5">
+                            <div class="font-pixel text-[8px] text-amber-800">PILIH RESPONS REVISI MALAM:</div>
+                            <button onclick="handleChatReply('boss_ok')" class="pixel-btn btn-green w-full !text-[8px]">💻 KERJAKAN LEMBUR (-15 ENERGI, +8 STRES, +REP)</button>
+                            <button onclick="handleChatReply('boss_skip')" class="pixel-btn btn-red w-full !text-[8px]">😴 READ DOANG & TIDUR (-8 REPUTASI)</button>
+                        </div>`;
+                } else if (chat.actionType === 'friend_borrow') {
+                    actionButtons = `
+                        <div class="bg-blue-50 p-2 rounded border border-blue-300 space-y-1.5">
+                            <div class="font-pixel text-[8px] text-blue-800">DIMAS MINTA PINJAM RP 150.000:</div>
+                            <button onclick="handleChatReply('lend_yes')" ${state.money < 150000 ? 'disabled' : ''} class="pixel-btn btn-blue w-full !text-[8px]">💸 TRANSFER RP 150.000 (BALIK 4 HARI LAGI)</button>
+                            <button onclick="handleChatReply('lend_no')" class="pixel-btn btn-wood w-full !text-[8px]">😅 MAAF LAGI TANGGAL TUA JUGA</button>
+                        </div>`;
+                } else if (chat.actionType === 'family_check') {
+                    actionButtons = `
+                        <div class="bg-emerald-50 p-2 rounded border border-emerald-300 space-y-1.5">
+                            <div class="font-pixel text-[8px] text-emerald-800">BALAS PESAN IBU DI KAMPUNG:</div>
+                            <button onclick="handleChatReply('mom_send')" ${state.money < 200000 ? 'disabled' : ''} class="pixel-btn btn-green w-full !text-[8px]">❤️ KIRIM UANG RP 200.000 (-20 STRES, +REP)</button>
+                            <button onclick="handleChatReply('mom_call')" class="pixel-btn btn-gold w-full !text-[8px]">📞 TELEPON & DOA RESTU (-10 STRES)</button>
+                        </div>`;
+                }
+
+                body.innerHTML = `
+                    <div class="flex flex-col h-full justify-between gap-2">
+                        <div class="space-y-2 overflow-y-auto flex-1 pr-1">
+                            ${chat.messages.map(m => `
+                                <div class="p-2.5 rounded-xl text-base max-w-[88%] ${m.sender === 'me' ? 'bg-[#dcfce7] ml-auto border border-[#86efac]' : 'bg-white mr-auto border border-[#cbd5e1]'}">
+                                    <div>${m.text}</div>
+                                    <div class="text-xs text-gray-400 text-right mt-0.5">Hari ${m.day}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        ${actionButtons}
+                        <button onclick="openPhoneApp('whatsup')" class="pixel-btn btn-wood w-full !text-[8px]">◀ KEMBALI KE DAFTAR CHAT</button>
+                    </div>
+                `;
+            } else if (phoneRoute === 'tunas') {
+                backBtn.classList.remove('hidden');
+                titleEl.textContent = '🌱 TUNAS INVESTASI (BIBIT)';
+                const totalTunas = state.tunas.pasarUang + state.tunas.saham;
+
+                body.innerHTML = `
+                    <div class="bg-[#065f46] text-white p-3 rounded-xl mb-3">
+                        <div class="text-xs text-emerald-200">Total Portofolio Reksadana</div>
+                        <div class="font-pixel text-sm text-[#fde047] mt-1">${rp(totalTunas)}</div>
+                        <div class="text-xs text-emerald-100 mt-1">Pencairan masuk ke JagoanBank dalam 1–2 hari kerja.</div>
+                    </div>
+
+                    <!-- Pasar Uang -->
+                    <div class="bg-white p-2.5 rounded-xl border border-[#cbd5e1] mb-2.5">
+                        <div class="flex justify-between items-center">
+                            <span class="font-pixel text-[9px] text-[#047857]">🛡️ REKSADANA PASAR UANG</span>
+                            <span class="text-xs bg-green-100 text-green-800 px-1.5 py-0.5 rounded font-bold">Cair 1 Hari</span>
+                        </div>
+                        <div class="text-lg font-bold text-[#0f172a] mt-1">Saldo: ${rp(state.tunas.pasarUang)}</div>
+                        <div class="text-sm text-gray-600 mb-2">Stabil naik tiap hari (+0.15%/hari). Aman buat dana darurat!</div>
+                        <div class="grid grid-cols-2 gap-1.5">
+                            <button onclick="investTunas('pasarUang', 100000)" ${state.money < 100000 ? 'disabled' : ''} class="pixel-btn btn-green !text-[8px]">+ NABUNG 100RB</button>
+                            <button onclick="withdrawTunas('pasarUang', 100000)" ${state.tunas.pasarUang < 100000 ? 'disabled' : ''} class="pixel-btn btn-gold !text-[8px]">CAIRKAN 100RB</button>
+                        </div>
+                    </div>
+
+                    <!-- Reksadana Saham -->
+                    <div class="bg-white p-2.5 rounded-xl border border-[#cbd5e1] mb-2.5">
+                        <div class="flex justify-between items-center">
+                            <span class="font-pixel text-[9px] text-[#1d4ed8]">📈 REKSADANA SAHAM</span>
+                            <span class="text-xs bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded font-bold">Cair 2 Hari</span>
+                        </div>
+                        <div class="text-lg font-bold text-[#0f172a] mt-1">Saldo: ${rp(state.tunas.saham)}</div>
+                        <div class="text-sm text-gray-600 mb-2">Return tinggi tapi fluktuatif (bisa hijau/merah harian).</div>
+                        <div class="grid grid-cols-2 gap-1.5">
+                            <button onclick="investTunas('saham', 200000)" ${state.money < 200000 ? 'disabled' : ''} class="pixel-btn btn-blue !text-[8px]">+ NABUNG 200RB</button>
+                            <button onclick="withdrawTunas('saham', 200000)" ${state.tunas.saham < 200000 ? 'disabled' : ''} class="pixel-btn btn-gold !text-[8px]">CAIRKAN 200RB</button>
+                        </div>
+                    </div>
+
+                    <!-- Proses Pencairan -->
+                    <div class="bg-white p-2.5 rounded-xl border border-[#cbd5e1]">
+                        <div class="font-pixel text-[8px] text-[#475569] mb-1">⏳ PROSES PENCAIRAN BERJALAN:</div>
+                        ${state.tunas.pendingWithdrawals.length === 0
+                            ? '<div class="text-sm text-gray-500">Tidak ada antrean pencairan dana.</div>'
+                            : state.tunas.pendingWithdrawals.map(w => `
+                                <div class="text-sm flex justify-between border-b py-1">
+                                    <span>${w.fundName}: <b>${rp(w.amount)}</b></span>
+                                    <span class="text-amber-700 font-bold">Cair ${w.daysLeft} hari lagi</span>
+                                </div>
+                            `).join('')
+                        }
+                    </div>
+                `;
+            }
+            updatePhoneBadge();
+        }
+
+        function updatePhoneBadge() {
+            const unread = state.chats.filter(c => c.unread).length;
+            const badge = document.getElementById('phoneNotifBadge');
+            if (unread > 0) {
+                badge.textContent = unread;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function openChatThread(chatId) {
+            sfx.click();
+            activeChatId = chatId;
+            openPhoneApp('chat_detail');
+        }
+
+        function handleChatReply(action) {
+            const chat = state.chats.find(c => c.id === activeChatId);
+            if (!chat) return;
+
+            if (action === 'boss_ok') {
+                if (state.energy < 15) {
+                    sfx.error();
+                    showCanvasToast('⚡ Energi terlalu rendah untuk lembur revisi!');
+                    return;
+                }
+                sfx.success();
+                chat.messages.push({ sender: 'me', text: 'Siap Pak/Kak! Revisinya langsung saya kerjakan malam ini juga.', day: state.day });
+                chat.actionType = 'none';
+                state.reputation = Math.min(100, state.reputation + 5);
+                adjustVitals({ energy: -15, stress: 8 });
+                addLog(`💻 Lembur kerjain revisi chat dari kantor (-15 Energi, +8 Stres, +5% Reputasi).`, 'info');
+            } else if (action === 'boss_skip') {
+                sfx.error();
+                chat.messages.push({ sender: 'me', text: '(Hanya di-read, HP ditaruh lalu tidur)', day: state.day });
+                chat.actionType = 'none';
+                state.reputation = Math.max(0, state.reputation - 8);
+                addLog(`😴 Kamu mengabaikan chat revisi malam dari kantor (-8% Reputasi).`, 'warn');
+            } else if (action === 'lend_yes') {
+                if (state.money < 150000) return;
+                sfx.coin();
+                recordTransaction('Transfer ke Dimas (Pinjaman)', 150000, 'out');
+                chat.lentToFriend = 150000;
+                chat.friendRepayDay = state.day + 4;
+                chat.messages.push({ sender: 'me', text: `Udah gue transfer 150rb ya Dim! Santai, 4 hari lagi balikin aja.`, day: state.day });
+                chat.actionType = 'friend_idle';
+                state.reputation = Math.min(100, state.reputation + 4);
+                addLog(`💸 Meminjamkan Rp 150.000 ke Dimas (akan dibayar pada Hari ke-${chat.friendRepayDay}).`, 'info');
+            } else if (action === 'lend_no') {
+                sfx.click();
+                chat.messages.push({ sender: 'me', text: `Sori banget Dim, saldo gue juga lagi mepet buat token listrik & kosan nih 😅`, day: state.day });
+                chat.actionType = 'friend_idle';
+            } else if (action === 'mom_send') {
+                if (state.money < 200000) return;
+                sfx.success();
+                recordTransaction('Transfer ke Ibu di Kampung ❤️', 200000, 'out');
+                chat.messages.push({ sender: 'me', text: `Alhamdulillah ada rezeki Bu, barusan Bima transfer Rp 200.000 buat adik. Doain Bima lancar terus di sini ya Bu!`, day: state.day });
+                chat.actionType = 'none';
+                state.reputation = Math.min(100, state.reputation + 6);
+                adjustVitals({ stress: -20 });
+                addLog(`❤️ Kirim uang ke Ibu di kampung (-Rp 200rb, -20 Stres, hati tenang!).`, 'success');
+            } else if (action === 'mom_call') {
+                sfx.success();
+                chat.messages.push({ sender: 'me', text: `Waalaikumsalam Bu, alhamdulillah Bima sehat & lagi semangat ngejar karir. Doain ya Bu!`, day: state.day });
+                chat.actionType = 'none';
+                adjustVitals({ stress: -10 });
+                addLog(`📞 Telepon Ibu di kampung bikin pikiran adem (-10 Stres).`, 'info');
+            }
+
+            renderPhoneScreen();
+            updateAllUI();
+        }
+
+        function borrowFromFriend() {
+            if (state.myDebtToFriend > 0) return;
+            sfx.coin();
+            state.myDebtToFriend = 300000;
+            state.debtDueDay = state.day + 7;
+            recordTransaction('Pinjaman Darurat dari Dimas', 300000, 'in');
+            addLog(`🤝 Meminjam dana darurat Rp 300.000 dari Dimas (Jatuh tempo Hari ke-${state.debtDueDay}).`, 'warn');
+            renderPhoneScreen();
+            updateAllUI();
+        }
+
+        function repayFriendDebt() {
+            if (state.myDebtToFriend <= 0 || state.money < state.myDebtToFriend) return;
+            sfx.success();
+            const paid = state.myDebtToFriend;
+            recordTransaction('Lunasi Pinjaman ke Dimas', paid, 'out');
+            state.myDebtToFriend = 0;
+            state.debtDueDay = 0;
+            state.reputation = Math.min(100, state.reputation + 4);
+            addLog(`✅ Utang Rp ${paid.toLocaleString('id-ID')} ke Dimas LUNAS tepat waktu!`, 'success');
+            renderPhoneScreen();
+            updateAllUI();
+        }
+
+        function investTunas(fundKey, amount) {
+            if (state.money < amount) return;
+            sfx.coin();
+            const label = fundKey === 'pasarUang' ? 'Tunas Pasar Uang' : 'Tunas Saham';
+            recordTransaction(`Top Up ${label}`, amount, 'out');
+            state.tunas[fundKey] += amount;
+            addLog(`🌱 Menabung ${rp(amount)} ke ${label}.`, 'info');
+            renderPhoneScreen();
+            updateAllUI();
+        }
+
+        function withdrawTunas(fundKey, amount) {
+            if (state.tunas[fundKey] < amount) return;
+            sfx.click();
+            state.tunas[fundKey] -= amount;
+            const days = fundKey === 'pasarUang' ? 1 : 2;
+            const label = fundKey === 'pasarUang' ? 'Pasar Uang' : 'Saham';
+            state.tunas.pendingWithdrawals.push({
+                fundName: label,
+                amount,
+                daysLeft: days
+            });
+            addLog(`⏳ Mengajukan pencairan ${rp(amount)} dari Tunas ${label} (Cair dalam ${days} hari).`, 'warn');
+            renderPhoneScreen();
+            updateAllUI();
+        }
+
+        /* ==========================================================================
+           6. WORK, COMMUTE, LOKERHUB, CONTESTS, MICROSTOCK & SHOP ACTIONS
+           ========================================================================== */
+        function handleCommuteWFO() {
+            const kosObj = HOUSING[state.kos];
+            if (state.transport === 'transum') {
+                const fare = 12000;
+                if (state.money < fare) {
+                    sfx.error();
+                    openDialog('🚫 SALDO JAGOANBANK KURANG!', 'Ongkos KRL/TransKota Rp 12.000 tidak cukup! Cairkan Tunas atau ambil Freelance dari kos dulu.');
+                    return false;
+                }
+                const spotipieDiscount = state.subs.spotipie ? 4 : 0;
+                const rushStress = Math.max(1, (Math.floor(Math.random() * 5) + 3) - spotipieDiscount);
+                recordTransaction('Tap QRIS KRL / TransKota', fare, 'out');
+                adjustVitals({ energy: -kosObj.energyCost, stress: kosObj.stressCost + rushStress });
+                addLog(`🚆 Berangkat WFO naik KRL (-Rp 12rb, -${kosObj.energyCost} Energi, +${kosObj.stressCost + rushStress} Stres).`, 'normal');
+                return true;
+            } else {
+                const fuelUse = state.kos === 'gang' ? 18 : 8;
+                if (state.fuel < fuelUse) {
+                    sfx.error();
+                    openDialog('⛽ BENSIN MOTOR HABIS!', 'Tangki Motor Bebek Kampung kering! Isi Pertamini Rp 25.000 dulu di tab <b>[Toko & Subs]</b>.');
+                    return false;
+                }
+                state.fuel -= fuelUse;
+                const mEnergy = Math.max(2, Math.floor(kosObj.energyCost * 0.6));
+                const mStress = Math.max(1, Math.floor(kosObj.stressCost * 0.6));
+                adjustVitals({ energy: -mEnergy, stress: mStress });
+                if (Math.random() < 0.09) {
+                    recordTransaction('Tambal Ban / Servis Motor', 65000, 'out');
+                    addLog(`🔧 Apes! Ban motor bocor di jalan (-Rp 65rb).`, 'danger');
+                } else {
+                    addLog(`🛵 Gaspol naik motor ke kantor (-${fuelUse}% Bensin, -${mEnergy} Energi).`, 'normal');
+                }
+                return true;
+            }
+        }
+
+        function workCurrentJob() {
+            if (!state.currentJob || state.workedToday) return;
+            if (state.energy < 24) {
+                sfx.error();
+                showCanvasToast('⚡ Energi terlalu lemas! Makan warteg atau tidur dulu.');
+                return;
+            }
+            const job = state.currentJob;
+            const isWFO = job.mode === 'WFO' || (job.mode === 'Hybrid' && state.day % 2 === 1);
+            if (!isWFO && !checkRoomPowerRequired()) return;
+            if (!useTimeSlot(1)) return;
+
+            if (isWFO) {
+                if (!handleCommuteWFO()) {
+                    state.slotsLeft++;
+                    updateAllUI();
+                    return;
+                }
+            }
+
+            const dev = getDevice();
+            startDesignMiniGame(`KERJA: ${job.title.toUpperCase()}`, (res) => {
+                state.workedToday = true;
+                state.daysWorkedInJob++;
+                if (job.type === 'Full-Time') state.fullTimeDays++;
+
+                const ratio = res.score / res.total;
+                const bonus = res.perfect ? Math.round(job.dailyPay * 0.2) : 0;
+                const pay = Math.round(job.dailyPay * (0.65 + 0.35 * ratio)) + bonus;
+                const stressAdd = Math.max(2, (res.perfect ? 6 : 12) + dev.stressMod - (state.subs.spotipie ? 4 : 0));
+
+                recordTransaction(`Gaji Harian: ${job.company}`, pay, 'in');
+                gainSkillAndPorto(res.perfect ? 35 : 20, job.type === 'Magang' ? 3 : 2);
+                adjustVitals({ energy: -24, stress: stressAdd });
+
+                sfx.success();
+                addLog(`💼 Shift selesai di ${job.company} (${isWFO ? 'WFO' : 'WFH'}): +${rp(pay)}, +${stressAdd} Stres.`, 'success');
+                updateAllUI();
+            });
+        }
+
+        function doFreelance(gigId) {
+            const gig = FREELANCE_GIGS.find(g => g.id === gigId);
+            if (!gig || !checkRoomPowerRequired()) return;
+            if (state.skillLevel < gig.reqSkill) {
+                sfx.error();
+                openDialog('🔒 SKILL BELUM CUKUP', `Butuh minimal Skill Desain <b>Lv. ${gig.reqSkill}</b>.`);
+                return;
+            }
+            if (gig.reqSigma && !state.subs.sigma) {
+                sfx.error();
+                openDialog('📐 BUTUH SIGMA PRO', 'Proyek UI/UX ini mewajibkan langganan <b>Sigma Pro</b>! Aktifkan di tab [Toko & Subs].');
+                return;
+            }
+            if (state.energy < gig.energy) {
+                sfx.error();
+                showCanvasToast(`⚡ Butuh minimal ${gig.energy}% Energi!`);
+                return;
+            }
+            if (!useTimeSlot(1)) return;
+
+            const dev = getDevice();
+            startDesignMiniGame(`FREELANCE: ${gig.title.toUpperCase()}`, (res) => {
+                if (res.score < 2) {
+                    sfx.error();
+                    recordTransaction(`DP Freelance Batal (${gig.title})`, 30000, 'in');
+                    adjustVitals({ energy: -gig.energy, stress: 15 });
+                    addLog(`❌ Klien kecewa karena desain kurang sesuai! Cuma dibayar DP Rp 30rb (+15 Stres).`, 'danger');
+                } else {
+                    const sigmaBonus = state.subs.sigma ? 1.2 : 1.0;
+                    const finalPay = Math.round(gig.pay * (res.perfect ? 1.15 : 1.0) * sigmaBonus);
+                    const stressAdd = Math.max(3, gig.stress + dev.stressMod - (state.subs.spotipie ? 4 : 0));
+                    sfx.coin();
+                    recordTransaction(`Freelance: ${gig.title}`, finalPay, 'in');
+                    gainSkillAndPorto(gig.xp, gig.porto);
+                    adjustVitals({ energy: -gig.energy, stress: stressAdd });
+                    addLog(`💸 Proyek Freelance "${gig.title}" LUNAS! Masuk +${rp(finalPay)} ke JagoanBank!`, 'success');
+                }
+                updateAllUI();
+            });
+        }
+
+        function joinContest(contestId) {
+            const ct = CONTESTS.find(c => c.id === contestId);
+            if (!ct || !checkRoomPowerRequired()) return;
+            if (state.money < ct.fee) {
+                sfx.error();
+                showCanvasToast(`💸 Saldo kurang untuk biaya pendaftaran (${rp(ct.fee)})!`);
+                return;
+            }
+            if (state.skillLevel < ct.reqSkill) {
+                sfx.error();
+                openDialog('🔒 SYARAT LOMBA', `Lomba ini minimal untuk desainer <b>Skill Lv. ${ct.reqSkill}</b>.`);
+                return;
+            }
+            if (state.energy < 25) {
+                sfx.error();
+                showCanvasToast('⚡ Butuh minimal 25% Energi untuk ikut sayembara!');
+                return;
+            }
+            if (!useTimeSlot(1)) return;
+
+            recordTransaction(`Daftar Lomba: ${ct.title}`, ct.fee, 'out');
+            startDesignMiniGame(`SAYEMBARA: ${ct.title.toUpperCase()}`, (res) => {
+                adjustVitals({ energy: -25, stress: 10 });
+                const skillFactor = (state.skillLevel - ct.reqSkill) * 0.05 + (state.portfolio * 0.002);
+                const winProb = Math.min(0.85, ct.winChance + skillFactor + (res.perfect ? 0.15 : 0));
+                const roll = Math.random();
+
+                if (roll < winProb * 0.45) {
+                    // JUARA 1!
+                    sfx.success();
+                    recordTransaction(`JUARA 1: ${ct.title}`, ct.prize1, 'in');
+                    gainSkillAndPorto(60, ct.portoWin);
+                    state.reputation = Math.min(100, state.reputation + 10);
+                    addLog(`🏆 JUARA 1 SAYEMBARA! Menang ${ct.title}, hadiah +${rp(ct.prize1)} & +${ct.portoWin}% Portfolio!`, 'success');
+                    openDialog('🏆 JUARA 1 LOMBA DESAIN!', `Karyamu memukau dewan juri <b>${ct.title}</b>!<br><br>Hadiah Utama: <b class="text-[#48a842]">+${rp(ct.prize1)}</b><br>Portfolio: <b>+${ct.portoWin}%</b>`);
+                } else if (roll < winProb) {
+                    // JUARA 2 / FAVORIT!
+                    sfx.coin();
+                    recordTransaction(`JUARA 2: ${ct.title}`, ct.prize2, 'in');
+                    gainSkillAndPorto(40, Math.ceil(ct.portoWin * 0.6));
+                    state.reputation = Math.min(100, state.reputation + 5);
+                    addLog(`🥈 JUARA 2 LOMBA! Dapat hadiah +${rp(ct.prize2)} di ${ct.title}!`, 'success');
+                    openDialog('🥈 JUARA 2 LOMBA DESAIN!', `Selamat! Karyamu meraih Juara 2 di <b>${ct.title}</b>.<br><br>Hadiah: <b class="text-[#48a842]">+${rp(ct.prize2)}</b>`);
+                } else {
+                    // KALAH TAPI DAPAT XP & PORTO
+                    sfx.error();
+                    gainSkillAndPorto(25, 2);
+                    addLog(`🎨 Belum tembus juara di ${ct.title}, tapi karya masuk portofolio (+2% Porto, +25 XP).`, 'warn');
+                }
+                updateAllUI();
+            });
+        }
+
+        function createMicrostockAsset() {
+            if (!checkRoomPowerRequired()) return;
+            if (state.energy < 18) {
+                sfx.error();
+                showCanvasToast('⚡ Butuh 18% Energi untuk bikin paket vektor MicroStok!');
+                return;
+            }
+            if (!useTimeSlot(1)) return;
+
+            state.microstockAssets++;
+            gainSkillAndPorto(20, 2);
+            adjustVitals({ energy: -18, stress: 5 });
+            sfx.coin();
+            addLog(`📦 Upload aset vektor ke MicroStok! Total aset aktif: ${state.microstockAssets} (Royalti +${rp(state.microstockAssets * 18000)} tiap 3 hari).`, 'success');
+            updateAllUI();
+        }
+
+        function selfStudyDesign() {
+            if (!checkRoomPowerRequired()) return;
+            if (state.energy < 18) {
+                sfx.error();
+                showCanvasToast('⚡ Terlalu ngantuk untuk nonton tutorial desain!');
+                return;
+            }
+            if (!useTimeSlot(1)) return;
+
+            gainSkillAndPorto(28, 4);
+            adjustVitals({ energy: -18, stress: 4 });
+            sfx.success();
+            addLog(`📚 Belajar desain & kurasi portofolio mandiri (${state.subs.metube ? 'Bonus 2x MeTube No-Ads!' : 'Normal'}).`, 'info');
+            updateAllUI();
+        }
+
+        function applyJob(jobId) {
+            const job = JOBS.find(j => j.id === jobId);
+            if (!job) return;
+            if (state.appliedToday.includes(jobId)) {
+                sfx.error();
+                showCanvasToast('⏳ Sudah melamar lowongan ini hari ini!');
+                return;
+            }
+            if (!useTimeSlot(1)) return;
+
+            state.appliedToday.push(jobId);
+            adjustVitals({ energy: -8 });
+
+            const dev = getDevice();
+            let prob = job.chance;
+            if (state.skillLevel < job.reqSkill) prob -= 0.30;
+            else prob += (state.skillLevel - job.reqSkill) * 0.05;
+
+            if (state.portfolio < job.reqPorto) prob -= 0.30;
+            if (dev.tier < job.reqDevice) prob = 0.04;
+            if (job.reqSigma && !state.subs.sigma) prob = 0.05;
+            if (state.reputation < 40) prob -= 0.15;
+
+            if (Math.random() <= Math.max(0.04, Math.min(0.95, prob))) {
+                sfx.success();
+                const isMagangSwitch = state.currentJob && state.currentJob.type === 'Magang' && job.type === 'Full-Time';
+                openDialog(
+                    `🎉 LOLOS INTERVIEW (${job.portal})!`,
+                    `Selamat! <b>${job.company}</b> menerima lamaranmu sebagai:<br><br>
+                    <b class="text-[#3b82c4]">${job.title}</b> (${job.type} • ${job.mode})<br>
+                    Gaji: <b class="text-[#48a842]">${rp(job.dailyPay)}/hari</b> (~${rp(job.monthlyEst)}/bln)<br><br>
+                    ${isMagangSwitch ? '<span class="text-[#d97706] font-bold">💡 Kamu lagi magang! Bisa langsung cabut/resign dari magang untuk ambil Full-Time ini!</span>' : ''}`,
+                    `<button onclick="acceptJob('${job.id}')" class="pixel-btn btn-green">✍️ TERIMA TAWARAN</button>
+                     <button onclick="closeDialog()" class="pixel-btn btn-wood">TOLAK</button>`
+                );
+            } else {
+                sfx.error();
+                adjustVitals({ stress: 6 });
+                let reason = '"Terima kasih telah melamar. Saat ini kami memilih kandidat yang portofolionya lebih sesuai dengan kebutuhan tim."';
+                if (dev.tier < job.reqDevice) reason = `"Posisi ini mewajibkan perangkat minimal ${DEVICES.find(d => d.tier === job.reqDevice).short}."`;
+                else if (job.reqSigma && !state.subs.sigma) reason = '"Kandidat wajib menguasai & memiliki akses lisensi Sigma Pro."';
+                else if (state.portfolio < job.reqPorto) reason = `"Skor portofolio kamu (${state.portfolio}%) belum memenuhi syarat minimal (${job.reqPorto}%)."`;
+
+                addLog(`📩 Lamaran ke ${job.company} DITOLAK HRD (+6 Stres).`, 'danger');
+                openDialog(`📩 EMAIL DARI HRD ${job.company.toUpperCase()}`, `<p class="italic text-[#5c3722]">${reason}</p>`);
+            }
+            updateAllUI();
+        }
+
+        function acceptJob(jobId) {
+            const job = JOBS.find(j => j.id === jobId);
+            if (!job) return;
+            if (state.currentJob) {
+                if (state.currentJob.type === 'Magang' && job.type === 'Full-Time') {
+                    state.reputation = Math.max(20, state.reputation - 4);
+                    addLog(`🏃 Kamu resmi CABUT dari magang ${state.currentJob.company} demi ambil Full-Time di ${job.company}!`, 'info');
+                } else {
+                    addLog(`📄 Kamu pindah kerja dari ${state.currentJob.company} ke ${job.company}.`, 'info');
+                }
+            } else {
+                addLog(`🎉 RESMI BEKERJA! Diterima sebagai ${job.title} di ${job.company}!`, 'success');
+            }
+            state.currentJob = job;
+            state.daysWorkedInJob = 0;
+            state.workedToday = false;
+            state.highestCareer = `${job.title} (${job.company})`;
+            sfx.coin();
+            closeDialog();
+            updateAllUI();
+        }
+
+        function promptResignJob() {
+            if (!state.currentJob) return;
+            const job = state.currentJob;
+            sfx.click();
+            openDialog(
+                '🚪 RESIGN / CABUT DARI PEKERJAAN?',
+                `Yakin ingin keluar dari <b>${job.title}</b> (${job.company})?<br><br>
+                ${job.type === 'Magang'
+                    ? 'Sebagai anak magang, kamu bebas cabut kapan saja (Reputasi -4%).'
+                    : 'Resign mendadak akan memutus pemasukan tetapmu (Reputasi -10%).'}`,
+                `<button onclick="confirmResign()" class="pixel-btn btn-red">YA, CABUT SEKARANG</button>
+                 <button onclick="closeDialog()" class="pixel-btn btn-wood">BATAL</button>`
+            );
+        }
+
+        function confirmResign() {
+            if (!state.currentJob) return;
+            const loss = state.currentJob.type === 'Magang' ? 4 : 10;
+            state.reputation = Math.max(0, state.reputation - loss);
+            addLog(`🚪 Kamu keluar dari ${state.currentJob.company} (-${loss}% Reputasi).`, 'warn');
+            state.currentJob = null;
+            state.daysWorkedInJob = 0;
+            sfx.error();
+            closeDialog();
+            updateAllUI();
+        }
+
+        /* ==========================================================================
+           7. SHOP, SUBSCRIPTIONS, FOOD, TOKEN LISTRIK & RELAXATION
+           ========================================================================== */
+        function buyToken(kwh, price) {
+            if (state.money < price) {
+                sfx.error();
+                showCanvasToast('💸 Saldo JagoanBank tidak cukup untuk beli token!');
+                return;
+            }
+            recordTransaction(`Token Listrik PLN (${kwh} kWh)`, price, 'out');
+            state.tokenKwh += kwh;
+            sfx.coin();
+            addLog(`⚡ Isi Token Listrik +${kwh} kWh (-${rp(price)}). Total sekarang: ${state.tokenKwh} kWh.`, 'success');
+            updateAllUI();
+        }
+
+        function buyFuel() {
+            if (state.transport !== 'motor') return;
+            if (state.money < 25000) {
+                sfx.error();
+                showCanvasToast('💸 Saldo kurang untuk beli bensin Pertamini!');
+                return;
+            }
+            recordTransaction('Bensin Pertamini Full Tank', 25000, 'out');
+            state.fuel = 100;
+            sfx.coin();
+            addLog('⛽ Isi bensin motor full 100% (-Rp 25.000).', 'normal');
+            updateAllUI();
+        }
+
+        function buyFood(type) {
+            const list = {
+                mie: { name: 'Mi Instan Tanggal Tua', cost: 5000, energy: 16, stress: 2 },
+                warteg: { name: 'Nasi Warteg Hemat', cost: 14000, energy: 28, stress: -2 },
+                kopi: { name: 'Kopi Kekinian & Croissant', cost: 35000, energy: 25, stress: -14 }
+            };
+            const f = list[type];
+            if (!f || state.money < f.cost) {
+                sfx.error();
+                showCanvasToast('💸 Saldo tidak cukup!');
+                return;
+            }
+            recordTransaction(`Makan: ${f.name}`, f.cost, 'out');
+            adjustVitals({ energy: f.energy, stress: f.stress });
+            sfx.coin();
+            addLog(`🍜 ${f.name} (-${rp(f.cost)}, +${f.energy}% Energi, ${f.stress >= 0 ? '+' + f.stress : f.stress} Stres).`, 'normal');
+            updateAllUI();
+        }
+
+        function relaxInRoom(type) {
+            if (type === 'netplik') {
+                if (!state.subs.netplik) {
+                    sfx.error();
+                    openDialog('🎬 BUTUH LANGGANAN NETPLIK', 'Aktifkan langganan <b>Netplik HD</b> dulu di tab [Toko & Subs] untuk maraton film di kos!');
+                    return;
+                }
+                if (!checkRoomPowerRequired()) return;
+                if (!useTimeSlot(1)) return;
+                adjustVitals({ energy: 12, stress: -28 });
+                sfx.success();
+                addLog('🎬 Maraton series di Netplik HD (-28 Stres, +12% Energi).', 'info');
+            } else if (type === 'nap') {
+                if (!useTimeSlot(1)) return;
+                adjustVitals({ energy: 32, stress: -10 });
+                sfx.click();
+                addLog('💤 Rebahan & power nap di kos (+32% Energi, -10 Stres).', 'info');
+            }
+            updateAllUI();
+        }
+
+        function toggleSubscription(subId) {
+            const sub = SUBSCRIPTIONS.find(s => s.id === subId);
+            if (!sub) return;
+            if (state.subs[subId]) {
+                state.subs[subId] = false;
+                sfx.click();
+                addLog(`🔕 Berhenti berlangganan ${sub.name}.`, 'warn');
+            } else {
+                if (state.money < sub.price) {
+                    sfx.error();
+                    showCanvasToast(`💸 Saldo kurang untuk aktivasi ${sub.name} (${rp(sub.price)})!`);
+                    return;
+                }
+                recordTransaction(`Langganan ${sub.name}`, sub.price, 'out');
+                state.subs[subId] = true;
+                sfx.success();
+                addLog(`✅ Aktif berlangganan ${sub.name} (-${rp(sub.price)}/bln)!`, 'success');
+            }
+            updateAllUI();
+        }
+
+        function buyHardwareItem(itemId) {
+            const dev = DEVICES.find(d => d.id === itemId);
+            if (dev) {
+                if (state.money < dev.price) {
+                    sfx.error();
+                    showCanvasToast('💸 Tabungan belum cukup untuk upgrade laptop!');
+                    return;
+                }
+                recordTransaction(`Beli ${dev.name}`, dev.price, 'out');
+                state.deviceId = dev.id;
+                adjustVitals({ stress: -15 });
+                sfx.success();
+                addLog(`💻 UPGRADE! Membeli ${dev.name} (-${rp(dev.price)})!`, 'success');
+                updateAllUI();
+                return;
+            }
+
+            const extras = {
+                powerbank: { name: 'Powerbank 20.000mAh', price: 180000, flag: 'hasPowerbank' },
+                fan:       { name: 'Kipas Angin Berdiri', price: 220000, flag: 'hasFan' },
+                ac:        { name: 'AC Portable Kos', price: 1950000, flag: 'hasAC' }
+            };
+            const ex = extras[itemId];
+            if (!ex || state[ex.flag]) return;
+            if (state.money < ex.price) {
+                sfx.error();
+                showCanvasToast('💸 Saldo tidak cukup!');
+                return;
+            }
+            recordTransaction(`Beli ${ex.name}`, ex.price, 'out');
+            state[ex.flag] = true;
+            sfx.success();
+            addLog(`🛍️ Membeli ${ex.name} (-${rp(ex.price)})! Sekarang muncul di kamar kos!`, 'success');
+            updateAllUI();
+        }
+
+        /* ==========================================================================
+           8. GRAPHIC DESIGN MINI-GAME ENGINE
+           ========================================================================== */
+        let mg = null;
+        const MG_TASKS = [
+            { q: 'KLIK LAYER PALING ATAS: TYPOGRAPHY', ans: 'type', opts: [
+                { id: 'type', t: '🔤 LAYER: TYPOGRAPHY', bg: '#3b82c4', fg: '#fff' },
+                { id: 'bg', t: '🖼️ LAYER: BACKGROUND', bg: '#5c3722', fg: '#fff' },
+                { id: 'shadow', t: '🌑 LAYER: DROP SHADOW', bg: '#5c3722', fg: '#fff' },
+                { id: 'rev1', t: '💬 "LOGO KURANG GEDE!"', bg: '#d94338', fg: '#fff', bad: true },
+                { id: 'rev2', t: '💬 "GANTI WARNA NEON"', bg: '#d94338', fg: '#fff', bad: true },
+                { id: 'rev3', t: '💥 NOT RESPONDING', bg: '#991b1b', fg: '#fff', bad: true }
+            ]},
+            { q: 'PILIH EXPORT FILE CETAK: CMYK 300DPI', ans: 'cmyk', opts: [
+                { id: 'cmyk', t: '🖨️ PDF CMYK (300DPI)', bg: '#48a842', fg: '#fff' },
+                { id: 'rgb', t: '🌐 PNG RGB (72DPI)', bg: '#5c3722', fg: '#fff' },
+                { id: 'jpg', t: '📱 JPEG KOMPRES', bg: '#5c3722', fg: '#fff' },
+                { id: 'rev1', t: '💬 "MINTA MENTAHAN .AI"', bg: '#d94338', fg: '#fff', bad: true },
+                { id: 'rev2', t: '💬 "REVISI MINOR DIKIT"', bg: '#d94338', fg: '#fff', bad: true },
+                { id: 'rev3', t: '⚡ TOKEN LISTRIK BUNYI', bg: '#d97706', fg: '#fff', bad: true }
+            ]},
+            { q: 'GUNAKAN PEN TOOL (BEZIER VECTOR)', ans: 'pen', opts: [
+                { id: 'pen', t: '✒️ PEN TOOL (P)', bg: '#7e57c2', fg: '#fff' },
+                { id: 'magic', t: '🪄 MAGIC WAND', bg: '#5c3722', fg: '#fff' },
+                { id: 'comic', t: '🤡 FONT COMIC SANS', bg: '#5c3722', fg: '#fff' },
+                { id: 'rev1', t: '💬 "BIKIN LEBIH POP!"', bg: '#d94338', fg: '#fff', bad: true },
+                { id: 'rev2', t: '💬 "DEADLINE SEJAM LAGI"', bg: '#d94338', fg: '#fff', bad: true },
+                { id: 'rev3', t: '🔥 RAM 99% PENUH', bg: '#991b1b', fg: '#fff', bad: true }
+            ]}
+        ];
+
+        function startDesignMiniGame(title, callback) {
+            const dev = getDevice();
+            const kanpaBonus = state.subs.kanpa ? 2 : 0;
+            const targetSteps = state.subs.kanpa ? 4 : 5; // Kanpa Pro saves 1 step!
+            const totalTime = 13 + dev.timeBonus + kanpaBonus;
+
+            mg = {
+                time: totalTime,
+                score: 0,
+                total: targetSteps,
+                ans: '',
+                cb: callback,
+                timerId: null
+            };
+
+            document.getElementById('mgTitle').textContent = title;
+            document.getElementById('mgScore').textContent = `0 / ${targetSteps}`;
+            document.getElementById('mgBuffsBanner').textContent =
+                `Device: ${dev.short} (+${dev.timeBonus}s) ${state.subs.kanpa ? '• ✨ Kanpa Pro Aktif (-1 Langkah, +2s)' : ''}`;
+            document.getElementById('mgLagWarning').classList.add('hidden');
+            document.getElementById('minigameModal').classList.remove('hidden');
+
+            nextMiniGameWave();
+            mg.timerId = setInterval(() => {
+                mg.time -= 0.1;
+                document.getElementById('mgTimer').textContent = `⏱️ ${Math.max(0, mg.time).toFixed(1)}s`;
+                if (mg.time <= 0) endMiniGame(false);
+            }, 100);
+        }
+
+        function nextMiniGameWave() {
+            if (!mg) return;
+            const task = MG_TASKS[Math.floor(Math.random() * MG_TASKS.length)];
+            mg.ans = task.ans;
+            document.getElementById('mgPrompt').textContent = task.q;
+
+            const grid = document.getElementById('mgGrid');
+            grid.innerHTML = '';
+            [...task.opts].sort(() => Math.random() - 0.5).forEach(o => {
+                const b = document.createElement('button');
+                b.className = 'pixel-btn py-3 px-2 text-[8px] sm:text-[9px] min-h-[52px] leading-tight';
+                b.style.backgroundColor = o.bg;
+                b.style.color = o.fg;
+                b.textContent = o.t;
+                b.onclick = () => clickMiniGameOpt(o);
+                grid.appendChild(b);
+            });
+        }
+
+        function clickMiniGameOpt(o) {
+            if (!mg) return;
+            const dev = getDevice();
+            if (Math.random() < dev.lagChance * 0.35) {
+                sfx.error();
+                document.getElementById('mgLagWarning').classList.remove('hidden');
+                mg.time -= 0.5;
+                return;
+            }
+            document.getElementById('mgLagWarning').classList.add('hidden');
+
+            if (o.id === mg.ans) {
+                sfx.coin();
+                mg.score++;
+                document.getElementById('mgScore').textContent = `${mg.score} / ${mg.total}`;
+                if (mg.score >= mg.total) endMiniGame(true);
+                else nextMiniGameWave();
+            } else {
+                sfx.error();
+                mg.time -= o.bad ? 2.0 : 1.0;
+                nextMiniGameWave();
+            }
+        }
+
+        function endMiniGame(perfect) {
+            if (!mg) return;
+            clearInterval(mg.timerId);
+            const { cb, score, total } = mg;
+            mg = null;
+            document.getElementById('minigameModal').classList.add('hidden');
+            cb({ perfect, score, total });
+        }
+
+        function abortMiniGame() {
+            if (!mg) return;
+            clearInterval(mg.timerId);
+            mg = null;
+            document.getElementById('minigameModal').classList.add('hidden');
+            sfx.error();
+            adjustVitals({ stress: 5 });
+            addLog('Kamu membatalkan pekerjaan desain (+5 Stres).', 'warn');
+            updateAllUI();
+        }
+
+        /* ==========================================================================
+           9. UI RENDERING (TABS, LOGS, HUD, DIALOGS)
+           ========================================================================== */
+        function switchTab(tab) {
+            sfx.click();
+            currentTab = tab;
+            ['work', 'jobs', 'hustle', 'shop'].forEach(t => {
+                const el = document.getElementById(`tab-${t}`);
+                if (t === tab) el.classList.add('tab-active');
+                else el.classList.remove('tab-active');
+            });
+            renderTabContent();
+        }
+
+        function updateAllUI() {
+            if (!state) return;
+
+            const dayName = DAYS_OF_WEEK[(state.day - 1) % 7];
+            document.getElementById('hudCalendar').textContent = `BLN ${state.month} • HARI ${state.day} (${dayName})`;
+
+            const timeLabels = ['🌙 MALAM (TIDUR)', '🌇 SENJA', '🌤️ SIANG', '☀️ PAGI'];
+            const isRain = state.day % 4 === 0;
+            document.getElementById('hudTimeWeather').textContent = `${timeLabels[state.slotsLeft]} • ${isRain ? '🌧️ HUJAN' : 'CERAH'}`;
+
+            const roleName = state.currentJob ? state.currentJob.title : 'Jobseeker';
+            document.getElementById('hudNameRole').textContent = `${state.name} • ${roleName}`;
+            document.getElementById('hudRentLeft').textContent = `Sewa Kos: ${30 - (state.day % 30)} hari lagi`;
+
+            document.getElementById('hudMoney').textContent = rp(state.money);
+            document.getElementById('hudToken').textContent = `${state.tokenKwh} kWh`;
+
+            document.getElementById('hudEnergyTxt').textContent = `${state.energy}%`;
+            document.getElementById('hudEnergyBar').style.width = `${state.energy}%`;
+
+            document.getElementById('hudStressTxt').textContent = `${state.stress}%`;
+            document.getElementById('hudStressBar').style.width = `${state.stress}%`;
+
+            // Token Warning Pill
+            const warnPill = document.getElementById('tokenWarningPill');
+            if (state.tokenKwh <= 15) {
+                warnPill.classList.remove('hidden');
+                document.getElementById('tokenWarningText').textContent = state.tokenKwh === 0
+                    ? '🌑 LISTRIK KOS MATI (0 kWh)!'
+                    : `⚡ TIT.. TIT.. SISA ${state.tokenKwh} kWh!`;
+            } else {
+                warnPill.classList.add('hidden');
+            }
+
+            // Left Stats
+            document.getElementById('statSkill').textContent = `Lv. ${state.skillLevel}`;
+            document.getElementById('statXp').textContent = `XP: ${state.skillXp}/${state.skillLevel * 100}`;
+            document.getElementById('statPorto').textContent = `${state.portfolio}%`;
+            document.getElementById('statReputasi').textContent = `Rep: ${state.reputation}%`;
+
+            const invTotal = state.tunas.pasarUang + state.tunas.saham;
+            document.getElementById('statInvestTotal').textContent = rp(invTotal);
+            document.getElementById('statPassive').textContent = `Stok: ${rp(state.microstockAssets * 18000)}/3hr`;
+            document.getElementById('timeSlotText').textContent = `${state.slotsLeft} / ${state.maxSlots} Slot Tersisa`;
+
+            updatePhoneBadge();
+            renderLogs();
+            renderTabContent();
+        }
+
+        function renderLogs() {
+            const box = document.getElementById('eventLog');
+            box.innerHTML = state.logs.map(l => {
+                let c = 'text-[#2c1b10]';
+                if (l.type === 'success') c = 'text-[#15803d] font-bold';
+                else if (l.type === 'danger') c = 'text-[#b91c1c] font-bold';
+                else if (l.type === 'warn') c = 'text-[#b45309] font-bold';
+                else if (l.type === 'info') c = 'text-[#1d4ed8]';
+                else if (l.type === 'tip') c = 'text-[#6d28d9] font-bold';
+                return `<div class="${c} border-b border-[#d4bc94] pb-1">
+                    <span class="text-[#7c5836] font-bold">[H${l.day}]</span> ${l.text}
+                </div>`;
+            }).join('');
+        }
+
+        function renderTabContent() {
+            const el = document.getElementById('tabContent');
+            if (!state) return;
+
+            if (currentTab === 'work') {
+                const job = state.currentJob;
+                el.innerHTML = `
+                    <div class="space-y-3.5">
+                        <!-- Status Kerja -->
+                        <div class="parchment-card p-3">
+                            <div class="flex flex-wrap justify-between items-start gap-2">
+                                <div>
+                                    <span class="font-pixel text-[8px] px-2 py-0.5 rounded text-white ${job ? (job.type === 'Magang' ? 'bg-[#7e57c2]' : 'bg-[#48a842]') : 'bg-[#6b4c35]'}">
+                                        ${job ? `${job.type.toUpperCase()} • ${job.mode}` : 'BELUM ADA PEKERJAAN TETAP'}
+                                    </span>
+                                    <h3 class="font-pixel text-xs text-[#3b2316] mt-1.5">
+                                        ${job ? `${job.title} — ${job.company}` : 'Fresh Graduate Mode'}
+                                    </h3>
+                                </div>
+                                ${job ? `<button onclick="promptResignJob()" class="pixel-btn btn-red !text-[8px]">🚪 CABUT / RESIGN</button>` : ''}
+                            </div>
+
+                            ${job ? `
+                                <div class="mt-2 text-lg text-[#3b2316] flex flex-wrap gap-4">
+                                    <span>💰 Gaji: <b class="text-[#15803d]">${rp(job.dailyPay)}/hari</b> (~${rp(job.monthlyEst)}/bln)</span>
+                                    <span>📅 Hari Kerja: <b>${state.daysWorkedInJob} hari</b></span>
+                                </div>
+                                <button onclick="workCurrentJob()" ${state.workedToday || state.slotsLeft <= 0 ? 'disabled' : ''} class="pixel-btn btn-green w-full mt-2.5 py-2.5">
+                                    ${state.workedToday ? '✅ SHIFT HARI INI SELESAI' : '🎨 KERJAKAN SHIFT HARI INI (-24% ENERGI)'}
+                                </button>
+                            ` : `
+                                <p class="text-[#5c3722] text-lg mt-1.5">
+                                    Lamar program magang di <b>MagangKuy</b> (gaji Rp 1,1–1,5jt) atau loker <b>Glitz / JobGang / LinkUp</b> di tab <b>[LokerHub]</b>!
+                                </p>
+                            `}
+                        </div>
+
+                        <!-- Aktivitas Pengembangan & Istirahat di Kos -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div class="parchment-card p-3 flex flex-col justify-between">
+                                <div>
+                                    <div class="font-pixel text-[9px] text-[#3b82c4]">📚 BELAJAR & KURASI PORTO</div>
+                                    <p class="text-[#5c3722] text-base mt-1">Nonton tutorial desain & rapikan studi kasus (+4% Porto, +28 XP). ${state.subs.metube ? '<b class="text-[#15803d]">2x MeTube Aktif!</b>' : ''}</p>
+                                </div>
+                                <button onclick="selfStudyDesign()" ${state.slotsLeft <= 0 ? 'disabled' : ''} class="pixel-btn btn-blue w-full mt-2">
+                                    LAPTOPAN BELAJAR (-18% ENERGI)
+                                </button>
+                            </div>
+
+                            <div class="parchment-card p-3 flex flex-col justify-between">
+                                <div>
+                                    <div class="font-pixel text-[9px] text-[#7e57c2]">🎬 HEALING & REBAHAN KOS</div>
+                                    <p class="text-[#5c3722] text-base mt-1">Istirahat sejenak atau nonton <b>Netplik HD</b> untuk meredakan stres revisi.</p>
+                                </div>
+                                <div class="grid grid-cols-2 gap-1.5 mt-2">
+                                    <button onclick="relaxInRoom('nap')" ${state.slotsLeft <= 0 ? 'disabled' : ''} class="pixel-btn btn-wood !text-[8px]">💤 POWER NAP</button>
+                                    <button onclick="relaxInRoom('netplik')" ${state.slotsLeft <= 0 ? 'disabled' : ''} class="pixel-btn btn-purple !text-[8px]">🎬 NETPLIK</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Makan Harian Kilat -->
+                        <div class="parchment-card p-3">
+                            <div class="font-pixel text-[9px] text-[#3b2316] mb-2">🍜 KONSUMSI HARIAN (TANPA HABISKAN SLOT WAKTU)</div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                <button onclick="buyFood('mie')" class="pixel-btn btn-wood flex-col !py-2">
+                                    <span>🍜 MI INSTAN (5RB)</span>
+                                    <span class="font-vt text-base text-[#fde047]">+16% Energi, +2 Stres</span>
+                                </button>
+                                <button onclick="buyFood('warteg')" class="pixel-btn btn-green flex-col !py-2">
+                                    <span>🍛 WARTEG (14RB)</span>
+                                    <span class="font-vt text-base text-white">+28% Energi, -2 Stres</span>
+                                </button>
+                                <button onclick="buyFood('kopi')" class="pixel-btn btn-gold flex-col !py-2">
+                                    <span>🧋 KOPI & ROTI (35RB)</span>
+                                    <span class="font-vt text-base text-[#24130a]">+25% Energi, -14 Stres</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (currentTab === 'jobs') {
+                const portals = ['All', 'MagangKuy', 'Glitz', 'JobGang', 'LinkUp'];
+                const list = portalFilter === 'All' ? JOBS : JOBS.filter(j => j.portal === portalFilter);
+
+                el.innerHTML = `
+                    <div class="space-y-3">
+                        <div class="flex flex-wrap gap-1.5 border-b-2 border-[#9c7a54] pb-2">
+                            ${portals.map(p => `
+                                <button onclick="setPortalFilter('${p}')" class="pixel-btn !text-[8px] !py-1.5 ${portalFilter === p ? 'btn-gold' : 'btn-wood'}">
+                                    ${p === 'All' ? '🌐 SEMUA PORTAL' : p.toUpperCase()}
+                                </button>
+                            `).join('')}
+                        </div>
+
+                        <div class="space-y-2.5 max-h-[360px] overflow-y-auto pr-1">
+                            ${list.map(j => {
+                                const isCur = state.currentJob && state.currentJob.id === j.id;
+                                const applied = state.appliedToday.includes(j.id);
+                                const devOk = getDevice().tier >= j.reqDevice;
+                                const skillOk = state.skillLevel >= j.reqSkill;
+                                const portoOk = state.portfolio >= j.reqPorto;
+                                const sigmaOk = !j.reqSigma || state.subs.sigma;
+
+                                return `
+                                <div class="parchment-card p-3">
+                                    <div class="flex flex-wrap justify-between items-start gap-2">
+                                        <div>
+                                            <span class="font-pixel text-[8px] px-2 py-0.5 rounded bg-[#3b2316] text-[#f4b41b]">${j.portal}</span>
+                                            <span class="font-pixel text-[8px] px-2 py-0.5 rounded bg-[#5c3722] text-white ml-1">${j.type} • ${j.mode}</span>
+                                            <h4 class="font-pixel text-[10px] text-[#3b2316] mt-1.5">${j.title}</h4>
+                                            <div class="text-[#3b82c4] font-bold text-base">${j.company}</div>
+                                        </div>
+                                        <div class="text-right">
+                                            <div class="text-[#15803d] font-bold text-lg">${rp(j.dailyPay)}/hari</div>
+                                            <div class="text-sm text-[#6b4c35]">~${rp(j.monthlyEst)}/bln</div>
+                                        </div>
+                                    </div>
+                                    <p class="text-[#5c3722] text-base mt-1 leading-snug">${j.desc}</p>
+                                    <div class="flex flex-wrap gap-1.5 mt-2 text-sm font-bold">
+                                        <span class="px-2 py-0.5 rounded bg-[#fff8e7] ${skillOk ? 'text-[#15803d]' : 'text-[#b91c1c]'}">${skillOk ? '✓' : '✗'} Skill Lv.${j.reqSkill}</span>
+                                        <span class="px-2 py-0.5 rounded bg-[#fff8e7] ${portoOk ? 'text-[#15803d]' : 'text-[#b91c1c]'}">${portoOk ? '✓' : '✗'} Porto ${j.reqPorto}%</span>
+                                        <span class="px-2 py-0.5 rounded bg-[#fff8e7] ${devOk ? 'text-[#15803d]' : 'text-[#b91c1c]'}">${devOk ? '✓' : '✗'} ${DEVICES.find(d => d.tier === j.reqDevice).short}</span>
+                                        ${j.reqSigma ? `<span class="px-2 py-0.5 rounded bg-[#fff8e7] ${sigmaOk ? 'text-[#15803d]' : 'text-[#b91c1c]'}">${sigmaOk ? '✓' : '✗'} Sigma Pro</span>` : ''}
+                                    </div>
+                                    <button onclick="applyJob('${j.id}')" ${isCur || applied || state.slotsLeft <= 0 ? 'disabled' : ''} class="pixel-btn ${isCur ? 'btn-green' : 'btn-blue'} w-full mt-2.5 !py-2">
+                                        ${isCur ? '✅ SEDANG BEKERJA DI SINI' : (applied ? '⏳ SUDAH DILAMAR HARI INI' : '📨 KIRIM CV & PORTOFOLIO')}
+                                    </button>
+                                </div>`;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            } else if (currentTab === 'hustle') {
+                el.innerHTML = `
+                    <div class="space-y-4">
+                        <!-- MicroStok Passive Income -->
+                        <div class="parchment-card p-3 bg-[#fff8e7]">
+                            <div class="flex flex-wrap justify-between items-center gap-2">
+                                <div>
+                                    <span class="font-pixel text-[8px] bg-[#7e57c2] text-white px-2 py-0.5 rounded">PASSIVE INCOME</span>
+                                    <h3 class="font-pixel text-[10px] text-[#3b2316] mt-1">📦 MICROSTOK (JUAL ASET VEKTOR)</h3>
+                                    <p class="text-[#5c3722] text-base">Aset Terupload: <b>${state.microstockAssets} Paket</b> (Royalti cair otomatis <b>${rp(state.microstockAssets * 18000)}</b> setiap 3 hari!)</p>
+                                </div>
+                                <button onclick="createMicrostockAsset()" ${state.slotsLeft <= 0 ? 'disabled' : ''} class="pixel-btn btn-purple">
+                                    + BUAT ASET (-18% ENERGI)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Sayembara / Lomba Desain -->
+                        <div>
+                            <h3 class="font-pixel text-[10px] text-[#b91c1c] mb-2">🏆 SAYEMBARA & LOMBA DESAIN (HADIAH JUTAAN)</h3>
+                            <div class="space-y-2">
+                                ${CONTESTS.map(c => `
+                                    <div class="parchment-card p-2.5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                                        <div>
+                                            <div class="font-pixel text-[9px] text-[#3b2316]">${c.title}</div>
+                                            <div class="text-[#15803d] font-bold text-base">Juara 1: ${rp(c.prize1)} • Juara 2: ${rp(c.prize2)} • +${c.portoWin}% Porto</div>
+                                            <div class="text-sm text-[#5c3722]">${c.desc}</div>
+                                        </div>
+                                        <button onclick="joinContest('${c.id}')" ${state.slotsLeft <= 0 ? 'disabled' : ''} class="pixel-btn btn-gold w-full sm:w-auto">
+                                            IKUT (${rp(c.fee)})
+                                        </button>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Kerjaan Sampingan / Freelance -->
+                        <div>
+                            <h3 class="font-pixel text-[10px] text-[#15803d] mb-2">⚡ KERJA SAMPINGAN / FREELANCE KILAT</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                ${FREELANCE_GIGS.map(g => `
+                                    <div class="parchment-card p-2.5 flex flex-col justify-between">
+                                        <div>
+                                            <div class="font-pixel text-[9px] text-[#3b2316]">${g.title}</div>
+                                            <div class="text-[#15803d] font-bold text-lg mt-0.5">${rp(g.pay)} ${state.subs.sigma ? '<span class="text-xs text-[#7e57c2]">(+20% Sigma)</span>' : ''}</div>
+                                            <div class="text-sm text-[#5c3722]">Min Lv.${g.reqSkill} • -${g.energy}% Energi • +${g.porto}% Porto</div>
+                                        </div>
+                                        <button onclick="doFreelance('${g.id}')" ${state.slotsLeft <= 0 ? 'disabled' : ''} class="pixel-btn btn-green w-full mt-2 !py-1.5">
+                                            KERJAKAN GIGS
+                                        </button>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (currentTab === 'shop') {
+                const curDev = getDevice();
+                el.innerHTML = `
+                    <div class="space-y-4">
+                        <!-- Token Listrik & Bensin -->
+                        <div class="parchment-card p-3">
+                            <h3 class="font-pixel text-[10px] text-[#b45309] mb-2">⚡ TOKEN LISTRIK KOS & BENSIN MOTOR</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                <button onclick="buyToken(30, 25000)" class="pixel-btn btn-gold flex-col !py-2">
+                                    <span>⚡ TOKEN 25RB</span>
+                                    <span class="font-vt text-base">+30 kWh Listrik</span>
+                                </button>
+                                <button onclick="buyToken(75, 55000)" class="pixel-btn btn-gold flex-col !py-2">
+                                    <span>⚡ TOKEN 55RB</span>
+                                    <span class="font-vt text-base">+75 kWh Listrik</span>
+                                </button>
+                                ${state.transport === 'motor' ? `
+                                    <button onclick="buyFuel()" class="pixel-btn btn-red flex-col !py-2">
+                                        <span>⛽ PERTAMINI (25RB)</span>
+                                        <span class="font-vt text-base">Bensin: ${state.fuel}% → 100%</span>
+                                    </button>
+                                ` : `
+                                    <div class="bg-[#fff8e7] border-2 border-[#9c7a54] rounded p-1.5 text-center text-sm flex items-center justify-center">
+                                        🚆 Transum Aktif (Rp 12rb/trip)
+                                    </div>
+                                `}
+                            </div>
+                        </div>
+
+                        <!-- Langganan Digital (Subscriptions) -->
+                        <div class="parchment-card p-3">
+                            <h3 class="font-pixel text-[10px] text-[#7e57c2] mb-2">📱 LANGGANAN APLIKASI (AUTO-DEBIT TIAP 30 HARI)</h3>
+                            <div class="space-y-2">
+                                ${SUBSCRIPTIONS.map(s => {
+                                    const active = state.subs[s.id];
+                                    return `
+                                    <div class="bg-[#fff8e7] p-2 rounded border-2 border-[#9c7a54] flex flex-wrap justify-between items-center gap-2">
+                                        <div class="flex-1 min-w-[200px]">
+                                            <div class="font-pixel text-[9px] text-[#3b2316]">${s.icon} ${s.name} — <span class="text-[#15803d]">${rp(s.price)}/bln</span></div>
+                                            <div class="text-sm text-[#5c3722]">${s.desc}</div>
+                                        </div>
+                                        <button onclick="toggleSubscription('${s.id}')" class="pixel-btn ${active ? 'btn-red' : 'btn-green'} !text-[8px]">
+                                            ${active ? '✖ STOP LANGGANAN' : '✓ BERLANGGANAN'}
+                                        </button>
+                                    </div>`;
+                                }).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Upgrade Laptop & Perabot Kos -->
+                        <div class="parchment-card p-3">
+                            <h3 class="font-pixel text-[10px] text-[#3b2316] mb-2">💻 TUKUPEDIA: UPGRADE LAPTOP & PERABOT KOS</h3>
+                            <div class="space-y-2">
+                                ${DEVICES.filter(d => d.price > 0).map(d => {
+                                    const owned = state.deviceId === d.id || curDev.tier > d.tier;
+                                    return `
+                                    <div class="bg-[#fff8e7] p-2 rounded border-2 border-[#9c7a54] flex justify-between items-center gap-2">
+                                        <div>
+                                            <div class="font-pixel text-[9px] text-[#3b2316]">💻 ${d.name} (${rp(d.price)})</div>
+                                            <div class="text-sm text-[#5c3722]">${d.desc}</div>
+                                        </div>
+                                        <button onclick="buyHardwareItem('${d.id}')" ${owned ? 'disabled' : ''} class="pixel-btn btn-blue !text-[8px]">
+                                            ${owned ? 'DIMILIKI' : 'BELI'}
+                                        </button>
+                                    </div>`;
+                                }).join('')}
+
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+                                    <button onclick="buyHardwareItem('powerbank')" ${state.hasPowerbank ? 'disabled' : ''} class="pixel-btn btn-wood flex-col !py-2">
+                                        <span>🔋 POWERBANK</span>
+                                        <span class="font-vt text-base">${state.hasPowerbank ? 'SUDAH PUNYA' : 'Rp 180.000'}</span>
+                                    </button>
+                                    <button onclick="buyHardwareItem('fan')" ${state.hasFan ? 'disabled' : ''} class="pixel-btn btn-wood flex-col !py-2">
+                                        <span>🌀 KIPAS ANGIN</span>
+                                        <span class="font-vt text-base">${state.hasFan ? 'SUDAH PUNYA' : 'Rp 220.000'}</span>
+                                    </button>
+                                    <button onclick="buyHardwareItem('ac')" ${state.hasAC ? 'disabled' : ''} class="pixel-btn btn-wood flex-col !py-2">
+                                        <span>❄️ AC PORTABLE</span>
+                                        <span class="font-vt text-base">${state.hasAC ? 'SUDAH PUNYA' : 'Rp 1.950.000'}</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function setPortalFilter(p) {
+            sfx.click();
+            portalFilter = p;
+            renderTabContent();
+        }
+
+        function openDialog(title, bodyHtml, buttonsHtml = null) {
+            document.getElementById('dlgTitle').textContent = title;
+            document.getElementById('dlgBody').innerHTML = bodyHtml;
+            document.getElementById('dlgActions').innerHTML = buttonsHtml
+                ? buttonsHtml
+                : `<button onclick="closeDialog()" class="pixel-btn btn-gold">OKE, SIAP</button>`;
+            document.getElementById('dialogModal').classList.remove('hidden');
+        }
+
+        function closeDialog() {
+            sfx.click();
+            document.getElementById('dialogModal').classList.add('hidden');
+        }
+
+        /* ==========================================================================
+           10. STARDEW-INSPIRED 16-BIT PIXEL ART ROOM RENDERER
+           ========================================================================== */
+        let canvas, ctx, frame = 0;
+
+        function initCanvas() {
+            canvas = document.getElementById('sceneCanvas');
+            ctx = canvas.getContext('2d');
+            canvas.width = 320;
+            canvas.height = 200;
+        }
+
+        function startCanvasLoop() {
+            function tick() {
+                frame++;
+                renderCozyRoom();
+                requestAnimationFrame(tick);
+            }
+            tick();
+        }
+
+        function px(x, y, w, h, color) {
+            ctx.fillStyle = color;
+            ctx.fillRect(Math.floor(x), Math.floor(y), Math.floor(w), Math.floor(h));
+        }
+
+        function renderCozyRoom() {
+            if (!ctx) return;
+            const w = 320, h = 200;
+            const bob = Math.sin(frame * 0.08) > 0 ? 1 : 0;
+            const powerOn = !state || state.tokenKwh > 0;
+            const slots = state ? state.slotsLeft : 3;
+            const isRain = state && (state.day % 4 === 0);
+
+            ctx.clearRect(0, 0, w, h);
+
+            // Warm Stardew Wooden Wall & Floor
+            const isKota = state && state.kos === 'kota';
+            px(0, 0, w, 142, isKota ? '#8c5a3c' : '#6e4730');
+            // Wood plank lines
+            for (let y = 20; y < 140; y += 24) px(0, y, w, 2, '#4a2e1d');
+            // Cozy Wooden Plank Floor
+            px(0, 142, w, 58, isKota ? '#b57b4c' : '#966138');
+            for (let y = 156; y < 200; y += 14) px(0, y, w, 2, '#694123');
+
+            // Window with Dynamic Time & Weather
+            px(24, 22, 74, 62, '#3b2316');
+            let skyColor = '#7dd3fc'; // Morning
+            if (slots === 2) skyColor = '#38bdf8'; // Noon
+            else if (slots === 1) skyColor = '#fb923c'; // Sunset
+            else if (slots === 0) skyColor = '#1e1b4b'; // Night
+            if (isRain) skyColor = '#475569';
+            px(28, 26, 66, 54, skyColor);
+
+            // Clouds / Stars / Rain in window
+            if (slots === 0) {
+                px(38, 36, 3, 3, '#fef08a');
+                px(74, 42, 3, 3, '#fef08a');
+            } else if (!isRain) {
+                px(36 + (frame * 0.05) % 25, 34, 16, 6, '#fff');
+            } else {
+                for (let rx = 34; rx < 88; rx += 12) {
+                    const ry = 30 + ((frame * 2 + rx) % 44);
+                    px(rx, ry, 2, 5, '#bae6fd');
+                }
+            }
+            // Window wooden mullions
+            px(59, 26, 4, 54, '#5c3722');
+            px(28, 51, 66, 4, '#5c3722');
+
+            // Wall Meteran Token Listrik
+            px(112, 34, 18, 24, '#e2e8f0');
+            px(115, 38, 12, 7, powerOn ? '#4ade80' : '#ef4444');
+            if (state && state.tokenKwh <= 15 && frame % 20 < 10) {
+                px(123, 48, 3, 3, '#ef4444'); // Blinking red token LED
+            }
+
+            // AC or Fan Upgrade Visuals
+            if (state && state.hasAC) {
+                px(145, 18, 56, 18, '#f8fafc');
+                px(148, 30, 50, 3, powerOn ? '#38bdf8' : '#64748b');
+            }
+            if (state && state.hasFan) {
+                px(138, 92, 6, 48, '#475569');
+                px(131, 138, 20, 4, '#334155');
+                px(130, 76, 22, 20, '#94a3b8');
+                if (powerOn && frame % 6 < 3) px(134, 80, 14, 12, '#cbd5e1');
+            }
+
+            // Cozy Bed on Left
+            px(16, 114, 86, 34, '#d94338'); // Red Stardew quilt
+            px(16, 108, 24, 10, '#fff8e7'); // Pillow
+            px(12, 102, 6, 48, '#3b2316');  // Headboard
+
+            // Designer Desk on Right
+            px(168, 112, 132, 8, '#5c3722');
+            px(176, 120, 8, 30, '#3b2316');
+            px(284, 120, 8, 30, '#3b2316');
+
+            // Laptop on Desk (Changes with Upgrade!)
+            const devId = state ? state.deviceId : 'warisan';
+            let screenCol = '#facc15';
+            if (devId === 'kantoran') screenCol = '#4ade80';
+            if (devId === 'geming') screenCol = '#38bdf8';
+            if (!powerOn) screenCol = '#1e293b';
+
+            px(220, 88, 36, 24, '#1e293b');
+            px(223, 91, 30, 17, screenCol);
+            px(216, 110, 44, 3, devId === 'geming' ? '#f43f5e' : '#94a3b8'); // RGB strip on Geming!
+
+            // Pixel Character sitting at desk
+            const cx = 194, cy = 94 + bob;
+            px(186, 108, 8, 34, '#334155'); // Chair
+            px(cx, cy + 12, 18, 20, '#3b82c4'); // Blue flannel shirt
+            px(cx + 2, cy - 2, 14, 14, '#fbd38d'); // Face
+            px(cx + 1, cy - 5, 16, 6, '#24130a'); // Hair
+            px(cx + 12, cy + 3, 3, 3, '#000');
+
+            // Blackout Dark Overlay when Electric Token is 0 kWh!
+            if (!powerOn) {
+                ctx.fillStyle = 'rgba(10, 8, 20, 0.58)';
+                ctx.fillRect(0, 0, w, h);
+                // Emergency smartphone flashlight glow
+                px(cx + 14, cy + 12, 18, 12, 'rgba(255, 248, 220, 0.25)');
+            }
+        }
+    </script>
+</body>
+</html>
+```
