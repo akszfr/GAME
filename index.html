@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>DESAIN SURVIVAL: ANAK RANTAU 16-BIT</title>
+  <title>Graphic Designer Life: Fresh Graduate Survival</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -393,4 +393,2866 @@
       { id: 'cerah', label: '☀️ Cerah', rain: false },
       { id: 'berawan', label: '⛅ Berawan', rain: false },
       { id: 'panas', label: '🌤️ Hangat Terik', rain: false },
-      { id: 'hujan', label: '
+      { id: 'hujan', label: '🌧️ Hujan Deras', rain: true }
+    ];
+
+    const HOUSING_CATALOG = {
+      gang: { id: 'gang', name: 'Kos Gang Sempit', rent: 650000, isOwned: false, hasPLN: false, acIncluded: false, commuteEnergy: 12, stressMod: 3, desc: 'Kamar sederhana, kamar mandi luar.' },
+      standar: { id: 'standar', name: 'Kos Standar Nyaman', rent: 1350000, isOwned: false, hasPLN: false, acIncluded: false, commuteEnergy: 9, stressMod: 0, desc: 'Lantai keramik bersih, kamar mandi dalam.' },
+      eksklusif: { id: 'eksklusif', name: 'Kos Eksklusif AC', rent: 2100000, isOwned: false, hasPLN: false, acIncluded: true, commuteEnergy: 6, stressMod: -4, desc: 'AC dingin, lokasi strategis dekat pusat kota.' },
+      apartemen: { id: 'apartemen', name: 'Apartemen Studio', rent: 3800000, isOwned: false, hasPLN: true, acIncluded: true, commuteEnergy: 4, stressMod: -7, desc: 'Studio luas ber-AC, listrik pascabayar (tanpa token).' },
+      rumah: { id: 'rumah', name: 'Rumah Studio Pribadi', price: 150000000, rent: 0, isOwned: true, hasPLN: true, acIncluded: true, commuteEnergy: 3, stressMod: -10, desc: 'Milik sendiri! Bebas sewa bulanan & siap buka studio.' }
+    };
+
+    const DEVICES = [
+      { id: 'kentang', name: 'Lptp Warisan Kuliah', tier: 1, price: 0, portable: true, bonusScore: 0, desc: 'Sering nge-lag, kipas bunyi berisik.' },
+      { id: 'kantoran', name: 'Lptp Kantoran Bekas', tier: 2, price: 3200000, portable: true, bonusScore: 5, desc: 'Badak tahan banting, layar lumayan.' },
+      { id: 'ultrabook', name: 'Lptp Desain Tipis 100% sRGB', tier: 3, price: 6500000, portable: true, bonusScore: 12, desc: 'Warna akurat, ringan dibawa WFA ke kafe.' },
+      { id: 'geming', name: 'Lptp Geming RGB', tier: 4, price: 11500000, portable: true, bonusScore: 18, desc: 'Kencang buat Motion & 3D, tapi boros listrik kos.' },
+      { id: 'pearbook', name: 'PearBook Pro M-Chip', tier: 5, price: 16000000, portable: true, bonusScore: 22, desc: 'Baterai super awet, tetap bisa kerja walau mati lampu!' },
+      { id: 'rakitpc', name: 'Rakit PC Sultan RTX', tier: 6, price: 18500000, portable: false, bonusScore: 30, desc: 'Performa monster! Wajib meja kerja luas.' }
+    ];
+
+    const PERIPHERALS = [
+      { id: 'mouse', name: 'Mouse Wireless Silent', price: 160000, desc: 'Presisi tinggi, tidak pegal pakai touchpad.' },
+      { id: 'keyboard', name: 'Keyboard Mechanical Custom', price: 550000, desc: 'Suara thocky bikin rileks (-3 Stres tiap kerja).' },
+      { id: 'pentab', name: 'Pen Tablet / Drawing Pad', price: 850000, desc: 'Wajib untuk kursus & proyek Ilustrasi 2D.' },
+      { id: 'monitor', name: 'Monitor Eksternal 24" IPS', price: 1850000, desc: 'Dual-screen! Wajib meja luas. Bonus skor desain.' }
+    ];
+
+    const FURNITURE_COOK = [
+      { id: 'mejaluas', type: 'desk', name: 'Meja Kerja Minimalis Luas', price: 650000, desc: 'Muat Dual Monitor & Rakit PC Sultan.' },
+      { id: 'kursiergo', type: 'chair', name: 'Kursi Ergonomis / Gaming', price: 1450000, desc: 'Punggung aman! Menghemat energi saat kerja.' },
+      { id: 'springbed', type: 'bed', level: 2, name: 'Kasur Springbed Single Kayu', price: 1200000, desc: 'Tidur memulihkan energi hingga 90%.' },
+      { id: 'queenbed', type: 'bed', level: 3, name: 'Kasur Queen Estetik + Bedcover', price: 2500000, desc: 'Tidur pulas 100% energi & kurangi stres!' },
+      { id: 'kipas', type: 'cool', level: 1, name: 'Kipas Angin Berdiri', price: 240000, desc: 'Mengurangi gerah di kos murah.' },
+      { id: 'ac', type: 'cool', level: 2, name: 'AC Split Low-Watt', price: 2800000, desc: 'Kamar sejuk! Tidur makin nyenyak (boros +1 kWh).' },
+      { id: 'panci', type: 'cook', name: 'Panci Listrik Serbaguna', price: 125000, desc: 'Bisa rebus Mi Instan & Telur di kos.' },
+      { id: 'ricecooker', type: 'cook', name: 'Rice Cooker Mini', price: 220000, desc: 'Bisa masak nasi dari stok Beras.' },
+      { id: 'kompor', type: 'cook', name: 'Kompor Portable + Wajan', price: 360000, desc: 'Bisa masak tumis sayur, ayam & lauk bergizi.' }
+    ];
+
+    const VEHICLES = [
+      { id: 'krl', name: 'Jalan Kaki & KRL / TransKota', price: 0, commuteCost: 8000, energySave: 0, desc: 'Murah meriah, tapi rawan telat & kehujanan.' },
+      { id: 'bebek', name: 'Motor Bebek Second Lawas', price: 3800000, commuteCost: 6000, energySave: 3, desc: 'Lebih cepat dari KRL, butuh jas hujan saat hujan.' },
+      { id: 'matic2nd', name: 'Motor Matic Second Mulus', price: 6800000, commuteCost: 5000, energySave: 5, desc: 'Lincah selap-selip kemacetan kota.' },
+      { id: 'maticnew', name: 'Motor Matic Baru Dealer', price: 17500000, commuteCost: 4000, energySave: 7, desc: 'Super irit, nyaman, & naikin reputasi!' }
+    ];
+
+    const SUBSCRIPTIONS = [
+      { id: 'spotipie', name: 'Spotipie Premium', price: 55000, desc: 'Kerja ditemani musik tanpa iklan (-3 Stres/shift).' },
+      { id: 'metube', name: 'MeTube No-Ads', price: 69000, desc: 'Belajar & kursus lebih cepat paham (+2x progres).' },
+      { id: 'kanpa', name: 'Kanpa Pro', price: 95000, desc: 'Template cepat buat kerjaan instansi & medsos.' },
+      { id: 'sigma', name: 'Sigma UI Pro', price: 180000, desc: 'Wajib untuk kursus & loker UI/UX Designer.' },
+      { id: 'netplik', name: 'Netplik HD', price: 120000, desc: 'Hiburan akhir pekan di kos (-10 Stres ekstra saat santai).' },
+      { id: 'adobee', name: 'Adobee Creative Cloud Ori', price: 320000, desc: 'Wajib untuk beberapa perusahaan internasional!' }
+    ];
+
+    const COURSES = [
+      { id: 'uiux', name: 'Bootcamp UI/UX & Product Design', sessions: 4, price: 350000, reqDevice: 2, reqSub: 'sigma', unlocks: 'Loker & Gigs UI/UX Designer', portoTitle: 'Redesign Aplikasi Fintech (UI/UX)', portoTag: 'uiux', badge: 'UI/UX Certified' },
+      { id: 'motion', name: 'Motion Graphic & Video Editing', sessions: 4, price: 450000, reqDevice: 3, reqSub: null, unlocks: 'Loker & Gigs Motion / Video Editor', portoTitle: 'Bumper Animasi Brand Lokal (Motion)', portoTag: 'motion', badge: 'Motion & Video' },
+      { id: 'illus2d', name: '2D Illustration & Character Art', sessions: 3, price: 300000, reqDevice: 1, reqPeri: 'pentab', unlocks: 'Loker & Gigs 2D Illustrator', portoTitle: 'Maskot Karakter & Stiker Pack (2D)', portoTag: 'illus2d', badge: '2D Illustrator' },
+      { id: 'model3d', name: '3D Modeling & Product Render', sessions: 5, price: 600000, reqDevice: 4, reqSub: null, unlocks: 'Loker & Gigs 3D Visualizer Sultan', portoTitle: '3D Kemasan Minuman Botol (3D)', portoTag: 'model3d', badge: '3D Generalist' },
+      { id: 'english', name: 'English for Creatives & Remote Work', sessions: 4, price: 300000, reqDevice: 1, reqSub: null, unlocks: 'Akses Loker Remote Luar Negeri & Lomba USD', portoTitle: 'International Pitch Deck (English)', portoTag: 'english', badge: 'Fluent English' }
+    ];
+
+    // Diverse workdays & shift schedules per job!
+    const JOBS_LIST = [
+      {
+        id: 'magang_kampus', portal: 'MagangKuy', company: 'Biro Humas Kampus Nusantara',
+        title: 'Magang Desain Instansi/Kampus', salary: 1250000, dress: 'formal', isCorporate: true,
+        scheduleLabel: 'Senin - Jumat (09.00 - 17.00)', workDays: [0, 1, 2, 3, 4], isNightShift: false, isRemote: false,
+        reqDevice: 1, reqSkillLv: 1, reqCourse: null, reqCert: false, reqAdobee: false, reqEnglish: false,
+        stress: 12, energy: 25, desc: 'Bikin sertifikat, spanduk, & dokumentasi acara kampus.'
+      },
+      {
+        id: 'studio_cetak', portal: 'JobGang', company: 'Percetakan & Studio Kilat Jaya',
+        title: 'Desainer Grafis & Operator Pracetak', salary: 2400000, dress: 'casual', isCorporate: false,
+        scheduleLabel: 'Senin - Sabtu (09.00 - 15.00)', workDays: [0, 1, 2, 3, 4, 5], isNightShift: false, isRemote: false,
+        reqDevice: 1, reqSkillLv: 2, reqCourse: null, reqCert: false, reqAdobee: false, reqEnglish: false,
+        stress: 15, energy: 24, desc: 'Layout kemasan, banner, & cetak cepat. Libur hanya hari Minggu.'
+      },
+      {
+        id: 'magang_agensi', portal: 'Glitz', company: 'Kreativa Visual Agency',
+        title: 'Junior Graphic Designer Agency', salary: 2800000, dress: 'agency', isCorporate: false,
+        scheduleLabel: 'Senin - Jumat (10.00 - 18.00)', workDays: [0, 1, 2, 3, 4], isNightShift: false, isRemote: false,
+        reqDevice: 2, reqSkillLv: 2, reqCourse: null, reqCert: false, reqAdobee: false, reqEnglish: false,
+        stress: 16, energy: 26, desc: 'Konten medsos & branding klien. Bebas ekspresi gaya rambut.'
+      },
+      {
+        id: 'event_esports', portal: 'Glitz', company: 'Nusantara Esports & Live Arena',
+        title: 'Live Broadcast & Event Visual Designer', salary: 3800000, dress: 'agency', isCorporate: false,
+        scheduleLabel: 'Rabu - Minggu Shift Sore (14.00 - 22.00)', workDays: [2, 3, 4, 5, 6], isNightShift: true, isRemote: false,
+        reqDevice: 3, reqSkillLv: 3, reqCourse: 'motion', reqCert: false, reqAdobee: false, reqEnglish: false,
+        stress: 18, energy: 27, desc: 'Overlay turnamen & visual panggung. Libur Senin-Selasa, pulang malam.'
+      },
+      {
+        id: 'korporat_staff', portal: 'JobGang', company: 'PT Bank Artha Nasional Tbk',
+        title: 'In-House Graphic Designer (Korporat)', salary: 4400000, dress: 'formal', isCorporate: true,
+        scheduleLabel: 'Senin - Jumat (08.30 - 17.00)', workDays: [0, 1, 2, 3, 4], isNightShift: false, isRemote: false,
+        reqDevice: 2, reqSkillLv: 3, reqCourse: null, reqCert: true, reqAdobee: false, reqEnglish: false,
+        stress: 15, energy: 26, desc: 'Wajib baju formal rapi, grooming bersih, & sertifikat BNSP.'
+      },
+      {
+        id: 'uiux_startup', portal: 'LinkUp', company: 'DompetKuy Fintech Indonesia',
+        title: 'UI/UX Product Designer', salary: 5800000, dress: 'agency', isCorporate: false,
+        scheduleLabel: 'Senin - Jumat (09.00 - 17.00)', workDays: [0, 1, 2, 3, 4], isNightShift: false, isRemote: false,
+        reqDevice: 3, reqSkillLv: 4, reqCourse: 'uiux', reqCert: false, reqAdobee: false, reqEnglish: false,
+        stress: 17, energy: 26, desc: 'Desain aplikasi mobile fintech. Wajib lulus bootcamp UI/UX.'
+      },
+      {
+        id: 'remote_intl_brand', portal: 'LinkUp', company: 'Studio Nordik Digital (SG/AU)',
+        title: 'Remote Brand Designer (WFH Global)', salary: 11800000, dress: 'casual', isCorporate: false,
+        scheduleLabel: 'Senin - Jumat (WFH Fleksibel)', workDays: [0, 1, 2, 3, 4], isNightShift: false, isRemote: true,
+        reqDevice: 3, reqSkillLv: 5, reqCourse: 'english', reqCert: false, reqAdobee: true, reqEnglish: true,
+        stress: 17, energy: 24, desc: 'WFH dari kamar kos! Wajib Fluent English & Adobee Creative Cloud Ori.'
+      },
+      {
+        id: 'senior_3d_global', portal: 'LinkUp', company: 'Vortex Interactive Media (Global)',
+        title: 'Senior 3D & Visual Lead (Global)', salary: 17500000, dress: 'casual', isCorporate: false,
+        scheduleLabel: 'Senin - Jumat (WFH Fleksibel)', workDays: [0, 1, 2, 3, 4], isNightShift: false, isRemote: true,
+        reqDevice: 5, reqSkillLv: 7, reqCourse: 'model3d', reqCert: false, reqAdobee: true, reqEnglish: true,
+        stress: 20, energy: 28, desc: 'Posisi elit! Wajib spek tinggi, kursus 3D, English, & Adobee Ori.'
+      }
+    ];
+
+    /* ============================================================================
+       SETUP SCREEN STATE & CLEAR SELECTION UI
+    ============================================================================ */
+    const SAVE_KEY = 'desain_survival_rantau_v5_final';
+    let setupChoice = { gender: 'cewek', hair: 'hijab', kos: 'gang' };
+    let state = null;
+    let purchaseLock = false;
+
+    document.addEventListener('pointerdown', (e) => {
+      const btn = e.target.closest('button');
+      if (btn && !btn.disabled) {
+        btn.classList.add('btn-pressed');
+        setTimeout(() => btn.classList.remove('btn-pressed'), 140);
+      }
+    });
+
+    function runDebouncedPurchase(fn) {
+      if (purchaseLock) return;
+      purchaseLock = true;
+      try {
+        fn();
+      } finally {
+        setTimeout(() => { purchaseLock = false; }, 320);
+      }
+    }
+
+    function renderSetupHairOptions() {
+      const grid = document.getElementById('hairChoiceGrid');
+      if (!grid) return;
+      const options = setupChoice.gender === 'cewek'
+        ? [
+            { id: 'hijab', label: '🧕 Berhijab', desc: 'Tampilan hijab rapi & sopan' },
+            { id: 'pendek', label: '👩 Rambut Pendek', desc: 'Potongan bob praktis & segar' },
+            { id: 'panjang', label: '💁‍♀️ Rambut Panjang', desc: 'Gaya kasual & modern' }
+          ]
+        : [
+            { id: 'rapi', label: '💇‍♂️ Rambut Rapi', desc: 'Potongan pendek bersih' },
+            { id: 'gondrong', label: '🎸 Rambut Gondrong', desc: 'Gaya bebas anak seni' }
+          ];
+
+      if (!options.some(o => o.id === setupChoice.hair)) {
+        setupChoice.hair = options[0].id;
+      }
+
+      grid.className = options.length === 3 ? 'grid grid-cols-3 gap-1.5' : 'grid grid-cols-2 gap-2';
+      grid.innerHTML = options.map(opt => {
+        const isSelected = setupChoice.hair === opt.id;
+        return `
+          <button type="button" onclick="selectSetupHair('${opt.id}')"
+            class="${isSelected ? 'choice-selected' : 'choice-unselected'} rounded-xl p-2 text-left transition-all">
+            <div class="flex flex-col justify-between gap-0.5">
+              <span class="font-bold text-sm leading-tight">${opt.label}</span>
+              ${isSelected ? '<span class="self-start bg-amber-900 text-amber-100 text-[10px] font-bold px-1.5 py-0.2 rounded">✓ DIPILIH</span>' : ''}
+            </div>
+            <div class="text-[11px] mt-0.5 leading-tight">${opt.desc}</div>
+          </button>
+        `;
+      }).join('');
+      drawSetupPreview();
+    }
+
+    function selectSetupGender(gender) {
+      setupChoice.gender = gender;
+      const btnCewek = document.getElementById('btnGenCewek');
+      const btnCowok = document.getElementById('btnGenCowok');
+      const badgeCewek = document.getElementById('badgeGenCewek');
+      const badgeCowok = document.getElementById('badgeGenCowok');
+
+      if (gender === 'cewek') {
+        btnCewek.className = 'choice-selected rounded-xl p-2.5 text-left transition-all';
+        btnCowok.className = 'choice-unselected rounded-xl p-2.5 text-left transition-all';
+        badgeCewek.classList.remove('hidden');
+        badgeCowok.classList.add('hidden');
+      } else {
+        btnCowok.className = 'choice-selected rounded-xl p-2.5 text-left transition-all';
+        btnCewek.className = 'choice-unselected rounded-xl p-2.5 text-left transition-all';
+        badgeCowok.classList.remove('hidden');
+        badgeCewek.classList.add('hidden');
+      }
+      renderSetupHairOptions();
+    }
+
+    function selectSetupHair(hairId) {
+      setupChoice.hair = hairId;
+      renderSetupHairOptions();
+    }
+
+    function selectSetupKos(kosId) {
+      setupChoice.kos = kosId;
+      ['gang', 'standar', 'eksklusif'].forEach(id => {
+        const cap = id.charAt(0).toUpperCase() + id.slice(1);
+        const btn = document.getElementById('btnKos' + cap);
+        const badge = document.getElementById('badgeKos' + cap);
+        if (id === kosId) {
+          btn.className = 'choice-selected w-full rounded-xl p-2 text-left flex justify-between items-center transition-all';
+          badge.classList.remove('hidden');
+        } else {
+          btn.className = 'choice-unselected w-full rounded-xl p-2 text-left flex justify-between items-center transition-all';
+          badge.classList.add('hidden');
+        }
+      });
+    }
+
+    function drawSetupPreview() {
+      const c = document.getElementById('setupPreviewCanvas');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, 64, 64);
+      ctx.fillStyle = '#bae6fd';
+      ctx.fillRect(0, 0, 64, 48);
+      ctx.fillStyle = '#86efac';
+      ctx.fillRect(0, 48, 64, 16);
+
+      ctx.fillStyle = '#fed7aa';
+      ctx.fillRect(22, 12, 20, 20);
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(26, 20, 3, 3);
+      ctx.fillRect(35, 20, 3, 3);
+
+      if (setupChoice.gender === 'cewek' && setupChoice.hair === 'hijab') {
+        ctx.fillStyle = '#db2777';
+        ctx.fillRect(19, 9, 26, 26);
+        ctx.fillStyle = '#fed7aa';
+        ctx.fillRect(23, 14, 18, 16);
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(26, 20, 3, 3);
+        ctx.fillRect(35, 20, 3, 3);
+      } else if (setupChoice.gender === 'cewek' && setupChoice.hair === 'pendek') {
+        ctx.fillStyle = '#292524';
+        ctx.fillRect(19, 9, 26, 8);
+        ctx.fillRect(19, 15, 4, 13);
+        ctx.fillRect(41, 15, 4, 13);
+      } else if (setupChoice.gender === 'cewek') {
+        ctx.fillStyle = '#292524';
+        ctx.fillRect(19, 9, 26, 8);
+        ctx.fillRect(19, 15, 4, 22);
+        ctx.fillRect(41, 15, 4, 22);
+      } else if (setupChoice.hair === 'gondrong') {
+        ctx.fillStyle = '#292524';
+        ctx.fillRect(20, 9, 24, 8);
+        ctx.fillRect(20, 15, 3, 16);
+        ctx.fillRect(41, 15, 3, 16);
+      } else {
+        ctx.fillStyle = '#292524';
+        ctx.fillRect(20, 9, 24, 7);
+      }
+
+      ctx.fillStyle = setupChoice.gender === 'cewek' ? '#f59e0b' : '#0284c7';
+      ctx.fillRect(19, 34, 26, 20);
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(21, 54, 9, 10);
+      ctx.fillRect(34, 54, 9, 10);
+    }
+
+    /* ============================================================================
+       INITIAL STATE & PERSONALIZED DATA
+    ============================================================================ */
+    function createInitialState(rawName, gender, hair, kosId) {
+      const playerName = rawName.trim() || (gender === 'cewek' ? 'Nadia' : 'Raka');
+      const initialKos = HOUSING_CATALOG[kosId];
+      const startBalance = 2500000 - initialKos.rent;
+      const friendName = gender === 'cewek' ? 'Rani (Teman Kuliah)' : 'Dimas (Teman Kuliah)';
+
+      return {
+        started: true,
+        name: playerName,
+        gender,
+        hair,
+        day: 1,
+        slotsLeft: 3,
+        workedToday: false,
+        weather: WEATHERS[0],
+        balance: startBalance,
+        loan: 0,
+        energy: 100,
+        stress: 10,
+        health: 100,
+        sick: null,
+        skillLevel: 1,
+        skillXp: 0,
+        reputation: 10,
+        kwh: 35,
+        housing: kosId,
+        rentDueIn: 30,
+        paydayIn: 30,
+        unpaidWorkDays: 0,
+        job: null,
+        cycleDay: 1,
+        isPeriod: false,
+        monthIncome: 2500000,
+        monthExpense: initialKos.rent,
+        wardrobe: {
+          formalClean: 1,
+          formalDirty: 0,
+          agencyClean: 1,
+          agencyDirty: 0,
+          casualClean: 3,
+          casualDirty: 0,
+          currentOutfit: 'casual',
+          hasRaincoat: false
+        },
+        device: 'kentang',
+        peripherals: [],
+        desk: 'lipat',
+        chair: 'plastik',
+        bedLevel: 1,
+        coolLevel: initialKos.acIncluded ? 2 : 0,
+        cookingGear: [],
+        vehicle: 'krl',
+        subs: [],
+        pantry: {
+          mie: 2,
+          telur: 2,
+          beras: 0,
+          sayur: 0,
+          bumbu: 0,
+          obat: 0,
+          pembalut: gender === 'cewek' ? 2 : 0
+        },
+        courseProgress: {},
+        completedCourses: [],
+        hasCert: false,
+        portfolio: [
+          { id: 'p_init', title: 'Poster Tugas Akhir Kuliah', tag: 'basic', grade: 'B', isNew: false }
+        ],
+        curatedPortfolio: ['p_init'],
+        jobApplications: [], // { id, jobId, status: 'pending'|'offered'|'rejected'|'ghosted', daysWaited, resolveDay }
+        availableComps: [],
+        usedCompSignatures: [],
+        pendingComps: [],
+        microstokBalance: 0,
+        digitalProducts: [],
+        tunas: {
+          pasarUang: 0,
+          saham: 0,
+          pendingWithdrawals: []
+        },
+        trophies: [],
+        transactions: [
+          { day: 1, desc: 'Tabungan Awal dari Kampung', amount: 2500000 },
+          { day: 1, desc: `Bayar Awal ${initialKos.name}`, amount: -initialKos.rent }
+        ],
+        unreadBank: false,
+        chats: [
+          {
+            id: 'ibu',
+            name: 'Ibu di Kampung ❤️',
+            role: 'Keluarga',
+            unread: true,
+            updatedAt: 2,
+            messages: [
+              { from: 'them', text: `Assalamualaikum ${playerName}, sudah sampai kosan dengan selamat Nak? Jangan telat makan ya, kalau uang mepet masak sendiri aja di kamar.` }
+            ]
+          },
+          {
+            id: 'teman',
+            name: friendName,
+            role: 'Sesama Desainer',
+            unread: true,
+            updatedAt: 3,
+            messages: [
+              { from: 'them', text: `Halo ${playerName}! Selamat merantau ya. Kalau ngelamar kerja lewat LokerHub, pantau balasannya di aplikasi G-Mailk ya—soalnya ada HRD yang cepet bales tapi ada juga yang suka ghosting.` }
+            ]
+          }
+        ],
+        emails: [
+          {
+            id: 'em_welcome',
+            from: 'Tim LokerHub Indonesia',
+            subject: `Selamat Datang di LokerHub, ${playerName}!`,
+            day: 1,
+            unread: true,
+            type: 'info',
+            body: `Halo ${playerName},\n\nAkun pencari kerjamu sudah aktif. Pastikan kamu mengurasi 3 karya terbaik di CV dan memeriksa persyaratan perangkat maupun lisensi sebelum melamar.\n\nSalam karier,\nTim LokerHub`
+          }
+        ],
+        lastSpeech: {
+          icon: '🏡',
+          title: `HARI PERTAMA ${playerName.toUpperCase()}`,
+          text: `Kamu resmi menempati ${initialKos.name}. Buka HP untuk cek WhatsUp, G-Mailk, atau lamar kerja di LokerHub!`
+        }
+      };
+    }
+
+    function saveGame() {
+      if (!state) return;
+      try {
+        localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error('Save failed', e);
+      }
+    }
+
+    function loadGame() {
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.started) {
+            state = parsed;
+            return true;
+          }
+        }
+      } catch (e) {
+        console.error('Load failed', e);
+      }
+      return false;
+    }
+
+    function startNewGame() {
+      const name = document.getElementById('setupName').value;
+      state = createInitialState(name, setupChoice.gender, setupChoice.hair, setupChoice.kos);
+      generateCompetitions();
+      saveGame();
+      document.getElementById('setupModal').classList.add('hidden');
+      renderAll();
+    }
+
+    /* ============================================================================
+       SKILL XP, PORTFOLIO & PROCEDURAL COMPETITIONS
+    ============================================================================ */
+    function gainSkillXp(amount) {
+      state.skillXp += amount;
+      while (state.skillXp >= 100 && state.skillLevel < 10) {
+        state.skillXp -= 100;
+        state.skillLevel += 1;
+        showToast('⭐', `Level Skill Desain ${state.name} naik ke Lv.${state.skillLevel}!`);
+      }
+      if (state.skillLevel >= 10) state.skillXp = 100;
+    }
+
+    function addPortfolioWork(title, tag, grade = 'B') {
+      const id = 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
+      state.portfolio.unshift({ id, title, tag, grade, isNew: true });
+      if (state.portfolio.length > 20) state.portfolio.pop();
+    }
+
+    const COMP_BRANDS_LOCAL = [
+      'Kopi Senja Nusantara', 'Pemkot Seberang', 'Festival Musik Indie', 'Sepatu LangkahKaki',
+      'Museum Kota Tua', 'Teh Melati Keraton', 'Logistik Kilat ID', 'Taman Nasional Rimba'
+    ];
+    const COMP_BRANDS_INTL = [
+      'Tokyo Indie Poster Fest', 'Nordic Minimalist Award', 'Silicon Valley Icon Jam',
+      'Berlin Type & Brand Week', 'Global Esports Jersey Cup', 'Seoul Streetwear Packaging'
+    ];
+    const COMP_CATEGORIES = [
+      { label: 'Logo & Identitas Visual', tag: 'basic', reqCourse: null },
+      { label: 'Desain Kemasan Produk', tag: 'basic', reqCourse: null },
+      { label: 'Redesign UI Aplikasi', tag: 'uiux', reqCourse: 'uiux' },
+      { label: 'Karakter Maskot 2D', tag: 'illus2d', reqCourse: 'illus2d' },
+      { label: '3D Product Mockup', tag: 'model3d', reqCourse: 'model3d' }
+    ];
+
+    function generateCompetitions() {
+      if (!state) return;
+      let safety = 0;
+      while (state.availableComps.length < 4 && safety < 40) {
+        safety++;
+        const isIntl = Math.random() < 0.38;
+        const brandPool = isIntl ? COMP_BRANDS_INTL : COMP_BRANDS_LOCAL;
+        const brand = brandPool[Math.floor(Math.random() * brandPool.length)];
+        const cat = COMP_CATEGORIES[Math.floor(Math.random() * COMP_CATEGORIES.length)];
+        const signature = `${brand}::${cat.label}`;
+
+        if (state.usedCompSignatures.includes(signature) || state.availableComps.some(c => c.signature === signature)) {
+          const edition = Math.floor(Math.random() * 89) + 11;
+          const altSig = `${brand} #${edition}::${cat.label}`;
+          if (state.usedCompSignatures.includes(altSig) || state.availableComps.some(c => c.signature === altSig)) continue;
+          state.availableComps.push(buildCompObject(`${brand} #${edition}`, cat, isIntl, altSig));
+        } else {
+          state.availableComps.push(buildCompObject(brand, cat, isIntl, signature));
+        }
+      }
+    }
+
+    function buildCompObject(brand, cat, isIntl, signature) {
+      if (isIntl) {
+        const usd = [300, 450, 600, 800, 1200][Math.floor(Math.random() * 5)];
+        const grossIdr = usd * 16000;
+        return {
+          id: 'comp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          signature,
+          title: `${brand} - ${cat.label}`,
+          isIntl: true,
+          usd,
+          grossIdr,
+          reqDevice: 3,
+          reqCourse: cat.reqCourse,
+          reqEnglish: true
+        };
+      } else {
+        const prize = [900000, 1500000, 2250000, 3500000, 5500000][Math.floor(Math.random() * 5)];
+        return {
+          id: 'comp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          signature,
+          title: `${brand} - ${cat.label}`,
+          isIntl: false,
+          usd: 0,
+          grossIdr: prize,
+          reqDevice: prize >= 3000000 ? 2 : 1,
+          reqCourse: cat.reqCourse,
+          reqEnglish: false
+        };
+      }
+    }
+
+    /* ============================================================================
+       HELPERS (CURRENCY, TOAST, CHATS, EMAILS, TROPHIES)
+    ============================================================================ */
+    function formatRp(num) {
+      const sign = num < 0 ? '-' : '';
+      return sign + 'Rp ' + Math.abs(Math.round(num)).toLocaleString('id-ID');
+    }
+
+    function showToast(icon, msg) {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastIcon').textContent = icon;
+      document.getElementById('toastMsg').textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => banner.classList.add('hidden'), 3200);
+    }
+
+    function setSpeech(icon, title, text) {
+      state.lastSpeech = { icon, title, text };
+      document.getElementById('speechIcon').textContent = icon;
+      document.getElementById('speechTitle').textContent = title;
+      document.getElementById('speechText').textContent = text;
+    }
+
+    function addTransaction(desc, amount) {
+      state.balance += amount;
+      if (amount > 0) {
+        state.monthIncome += amount;
+        state.unreadBank = true;
+      } else {
+        state.monthExpense += Math.abs(amount);
+      }
+      state.transactions.unshift({ day: state.day, desc, amount });
+      if (state.transactions.length > 40) state.transactions.pop();
+      if (state.balance > 0 && state.balance < 15000) {
+        unlockTrophy('survivor_15k', 'Bertahan Hidup < Rp 15rb');
+      }
+      updateUnreadBadge();
+    }
+
+    function pushChatMessage(chatId, senderName, role, text) {
+      const nowStamp = Date.now() + Math.random();
+      let chat = state.chats.find(c => c.id === chatId);
+      if (!chat) {
+        chat = { id: chatId, name: senderName, role, unread: true, updatedAt: nowStamp, messages: [] };
+        state.chats.push(chat);
+      }
+      chat.messages.push({ from: 'them', text });
+      chat.unread = true;
+      chat.updatedAt = nowStamp;
+      updateUnreadBadge();
+    }
+
+    function pushFormalEmail(from, subject, body, type = 'info', meta = null) {
+      state.emails.unshift({
+        id: 'em_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        from,
+        subject,
+        day: state.day,
+        unread: true,
+        type, // 'info' | 'offer' | 'reject' | 'comp'
+        meta,
+        body
+      });
+      updateUnreadBadge();
+    }
+
+    function getTotalPhoneAlerts() {
+      const waUnread = state.chats.filter(c => c.unread).length;
+      const mailUnread = state.emails.filter(e => e.unread).length;
+      const bankUnread = state.unreadBank ? 1 : 0;
+      return waUnread + mailUnread + bankUnread;
+    }
+
+    function updateUnreadBadge() {
+      const total = getTotalPhoneAlerts();
+      const badge = document.getElementById('phoneUnreadBadge');
+      if (total > 0) {
+        badge.textContent = total;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function unlockTrophy(id, label) {
+      if (!state.trophies.some(t => t.id === id)) {
+        state.trophies.push({ id, label });
+        showToast('🏆', `Piala Baru di Rak Kos: ${label}!`);
+      }
+    }
+
+    function clampStats() {
+      state.energy = Math.max(0, Math.min(100, Math.round(state.energy)));
+      state.stress = Math.max(0, Math.min(100, Math.round(state.stress)));
+      state.health = Math.max(10, Math.min(100, Math.round(state.health)));
+      state.kwh = Math.max(0, Math.round(state.kwh));
+    }
+
+    /* ============================================================================
+       BRIGHT 16-BIT ROOM, VEHICLE & CHARACTER CANVAS RENDERER
+    ============================================================================ */
+    function renderRoomCanvas() {
+      const canvas = document.getElementById('roomCanvas');
+      if (!canvas || !state) return;
+      const ctx = canvas.getContext('2d');
+      const W = 320;
+      const H = 220;
+      canvas.width = W;
+      canvas.height = H;
+
+      const house = HOUSING_CATALOG[state.housing];
+      const powerOn = house.hasPLN || state.kwh > 0;
+
+      const palettes = {
+        gang: { wall: '#e7d8c1', trim: '#b08968', floor: '#c39a6b', floorLine: '#9c7449' },
+        standar: { wall: '#fef3c7', trim: '#d97706', floor: '#d4a373', floorLine: '#a97c50' },
+        eksklusif: { wall: '#e0f2fe', trim: '#0284c7', floor: '#deb887', floorLine: '#b88b58' },
+        apartemen: { wall: '#f0fdf4', trim: '#16a34a', floor: '#e6ccb2', floorLine: '#b08968' },
+        rumah: { wall: '#fffbeb', trim: '#b45309', floor: '#c68b59', floorLine: '#8c582c' }
+      };
+      const pal = palettes[state.housing] || palettes.gang;
+
+      // Wall & Baseboard
+      ctx.fillStyle = pal.wall;
+      ctx.fillRect(0, 0, W, 145);
+      ctx.fillStyle = pal.trim;
+      ctx.fillRect(0, 138, W, 7);
+
+      // Wooden Floor
+      ctx.fillStyle = pal.floor;
+      ctx.fillRect(0, 145, W, 75);
+      ctx.fillStyle = pal.floorLine;
+      for (let y = 155; y < H; y += 12) {
+        ctx.fillRect(0, y, W, 2);
+      }
+
+      // Daylight Window (Shows parked motorcycle outside if owned!)
+      const winX = 122, winY = 22, winW = (state.housing === 'apartemen' || state.housing === 'rumah') ? 82 : 58, winH = 46;
+      ctx.fillStyle = '#78350f';
+      ctx.fillRect(winX - 3, winY - 3, winW + 6, winH + 6);
+      ctx.fillStyle = state.weather.rain ? '#94a3b8' : '#7dd3fc';
+      ctx.fillRect(winX, winY, winW, winH);
+      // Yard / Street strip at bottom of window
+      ctx.fillStyle = '#86efac';
+      ctx.fillRect(winX, winY + winH - 11, winW, 11);
+
+      if (!state.weather.rain) {
+        ctx.fillStyle = '#fde047';
+        ctx.fillRect(winX + 6, winY + 5, 9, 9);
+      }
+
+      // Visual Motor Parked Outside Window!
+      if (state.vehicle !== 'krl') {
+        const motoColor = state.vehicle === 'maticnew' ? '#ef4444' : (state.vehicle === 'matic2nd' ? '#0ea5e9' : '#475569');
+        const mx = winX + winW - 26;
+        const my = winY + winH - 18;
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(mx + 2, my + 8, 5, 5);
+        ctx.fillRect(mx + 14, my + 8, 5, 5);
+        ctx.fillStyle = motoColor;
+        ctx.fillRect(mx + 3, my + 3, 14, 6);
+        ctx.fillRect(mx + 12, my, 4, 4);
+      }
+
+      // Window Mullions
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(winX + Math.floor(winW / 2) - 1, winY, 2, winH);
+      ctx.fillRect(winX, winY + Math.floor(winH / 2) - 1, winW, 2);
+
+      // AC or Fan
+      if (state.coolLevel >= 2 || house.acIncluded) {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(222, 18, 56, 16);
+        ctx.strokeStyle = '#94a3b8';
+        ctx.strokeRect(222, 18, 56, 16);
+        ctx.fillStyle = '#0ea5e9';
+        ctx.fillRect(226, 30, 48, 2);
+      } else if (state.coolLevel === 1) {
+        ctx.fillStyle = '#64748b';
+        ctx.fillRect(268, 95, 4, 48);
+        ctx.fillRect(260, 140, 20, 4);
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath();
+        ctx.arc(270, 88, 12, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Trophy Shelf
+      ctx.fillStyle = '#92400e';
+      ctx.fillRect(20, 46, 80, 5);
+      state.trophies.slice(0, 5).forEach((t, idx) => {
+        ctx.fillStyle = '#f59e0b';
+        ctx.fillRect(26 + idx * 14, 35, 8, 11);
+        ctx.fillStyle = '#78350f';
+        ctx.fillRect(25 + idx * 14, 44, 10, 2);
+      });
+
+      // Wardrobe
+      ctx.fillStyle = '#8c5a3c';
+      ctx.fillRect(16, 72, 42, 74);
+      ctx.strokeStyle = '#5c3a21';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(16, 72, 42, 74);
+      ctx.fillStyle = '#fcd34d';
+      ctx.fillRect(34, 106, 2, 8);
+      ctx.fillRect(39, 106, 2, 8);
+
+      // Bed (Reflects Bed Upgrades)
+      const bedX = 212, bedY = 122;
+      if (state.bedLevel === 1) {
+        ctx.fillStyle = '#60a5fa';
+        ctx.fillRect(bedX, bedY + 16, 92, 14);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(bedX + 68, bedY + 12, 20, 7);
+      } else if (state.bedLevel === 2) {
+        ctx.fillStyle = '#92400e';
+        ctx.fillRect(bedX - 2, bedY + 4, 96, 28);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(bedX + 2, bedY + 6, 88, 14);
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillRect(bedX + 2, bedY + 12, 58, 10);
+        ctx.fillStyle = '#fef3c7';
+        ctx.fillRect(bedX + 66, bedY + 3, 22, 8);
+      } else {
+        ctx.fillStyle = '#78350f';
+        ctx.fillRect(bedX - 8, bedY - 4, 104, 36);
+        ctx.fillStyle = '#fffbeb';
+        ctx.fillRect(bedX - 4, bedY + 2, 96, 18);
+        ctx.fillStyle = '#34d399';
+        ctx.fillRect(bedX - 4, bedY + 10, 64, 14);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(bedX + 64, bedY - 1, 24, 9);
+      }
+
+      // Desk & Device
+      const deskX = 76, deskY = 114;
+      const isWideDesk = state.desk === 'mejaluas' || state.housing === 'apartemen' || state.housing === 'rumah';
+      const deskW = isWideDesk ? 96 : 68;
+      ctx.fillStyle = isWideDesk ? '#b45309' : '#92400e';
+      ctx.fillRect(deskX, deskY, deskW, 8);
+      ctx.fillRect(deskX + 4, deskY + 8, 6, 30);
+      ctx.fillRect(deskX + deskW - 10, deskY + 8, 6, 30);
+
+      const dev = DEVICES.find(d => d.id === state.device) || DEVICES[0];
+      if (dev.id === 'rakitpc') {
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(deskX + 6, deskY - 26, 16, 26);
+        ctx.fillStyle = '#f43f5e';
+        ctx.fillRect(deskX + 9, deskY - 22, 3, 18);
+        ctx.fillStyle = '#334155';
+        ctx.fillRect(deskX + 28, deskY - 28, 36, 22);
+        ctx.fillStyle = powerOn ? '#38bdf8' : '#0f172a';
+        ctx.fillRect(deskX + 30, deskY - 26, 32, 18);
+      } else {
+        const lidColor = dev.id === 'pearbook' ? '#f1f5f9' : (dev.id === 'geming' ? '#312e81' : '#64748b');
+        ctx.fillStyle = lidColor;
+        ctx.fillRect(deskX + 22, deskY - 18, 26, 16);
+        ctx.fillStyle = powerOn ? '#38bdf8' : '#1e293b';
+        ctx.fillRect(deskX + 24, deskY - 16, 22, 12);
+      }
+
+      if (state.peripherals.includes('monitor') && isWideDesk) {
+        ctx.fillStyle = '#334155';
+        ctx.fillRect(deskX + 60, deskY - 24, 28, 18);
+        ctx.fillStyle = powerOn ? '#c084fc' : '#0f172a';
+        ctx.fillRect(deskX + 62, deskY - 22, 24, 14);
+      }
+
+      // Cooking Corner
+      if (state.cookingGear.length > 0) {
+        ctx.fillStyle = '#78716c';
+        ctx.fillRect(176, 124, 26, 22);
+        ctx.fillStyle = '#f43f5e';
+        ctx.fillRect(181, 114, 16, 10);
+      }
+
+      // 16-Bit Character Sprite
+      const charX = 112, charY = 104;
+      ctx.fillStyle = '#fed7aa';
+      ctx.fillRect(charX + 6, charY, 14, 14);
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(charX + 9, charY + 6, 2, 2);
+      ctx.fillRect(charX + 15, charY + 6, 2, 2);
+
+      if (state.gender === 'cewek' && state.hair === 'hijab') {
+        ctx.fillStyle = state.wardrobe.currentOutfit === 'formal' ? '#1d4ed8' : '#db2777';
+        ctx.fillRect(charX + 4, charY - 2, 18, 18);
+        ctx.fillStyle = '#fed7aa';
+        ctx.fillRect(charX + 7, charY + 2, 12, 11);
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(charX + 9, charY + 6, 2, 2);
+        ctx.fillRect(charX + 15, charY + 6, 2, 2);
+      } else if (state.gender === 'cewek' && state.hair === 'pendek') {
+        ctx.fillStyle = '#292524';
+        ctx.fillRect(charX + 4, charY - 2, 18, 6);
+        ctx.fillRect(charX + 4, charY + 2, 3, 9);
+        ctx.fillRect(charX + 19, charY + 2, 3, 9);
+      } else if (state.gender === 'cewek') {
+        ctx.fillStyle = '#292524';
+        ctx.fillRect(charX + 4, charY - 2, 18, 6);
+        ctx.fillRect(charX + 4, charY + 2, 3, 16);
+        ctx.fillRect(charX + 19, charY + 2, 3, 16);
+      } else if (state.hair === 'gondrong') {
+        ctx.fillStyle = '#292524';
+        ctx.fillRect(charX + 5, charY - 2, 16, 5);
+        ctx.fillRect(charX + 5, charY + 3, 2, 11);
+        ctx.fillRect(charX + 19, charY + 3, 2, 11);
+      } else {
+        ctx.fillStyle = '#292524';
+        ctx.fillRect(charX + 5, charY - 2, 16, 5);
+      }
+
+      let shirtColor = state.gender === 'cewek' ? '#fb7185' : '#38bdf8';
+      if (state.wardrobe.currentOutfit === 'formal') shirtColor = '#ffffff';
+      else if (state.wardrobe.currentOutfit === 'agency') shirtColor = '#f59e0b';
+
+      ctx.fillStyle = shirtColor;
+      ctx.fillRect(charX + 4, charY + 15, 18, 18);
+      if (state.wardrobe.currentOutfit === 'formal') {
+        ctx.fillStyle = '#0284c7';
+        ctx.fillRect(charX + 12, charY + 16, 2, 12);
+      }
+
+      ctx.fillStyle = state.wardrobe.currentOutfit === 'formal' ? '#1e293b' : '#2563eb';
+      ctx.fillRect(charX + 5, charY + 33, 7, 13);
+      ctx.fillRect(charX + 14, charY + 33, 7, 13);
+
+      if (!powerOn) {
+        ctx.fillStyle = 'rgba(30, 27, 24, 0.48)';
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#fef08a';
+        ctx.font = '10px "Press Start 2P"';
+        ctx.fillText('TOKEN HABIS!', 98, 205);
+      }
+    }
+
+    /* ============================================================================
+       MAIN UI RENDERING
+    ============================================================================ */
+    function renderAll() {
+      if (!state) return;
+      clampStats();
+      const month = Math.floor((state.day - 1) / 30) + 1;
+      const dayOfMonth = ((state.day - 1) % 30) + 1;
+      const weekday = DAYS_NAME[(state.day - 1) % 7];
+      const house = HOUSING_CATALOG[state.housing];
+
+      document.getElementById('hudDate').textContent = `BLN ${month} • TGL ${dayOfMonth} (${weekday})`;
+      document.getElementById('hudWeather').innerHTML = `${state.weather.label} • <span class="text-emerald-700">${state.slotsLeft}/3 Slot</span>`;
+      document.getElementById('hudHousingBadge').textContent = house.name;
+      document.getElementById('hudToken').textContent = house.hasPLN ? '⚡ PLN Pascabayar' : `⚡ ${state.kwh} kWh`;
+
+      document.getElementById('hudEnergyVal').textContent = `${state.energy}%`;
+      document.getElementById('hudEnergyBar').style.width = `${state.energy}%`;
+      document.getElementById('hudStressVal').textContent = `${state.stress}%`;
+      document.getElementById('hudStressBar').style.width = `${state.stress}%`;
+      document.getElementById('hudHealthVal').textContent = `${state.health}%`;
+      document.getElementById('hudHealthBar').style.width = `${state.health}%`;
+      document.getElementById('hudSkillLv').textContent = state.skillLevel;
+      document.getElementById('hudSkillXpVal').textContent = `${state.skillXp}/100 XP`;
+      document.getElementById('hudSkillBar').style.width = `${state.skillXp}%`;
+
+      document.getElementById('phoneClock').textContent = `H${state.day} (${weekday}) • 5G 🔋94%`;
+      document.getElementById('roomJobTag').textContent = state.job ? `💼 ${state.job.title}` : `🎓 ${state.name} (Jobseeker)`;
+
+      const chips = [];
+      if (state.job) {
+        chips.push(`<span class="bg-emerald-100 border border-emerald-700 text-emerald-950 px-2 py-0.5 rounded-md">💰 Gajian ${state.paydayIn} hr</span>`);
+      }
+      if (state.pendingComps.length > 0) {
+        chips.push(`<span class="bg-amber-100 border border-amber-700 text-amber-950 px-2 py-0.5 rounded-md">🏆 ${state.pendingComps.length} Lomba/Invoice</span>`);
+      }
+      if (state.gender === 'cewek' && state.isPeriod) {
+        chips.push(`<span class="bg-rose-100 border border-rose-700 text-rose-950 px-2 py-0.5 rounded-md">🩸 Fase Haid (Hari ${state.cycleDay - 24}/4)</span>`);
+      }
+      if (state.sick) {
+        const sickLabel = state.sick === 'maag' ? '🤢 Sakit Maag' : '🤧 Masuk Angin';
+        chips.push(`<span class="bg-red-600 text-white px-2 py-0.5 rounded-md">${sickLabel}</span>`);
+      }
+      if (state.hair === 'gondrong') {
+        chips.push(`<span class="bg-stone-200 border border-stone-600 text-stone-900 px-2 py-0.5 rounded-md">🎸 Gondrong</span>`);
+      }
+      document.getElementById('hudStatusChips').innerHTML = chips.join('');
+
+      setSpeech(state.lastSpeech.icon, state.lastSpeech.title, state.lastSpeech.text);
+      updateUnreadBadge();
+      renderRoomCanvas();
+      saveGame();
+    }
+
+    /* ============================================================================
+       ACTION SHEET: KERJA & AKTIVITAS / LEMARI / SUPERMARKET
+    ============================================================================ */
+    function openActionSheet(tab) {
+      const sheet = document.getElementById('actionSheet');
+      const title = document.getElementById('sheetTitle');
+      const body = document.getElementById('sheetBody');
+      sheet.classList.remove('hidden');
+
+      if (tab === 'wardrobe') {
+        title.textContent = '👕 LEMARI PAKAIAN & CUCI';
+        const w = state.wardrobe;
+        const formalLabel = state.gender === 'cewek' ? 'Blouse & Rok/Celana Formal' : 'Kemeja & Celana Formal';
+        const agencyLabel = state.gender === 'cewek' ? 'Cardigan / Blazer Agensi' : 'Jaket Coach / Hoodie Agensi';
+        body.innerHTML = `
+          <div class="cozy-card p-3 space-y-2">
+            <div class="text-amber-950 font-bold">Outfit Dipakai Sekarang: <span class="uppercase text-emerald-700">${w.currentOutfit}</span></div>
+            <div class="grid grid-cols-3 gap-2 pt-1">
+              <button onclick="changeOutfit('casual')" class="pixel-btn ${w.currentOutfit === 'casual' ? 'choice-selected' : 'bg-stone-200 text-stone-900'} py-2 text-sm font-bold">👕 Santai (${w.casualClean})</button>
+              <button onclick="changeOutfit('formal')" class="pixel-btn ${w.currentOutfit === 'formal' ? 'choice-selected' : 'bg-sky-200 text-sky-950'} py-2 text-sm font-bold">👔 Formal (${w.formalClean})</button>
+              <button onclick="changeOutfit('agency')" class="pixel-btn ${w.currentOutfit === 'agency' ? 'choice-selected' : 'bg-amber-200 text-amber-950'} py-2 text-sm font-bold">🧥 Agensi (${w.agencyClean})</button>
+            </div>
+          </div>
+
+          <div class="cozy-card p-3 space-y-1.5 text-base">
+            <div class="font-bold text-stone-900">Stok Lemari ${state.name}:</div>
+            <div>• ${formalLabel}: <span class="text-emerald-700 font-bold">${w.formalClean} Bersih</span> / <span class="text-rose-700 font-bold">${w.formalDirty} Kotor</span></div>
+            <div>• ${agencyLabel}: <span class="text-emerald-700 font-bold">${w.agencyClean} Bersih</span> / <span class="text-rose-700 font-bold">${w.agencyDirty} Kotor</span></div>
+            <div>• Baju Santai Kos: <span class="text-emerald-700 font-bold">${w.casualClean} Bersih</span> / <span class="text-rose-700 font-bold">${w.casualDirty} Kotor</span></div>
+            <div class="text-sm text-stone-600 pt-1">*Kantor formal mewajibkan punya min. 3 stel baju formal di lemari.</div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button onclick="washClothes('self')" class="pixel-btn bg-indigo-500 border-2 border-indigo-900 p-3 text-left text-white">
+              <div class="font-bold">🧼 Cuci & Setrika</div>
+              <div class="text-xs text-indigo-100">Gratis • 1 Slot • -2 kWh</div>
+            </button>
+            <button onclick="washClothes('laundry')" class="pixel-btn bg-teal-500 border-2 border-teal-900 p-3 text-left text-white">
+              <div class="font-bold">🧺 Laundry Kiloan</div>
+              <div class="text-xs text-teal-100">Rp 18.000 • Tanpa Slot</div>
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      if (tab === 'aktivitas') {
+        title.textContent = '💼 KERJA, LOMBA, DAPUR & LUAR KOS';
+        generateCompetitions();
+        const weekdayIdx = (state.day - 1) % 7;
+        const p = state.pantry;
+        const hasPanci = state.cookingGear.includes('panci');
+        const hasRice = state.cookingGear.includes('ricecooker');
+        const hasKompor = state.cookingGear.includes('kompor');
+
+        // Determine job button state
+        let workBtnHtml = '';
+        if (!state.job) {
+          workBtnHtml = `<div class="text-sm text-stone-700">Kamu belum punya pekerjaan tetap. Buka aplikasi <b>LokerHub</b> di HP untuk melamar!</div>`;
+        } else {
+          const isScheduledDay = state.job.workDays.includes(weekdayIdx);
+          if (state.workedToday) {
+            workBtnHtml = `
+              <button disabled class="pixel-btn w-full bg-stone-300 border-2 border-stone-600 py-3 font-bold text-stone-700">
+                ✓ SUDAH KERJA HARI INI
+              </button>
+            `;
+          } else if (!isScheduledDay) {
+            workBtnHtml = `
+              <button disabled class="pixel-btn w-full bg-amber-200 border-2 border-amber-700 py-3 font-bold text-amber-950">
+                🏖️ LIBUR SESUAI JADWAL (${DAYS_NAME[weekdayIdx]})
+              </button>
+            `;
+          } else {
+            workBtnHtml = `
+              <button onclick="doWorkShift()" class="pixel-btn w-full bg-emerald-400 hover:bg-emerald-300 border-2 border-emerald-950 py-3 font-bold text-emerald-950">
+                💼 Masuk Kerja Shift (1 Slot • -${state.job.energy} Energi)
+              </button>
+            `;
+          }
+        }
+
+        body.innerHTML = `
+          <!-- 1. PEKERJAAN UTAMA -->
+          <div class="cozy-card p-3 space-y-2">
+            <div class="font-bold text-emerald-900">🏢 Pekerjaan Utama</div>
+            ${state.job ? `
+              <div class="text-base text-stone-900 font-bold">${state.job.title}</div>
+              <div class="text-xs text-sky-900 font-bold">🕒 Jadwal: ${state.job.scheduleLabel}</div>
+              <div class="text-sm text-stone-700">Hadir bulan ini: <span class="text-amber-800 font-bold">${state.unpaidWorkDays} hari</span> • Gajian ${state.paydayIn} hari lagi</div>
+            ` : ''}
+            ${workBtnHtml}
+          </div>
+
+          <!-- 2. FREELANCE, MICROSTOK & PRODUK DIGITAL -->
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="startFreelanceGig()" class="pixel-btn bg-sky-200 border-2 border-sky-800 p-2.5 text-left">
+              <div class="font-bold text-sky-950 text-base">🎨 Proyek Freelance</div>
+              <div class="text-xs text-sky-900">1 Slot • Cair H+1 ke bank</div>
+            </button>
+            <button onclick="uploadMicrostok()" class="pixel-btn bg-amber-200 border-2 border-amber-800 p-2.5 text-left">
+              <div class="font-bold text-amber-950 text-base">🖼️ Upload MicroStok</div>
+              <div class="text-xs text-amber-900">1 Slot • Saldo: ${formatRp(state.microstokBalance)}</div>
+            </button>
+          </div>
+          ${state.microstokBalance >= 100000 ? `
+            <button onclick="withdrawMicrostok()" class="pixel-btn w-full bg-emerald-400 border-2 border-emerald-900 py-2 text-sm font-bold text-emerald-950">
+              💸 Tarik Saldo MicroStok (${formatRp(state.microstokBalance)}) ke JagoanBank
+            </button>
+          ` : ''}
+
+          <!-- 3. SAYEMBARA DESAIN (ANTI-DUPLIKAT + GRADE A/B/C/D) -->
+          <div class="cozy-card p-3 space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-amber-950">🏆 Sayembara Desain Aktif</span>
+              <span class="text-xs text-stone-600 font-bold">Grade A/B/C/D • H+5</span>
+            </div>
+            ${state.availableComps.map(c => `
+              <div class="bg-amber-50 border-2 border-amber-800/35 rounded-xl p-2.5 space-y-1.5">
+                <div class="flex justify-between items-start gap-2">
+                  <div class="font-bold text-stone-900 text-sm leading-tight">${c.title}</div>
+                  ${c.isIntl
+                    ? `<span class="bg-indigo-100 border border-indigo-700 text-indigo-950 px-2 py-0.5 rounded text-xs font-bold shrink-0">🌍 $${c.usd} (Pajak 25%)</span>`
+                    : `<span class="bg-emerald-100 border border-emerald-700 text-emerald-950 px-2 py-0.5 rounded text-xs font-bold shrink-0">🇮🇩 ${formatRp(c.grossIdr)}</span>`
+                  }
+                </div>
+                <div class="text-xs text-stone-700">
+                  Syarat: Device Lv.${c.reqDevice} ${c.reqEnglish ? '• Fluent English' : ''} ${c.reqCourse ? `• Kursus ${c.reqCourse.toUpperCase()}` : ''}
+                </div>
+                <button onclick="enterCompetition('${c.id}')" class="pixel-btn w-full bg-amber-400 hover:bg-amber-300 border-2 border-amber-900 py-1.5 text-sm font-bold text-amber-950">
+                  🚀 Submit Karya Lomba (1 Slot • 1x Ikut)
+                </button>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- 4. DAPUR KOS & SUPERMARKET -->
+          <div class="cozy-card p-3 space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-amber-950">🍳 Dapur Kos & Belanja</span>
+              <button onclick="openSupermarket()" class="pixel-btn bg-emerald-400 border-2 border-emerald-900 px-2.5 py-1 text-xs font-bold text-emerald-950">🛒 Ke Supermarket</button>
+            </div>
+            <div class="text-xs text-stone-700 font-bold">
+              Stok: Mi (${p.mie}) • Telur (${p.telur}) • Beras (${p.beras}p) • Sayur (${p.sayur}) • Bumbu/Minyak (${p.bumbu})
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="cookMeal('mie')" ${!hasPanci || p.mie < 1 ? 'disabled' : ''} class="pixel-btn bg-amber-100 border-2 border-amber-800 p-2 text-left">
+                <div class="font-bold text-stone-900 text-sm">🍜 Masak Mi + Telur</div>
+                <div class="text-[11px] text-stone-700">${hasPanci ? 'Pakai 1 Mi (+Telur)' : 'Butuh Panci Listrik'}</div>
+              </button>
+              <button onclick="cookMeal('lengkap')" ${!hasRice || !hasKompor || p.beras < 1 || p.sayur < 1 || p.bumbu < 1 ? 'disabled' : ''} class="pixel-btn bg-emerald-100 border-2 border-emerald-800 p-2 text-left">
+                <div class="font-bold text-emerald-950 text-sm">🍛 Nasi + Tumis Lauk</div>
+                <div class="text-[11px] text-emerald-800">${hasRice && hasKompor ? 'Energi +45% & Sehat!' : 'Butuh RiceCooker & Kompor'}</div>
+              </button>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 pt-1">
+              <button onclick="buyFood('warkop', 13000, 24, -4)" class="pixel-btn bg-amber-200 border-2 border-amber-800 p-1.5 text-center">
+                <div class="text-sm font-bold">🍜 Warkop</div>
+                <div class="text-xs font-bold">Rp 13rb</div>
+              </button>
+              <button onclick="buyFood('warteg', 16000, 38, -3)" class="pixel-btn bg-emerald-200 border-2 border-emerald-800 p-1.5 text-center">
+                <div class="text-sm font-bold">🍱 Warteg</div>
+                <div class="text-xs font-bold">Rp 16rb</div>
+              </button>
+              <button onclick="buyFood('kopi', 24000, 14, -16)" class="pixel-btn bg-rose-200 border-2 border-rose-800 p-1.5 text-center">
+                <div class="text-sm font-bold">🧋 Ngopi</div>
+                <div class="text-xs font-bold">Rp 24rb</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- 5. BARBERSHOP, KOMUNITAS, OBAT & SANTAI -->
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="visitBarbershop()" class="pixel-btn bg-sky-100 border-2 border-sky-800 p-2.5 text-left">
+              <div class="font-bold text-sky-950 text-sm">✂️ Barbershop / Salon</div>
+              <div class="text-xs text-sky-900">Rp 25rb • Potong Rambut Rapi</div>
+            </button>
+            <button onclick="joinCreativeMeetup()" class="pixel-btn bg-purple-100 border-2 border-purple-800 p-2.5 text-left">
+              <div class="font-bold text-purple-950 text-sm">🤝 Event Komunitas</div>
+              <div class="text-xs text-purple-900">Rp 35rb • 1 Slot • -15 Stres</div>
+            </button>
+            <button onclick="useMedicine()" ${p.obat < 1 ? 'disabled' : ''} class="pixel-btn bg-teal-100 border-2 border-teal-800 p-2.5 text-left">
+              <div class="font-bold text-teal-950 text-sm">💊 Minum Obat (${p.obat})</div>
+              <div class="text-xs text-teal-900">Sembuhkan Sakit & +Kesehatan</div>
+            </button>
+            ${state.gender === 'cewek' ? `
+              <button onclick="usePeriodCare()" ${p.pembalut < 1 ? 'disabled' : ''} class="pixel-btn bg-pink-100 border-2 border-pink-800 p-2.5 text-left">
+                <div class="font-bold text-pink-950 text-sm">🩸 Pembalut & Kunyit (${p.pembalut})</div>
+                <div class="text-xs text-pink-900">Redakan nyeri & stres haid</div>
+              </button>
+            ` : `
+              <button onclick="relaxAtKos()" class="pixel-btn bg-indigo-100 border-2 border-indigo-800 p-2.5 text-left">
+                <div class="font-bold text-indigo-950 text-sm">🎮 Santai di Kos</div>
+                <div class="text-xs text-indigo-900">Gratis • 1 Slot • -14 Stres</div>
+              </button>
+            `}
+          </div>
+          ${state.gender === 'cewek' ? `
+            <button onclick="relaxAtKos()" class="pixel-btn w-full bg-indigo-100 border-2 border-indigo-800 p-2 text-center text-sm font-bold text-indigo-950">
+              🎬 Santai & Istirahat di Kos (Gratis • 1 Slot • -14 Stres)
+            </button>
+          ` : ''}
+        `;
+      }
+    }
+
+    function closeActionSheet() {
+      document.getElementById('actionSheet').classList.add('hidden');
+    }
+
+    /* ============================================================================
+       SUPERMARKET MODAL
+    ============================================================================ */
+    function openSupermarket() {
+      document.getElementById('sheetTitle').textContent = '🛒 SUPERMARKET INDOMART';
+      const p = state.pantry;
+      const items = [
+        { key: 'mie', name: 'Mi Instan (1 Paket Isi 5)', qty: 5, price: 16000, desc: 'Penyelamat tanggal tua.' },
+        { key: 'telur', name: 'Telur Ayam (10 Butir)', qty: 10, price: 28000, desc: 'Protein murah anak kos.' },
+        { key: 'beras', name: 'Beras Pulen 5kg (15 Porsi)', qty: 15, price: 68000, desc: 'Wajib punya Rice Cooker.' },
+        { key: 'sayur', name: 'Sayur Segar & Lauk (5 Porsi)', qty: 5, price: 25000, desc: 'Jaga kesehatan & anti maag.' },
+        { key: 'bumbu', name: 'Minyak, Bumbu, Gula & Garam', qty: 8, price: 24000, desc: 'Stok dapur untuk menumis.' },
+        { key: 'obat', name: 'Herbal Masuk Angin & Obat Maag', qty: 2, price: 15000, desc: 'Sedia payung sebelum sakit.' }
+      ];
+      if (state.gender === 'cewek') {
+        items.push({ key: 'pembalut', name: 'Pembalut & Minuman Kunyit Asam', qty: 4, price: 22000, desc: 'Meredam nyeri & stres saat haid.' });
+      }
+
+      document.getElementById('sheetBody').innerHTML = `
+        <div class="text-sm text-stone-800 bg-amber-100 p-2.5 rounded-xl border border-amber-800/40">
+          Pembayaran auto-debit rekening <b>JagoanBank</b>.
+        </div>
+        ${items.map(it => `
+          <div class="cozy-card p-3 flex items-center justify-between gap-3">
+            <div>
+              <div class="font-bold text-stone-900">${it.name}</div>
+              <div class="text-sm text-stone-700">${it.desc} • Stok: <b>${p[it.key]}</b></div>
+            </div>
+            <button onclick="buyGrocery('${it.key}', ${it.qty}, ${it.price}, '${it.name}')" class="pixel-btn bg-emerald-400 border-2 border-emerald-900 px-3 py-2 text-sm font-bold text-emerald-950 shrink-0">
+              ${formatRp(it.price)}
+            </button>
+          </div>
+        `).join('')}
+        <button onclick="openActionSheet('aktivitas')" class="pixel-btn w-full bg-stone-300 border-2 border-stone-700 py-2.5 text-sm font-bold text-stone-900">← Kembali</button>
+      `;
+    }
+
+    function buyGrocery(key, qty, price, label) {
+      runDebouncedPurchase(() => {
+        if (state.balance < price) return showToast('❌', 'Saldo JagoanBank tidak cukup!');
+        addTransaction(`Supermarket: ${label}`, -price);
+        state.pantry[key] += qty;
+        showToast('🛒', `Beli ${label} berhasil! (Stok: ${state.pantry[key]})`);
+        openSupermarket();
+        renderAll();
+      });
+    }
+
+    /* ============================================================================
+       DAILY SURVIVAL, COOKING, BARBERSHOP & WORK ACTIONS
+    ============================================================================ */
+    function changeOutfit(type) {
+      const w = state.wardrobe;
+      if (type === 'formal' && w.formalClean < 1) return showToast('❌', 'Tidak ada baju formal bersih! Cuci dulu.');
+      if (type === 'agency' && w.agencyClean < 1) return showToast('❌', 'Tidak ada jaket/cardigan bersih!');
+      if (type === 'casual' && w.casualClean < 1) return showToast('❌', 'Baju santai habis! Cuci dulu.');
+      w.currentOutfit = type;
+      showToast('👕', `Ganti outfit ke mode ${type.toUpperCase()}`);
+      openActionSheet('wardrobe');
+      renderAll();
+    }
+
+    function washClothes(method) {
+      const w = state.wardrobe;
+      const totalDirty = w.formalDirty + w.agencyDirty + w.casualDirty;
+      if (totalDirty === 0) return showToast('✨', 'Semua bajumu sudah bersih!');
+
+      if (method === 'self') {
+        if (state.slotsLeft < 1) return showToast('⏳', 'Slot waktu hari ini habis!');
+        const house = HOUSING_CATALOG[state.housing];
+        if (!house.hasPLN && state.kwh < 2) return showToast('⚡', 'Token listrik tidak cukup untuk setrika!');
+        state.slotsLeft -= 1;
+        if (!house.hasPLN) state.kwh -= 2;
+        state.energy -= 8;
+        setSpeech('🧼', 'CUCI & SETRIKA SENDIRI', 'Hemat ongkos laundry! Semua baju kembali bersih & wangi.');
+      } else {
+        if (state.balance < 18000) return showToast('❌', 'Saldo JagoanBank kurang dari Rp 18.000!');
+        addTransaction('Laundry Kiloan Dekat Kos', -18000);
+        setSpeech('🧺', 'LAUNDRY KILOAN', 'Praktis tanpa capek! Semua pakaian kotor sudah bersih.');
+      }
+      w.formalClean += w.formalDirty; w.formalDirty = 0;
+      w.agencyClean += w.agencyDirty; w.agencyDirty = 0;
+      w.casualClean += w.casualDirty; w.casualDirty = 0;
+      closeActionSheet();
+      renderAll();
+    }
+
+    function cookMeal(type) {
+      const p = state.pantry;
+      const house = HOUSING_CATALOG[state.housing];
+      if (!house.hasPLN && state.kwh < 1 && type === 'mie') return showToast('⚡', 'Token listrik habis untuk nyalakan panci listrik!');
+      if (type === 'mie') {
+        if (p.mie < 1) return;
+        p.mie -= 1;
+        if (!house.hasPLN) state.kwh -= 1;
+        const hasEgg = p.telur > 0;
+        if (hasEgg) p.telur -= 1;
+        state.energy += hasEgg ? 32 : 24;
+        state.stress -= 4;
+        if (Math.random() < 0.16 && !hasEgg) {
+          state.sick = 'maag';
+          state.health -= 12;
+          setSpeech('🤢', 'TERLALU SERING MI POLOS', 'Perut terasa perih kena Maag ringan! Sedia obat atau masak sayur.');
+        } else {
+          setSpeech('🍜', 'MASAK MI DI KOS', hasEgg ? 'Mi instan hangat + telur ceplok buatan sendiri. Hemat banget!' : 'Mi instan hangat penyelamat tanggal tua.');
+        }
+      } else {
+        if (p.beras < 1 || p.sayur < 1 || p.bumbu < 1) return;
+        p.beras -= 1; p.sayur -= 1; p.bumbu -= 1;
+        if (p.telur > 0 && Math.random() < 0.5) p.telur -= 1;
+        state.energy += 46;
+        state.stress -= 8;
+        state.health += 8;
+        if (state.sick === 'maag') state.sick = null;
+        setSpeech('🍛', 'MASAKAN RUMAHAN BERGIZI', 'Nasi hangat + tumis sayur & lauk! Badan terasa jauh lebih fit.');
+      }
+      openActionSheet('aktivitas');
+      renderAll();
+    }
+
+    function buyFood(type, price, energyGain, stressChange) {
+      if (state.balance < price) return showToast('❌', 'Saldo JagoanBank tidak cukup!');
+      const actualGain = state.gender === 'cowok' ? Math.round(energyGain * 0.9) : energyGain;
+      addTransaction(`Jajan Luar (${type})`, -price);
+      state.energy += actualGain;
+      state.stress += stressChange;
+      if (type === 'warteg') state.health += 4;
+      setSpeech('🍽️', 'MAKAN DI LUAR KOS', `Energi bertambah +${actualGain}%.`);
+      openActionSheet('aktivitas');
+      renderAll();
+    }
+
+    function visitBarbershop() {
+      if (state.balance < 25000) return showToast('❌', 'Saldo JagoanBank kurang dari Rp 25.000!');
+      addTransaction('Potong Rambut Rapi (Barbershop/Salon)', -25000);
+      state.hair = state.gender === 'cewek' ? 'pendek' : 'rapi';
+      state.stress -= 5;
+      showToast('✂️', 'Potongan rambut sekarang rapi & bersih!');
+      openActionSheet('aktivitas');
+      renderAll();
+    }
+
+    function joinCreativeMeetup() {
+      if (state.slotsLeft < 1) return showToast('⏳', 'Slot waktu habis!');
+      if (state.balance < 35000) return showToast('❌', 'Saldo JagoanBank kurang dari Rp 35.000!');
+      addTransaction('Tiket Event Komunitas Desain', -35000);
+      state.slotsLeft -= 1;
+      state.energy -= 12;
+      state.stress -= 16;
+      state.reputation += 3;
+      gainSkillXp(25);
+      setSpeech('🤝', 'NETWORKING KOMUNITAS DESAIN', `${state.name} berkenalan dengan sesama kreator! Stres turun drastis & dapat +25 Skill XP.`);
+      closeActionSheet();
+      renderAll();
+    }
+
+    function useMedicine() {
+      if (state.pantry.obat < 1) return;
+      state.pantry.obat -= 1;
+      state.sick = null;
+      state.health += 20;
+      state.energy += 15;
+      showToast('💊', 'Obat diminum! Badan kembali pulih.');
+      openActionSheet('aktivitas');
+      renderAll();
+    }
+
+    function usePeriodCare() {
+      if (state.pantry.pembalut < 1) return;
+      state.pantry.pembalut -= 1;
+      state.stress -= 18;
+      state.energy += 12;
+      showToast('🩸', 'Nyeri & stres fase haid berkurang banyak!');
+      openActionSheet('aktivitas');
+      renderAll();
+    }
+
+    function relaxAtKos() {
+      if (state.slotsLeft < 1) return showToast('⏳', 'Slot waktu habis!');
+      state.slotsLeft -= 1;
+      state.energy += 12;
+      const bonus = state.subs.includes('netplik') ? 10 : 0;
+      state.stress -= (14 + bonus);
+      setSpeech('🎬', 'SANTAI DI KOS', bonus > 0 ? 'Nonton film di Netplik HD bikin pikiran segar kembali!' : 'Istirahat santai di kamar kos.');
+      closeActionSheet();
+      renderAll();
+    }
+
+    // 1x PER DAY LOCKED WORK SHIFT
+    function doWorkShift() {
+      if (!state.job) return;
+      if (state.workedToday) return showToast('✓', 'Kamu sudah masuk kerja hari ini!');
+      const weekdayIdx = (state.day - 1) % 7;
+      if (!state.job.workDays.includes(weekdayIdx)) return showToast('🏖️', 'Hari ini kantor libur sesuai jadwal!');
+      if (state.slotsLeft < 1) return showToast('⏳', 'Slot waktu hari ini sudah habis!');
+      if (state.energy < state.job.energy) return showToast('⚡', 'Energi terlalu rendah untuk berangkat kerja!');
+
+      const w = state.wardrobe;
+      const veh = VEHICLES.find(v => v.id === state.vehicle) || VEHICLES[0];
+
+      if (!state.job.isRemote && veh.commuteCost > 0) {
+        if (state.balance < veh.commuteCost) return showToast('💸', `Uang transport/bensin kurang (${formatRp(veh.commuteCost)})!`);
+        addTransaction(`Transport/Bensin Kerja (${veh.name})`, -veh.commuteCost);
+      }
+
+      if (!state.job.isRemote && state.weather.rain && state.vehicle !== 'krl' && !w.hasRaincoat) {
+        state.sick = 'masukangin';
+        state.health -= 15;
+        showToast('🌧️', 'Kehujanan naik motor tanpa jas hujan! Kena Masuk Angin.');
+      }
+
+      if (state.job.isNightShift && !state.job.isRemote) {
+        state.stress += 4;
+        if (Math.random() < 0.15 && !w.hasRaincoat) {
+          state.sick = 'masukangin';
+          state.health -= 10;
+        }
+      }
+
+      let dressPenalty = false;
+      if (state.job.dress === 'formal') {
+        const totalFormal = w.formalClean + w.formalDirty;
+        if (totalFormal < 3 || w.formalClean < 1) {
+          dressPenalty = true;
+        } else {
+          w.formalClean -= 1;
+          w.formalDirty += 1;
+          w.currentOutfit = 'formal';
+        }
+      } else if (state.job.dress === 'agency') {
+        if (w.agencyClean >= 1) {
+          w.agencyClean -= 1;
+          w.agencyDirty += 1;
+          w.currentOutfit = 'agency';
+        } else if (w.casualClean >= 1) {
+          w.casualClean -= 1;
+          w.casualDirty += 1;
+        }
+      } else if (w.casualClean >= 1) {
+        w.casualClean -= 1;
+        w.casualDirty += 1;
+      }
+
+      closeActionSheet();
+      launchDesignMiniGame(`SHIFT: ${state.job.title.toUpperCase()}`, 3, ({ correct, wrong }) => {
+        state.slotsLeft -= 1;
+        state.workedToday = true; // Locked for the rest of today!
+        const house = HOUSING_CATALOG[state.housing];
+        const chairSave = state.chair === 'kursiergo' ? 5 : 0;
+        const energyCost = Math.max(12, state.job.energy + (state.job.isRemote ? 0 : house.commuteEnergy - veh.energySave) - chairSave);
+        state.energy -= energyCost;
+
+        let stressGain = state.job.stress + (wrong * 4);
+        if (state.subs.includes('spotipie')) stressGain -= 3;
+        if (state.peripherals.includes('keyboard')) stressGain -= 3;
+        if (state.gender === 'cewek' && state.isPeriod) stressGain += 6;
+        state.stress += Math.max(4, stressGain);
+
+        state.unpaidWorkDays += 1;
+        state.reputation += correct >= 2 ? 2 : 1;
+        gainSkillXp(22 + correct * 6);
+        addPortfolioWork(`Proyek Kantor: ${state.job.company}`, 'basic', correct >= 2 ? 'A' : 'B');
+
+        if (dressPenalty) {
+          state.reputation = Math.max(0, state.reputation - 3);
+          setSpeech('⚠️', 'TEGURAN DRESS CODE', `Shift dicatat (${state.unpaidWorkDays} hari), tapi ${state.name} ditegur karena stok baju formal kurang dari 3 stel!`);
+        } else {
+          const wrongNote = wrong > 0 ? ` (${wrong} revisi kecil: +${wrong * 4}% Stres)` : ' (Mulus tanpa revisi!)';
+          setSpeech('💼', 'SHIFT KERJA SELESAI', `Absensi ${state.name} hari ini terkunci (${state.unpaidWorkDays} hari hadir)${wrongNote}.`);
+        }
+        renderAll();
+      });
+    }
+
+    function startFreelanceGig() {
+      if (state.slotsLeft < 1) return showToast('⏳', 'Slot waktu hari ini habis!');
+      if (state.energy < 22) return showToast('⚡', 'Energi kurang! Makan atau istirahat dulu.');
+      const house = HOUSING_CATALOG[state.housing];
+      if (!house.hasPLN && state.kwh < 2 && state.device !== 'pearbook') {
+        return showToast('⚡', 'Listrik mati & baterai laptop habis! Isi token dulu.');
+      }
+
+      closeActionSheet();
+      launchDesignMiniGame('PROYEK FREELANCE KLIEN', 3, ({ correct, wrong, total }) => {
+        state.slotsLeft -= 1;
+        if (!house.hasPLN && state.device !== 'pearbook') state.kwh -= 2;
+        state.energy -= 22;
+        const baseStress = (state.gender === 'cewek' && state.isPeriod) ? 14 : 10;
+        state.stress += baseStress + (wrong * 4);
+
+        const dev = DEVICES.find(d => d.id === state.device) || DEVICES[0];
+        const scoreRatio = correct / total;
+        const basePay = 250000 + (dev.tier * 90000) + (state.skillLevel * 65000) + (state.completedCourses.length * 100000);
+        const finalPay = Math.round(basePay * (0.85 + scoreRatio * 0.45));
+
+        state.pendingComps.push({
+          id: 'fl_' + Date.now(),
+          type: 'freelance',
+          title: 'Invoice Freelance Klien',
+          isIntl: false,
+          usd: 0,
+          rewardIdr: finalPay,
+          daysLeft: 1,
+          grade: correct === total ? 'A' : 'B'
+        });
+        gainSkillXp(25 + correct * 5);
+        addPortfolioWork(`Proyek Klien (${formatRp(finalPay)})`, 'basic', correct === total ? 'A' : 'B');
+        setSpeech('🎨', 'FILE FINAL DIKIRIM KE KLIEN', `Klien ACC karya ${state.name}! Pembayaran ${formatRp(finalPay)} cair besok.`);
+        renderAll();
+      });
+    }
+
+    function uploadMicrostok() {
+      if (state.slotsLeft < 1) return showToast('⏳', 'Slot waktu habis!');
+      if (state.energy < 18) return showToast('⚡', 'Energi terlalu rendah!');
+      state.slotsLeft -= 1;
+      state.energy -= 18;
+      state.stress += 7;
+      const earn = 35000 + (state.peripherals.includes('pentab') ? 25000 : 0) + (state.skillLevel * 10000);
+      state.microstokBalance += earn;
+      gainSkillXp(15);
+      setSpeech('🖼️', 'ASET MICROSTOK TERUPLOAD', `Royalti bertambah +${formatRp(earn)} (Total: ${formatRp(state.microstokBalance)}). Minimal tarik Rp 100rb.`);
+      closeActionSheet();
+      renderAll();
+    }
+
+    function withdrawMicrostok() {
+      const amt = state.microstokBalance;
+      if (amt < 100000) return;
+      state.microstokBalance = 0;
+      addTransaction('Payout Royalti MicroStok', amt);
+      showToast('💸', `Cair ${formatRp(amt)} ke JagoanBank!`);
+      openActionSheet('aktivitas');
+      renderAll();
+    }
+
+    /* ============================================================================
+       COMPETITION ENTRY & GRADE A / B / C / D SCORING SYSTEM
+    ============================================================================ */
+    function enterCompetition(compId) {
+      const idx = state.availableComps.findIndex(c => c.id === compId);
+      if (idx === -1) return;
+      const comp = state.availableComps[idx];
+      const dev = DEVICES.find(d => d.id === state.device) || DEVICES[0];
+
+      if (state.slotsLeft < 1) return showToast('⏳', 'Slot waktu hari ini habis!');
+      if (state.energy < 25) return showToast('⚡', 'Energi kurang untuk ikut lomba!');
+      if (dev.tier < comp.reqDevice) return showToast('💻', `Spesifikasi laptop/PC kurang tinggi (Butuh Lv.${comp.reqDevice})!`);
+      if (comp.reqEnglish && !state.completedCourses.includes('english')) return showToast('🌐', 'Wajib lulus kursus Bahasa Inggris dulu!');
+      if (comp.reqCourse && !state.completedCourses.includes(comp.reqCourse)) return showToast('📚', `Wajib lulus kursus ${comp.reqCourse.toUpperCase()} dulu!`);
+
+      closeActionSheet();
+      launchDesignMiniGame(`LOMBA: ${comp.title.toUpperCase()}`, 4, ({ correct, wrong, total }) => {
+        state.slotsLeft -= 1;
+        state.energy -= 25;
+        const baseStress = (state.gender === 'cewek' && state.isPeriod) ? 16 : 12;
+        state.stress += baseStress + (wrong * 4);
+
+        // Permanently remove this competition so it never appears again!
+        state.usedCompSignatures.push(comp.signature);
+        state.availableComps.splice(idx, 1);
+        generateCompetitions();
+
+        // Calculate Grade A / B / C / D / None
+        const scoreRatio = correct / total;
+        const totalPower = (scoreRatio * 55) + (state.skillLevel * 4) + (dev.bonusScore * 0.6) + (Math.random() * 25);
+
+        let grade = 'NONE';
+        let multiplier = 0;
+        if (totalPower >= 82) { grade = 'A'; multiplier = 1.00; }
+        else if (totalPower >= 68) { grade = 'B'; multiplier = 0.60; }
+        else if (totalPower >= 54) { grade = 'C'; multiplier = 0.35; }
+        else if (totalPower >= 40) { grade = 'D'; multiplier = 0.15; }
+
+        let grossPrizeIdr = Math.round(comp.grossIdr * multiplier);
+        let netPrizeIdr = comp.isIntl ? Math.round(grossPrizeIdr * 0.75) : grossPrizeIdr;
+
+        state.pendingComps.push({
+          id: comp.id,
+          type: 'comp',
+          title: comp.title,
+          tag: comp.reqCourse || 'basic',
+          isIntl: comp.isIntl,
+          usd: comp.usd,
+          grossPrizeIdr,
+          rewardIdr: netPrizeIdr,
+          grade,
+          daysLeft: 5
+        });
+
+        gainSkillXp(30 + correct * 5);
+        setSpeech('🏆', 'KARYA LOMBA TERKIRIM!', `Pengumuman juri akan dikirim via G-Mailk 5 hari lagi. Lomba ini sudah ditutup dari daftar aktif.`);
+        renderAll();
+      });
+    }
+
+    /* ============================================================================
+       SLEEP / NEXT DAY ENGINE (G-MAILK RECRUITMENT, GHOSTING, GRADE A-D, MONTHLY RECAP)
+    ============================================================================ */
+    function sleepNextDay() {
+      closeActionSheet();
+      const finishedMonth = Math.floor((state.day - 1) / 30) + 1;
+      const isEndOfMonth = (state.day % 30) === 0;
+
+      state.day += 1;
+      state.slotsLeft = 3;
+      state.workedToday = false; // Reset daily work lock!
+      state.weather = WEATHERS[Math.floor(Math.random() * WEATHERS.length)];
+
+      const house = HOUSING_CATALOG[state.housing];
+      const maxRecover = state.bedLevel === 3 ? 100 : (state.bedLevel === 2 ? 90 : 76);
+      const acBonus = (state.coolLevel >= 2 || house.acIncluded) ? 10 : 0;
+      const sickPenalty = state.sick ? -20 : 0;
+      state.energy = Math.min(100, Math.max(45, maxRecover + acBonus + sickPenalty));
+      state.stress = Math.max(0, state.stress - 8 + house.stressMod);
+      if (!state.sick) state.health = Math.min(100, state.health + 5);
+
+      if (!house.hasPLN) {
+        const acDrain = state.coolLevel >= 2 ? 2 : 1;
+        state.kwh = Math.max(0, state.kwh - acDrain);
+      }
+
+      // Female Monthly Cycle (PMS / Period)
+      if (state.gender === 'cewek') {
+        state.cycleDay = (state.cycleDay % 28) + 1;
+        state.isPeriod = state.cycleDay >= 25;
+        if (state.isPeriod && state.cycleDay === 25) {
+          pushChatMessage('ibu', 'Ibu di Kampung ❤️', 'Keluarga', `Assalamualaikum ${state.name}, kalau lagi datang bulan jaga kesehatan ya Nak. Jangan lupa sedia pembalut & minuman kunyit asam hangat.`);
+        }
+      }
+
+      // 1. Process Job Applications (1-3 days delay -> Offering / Rejection / Ghosting!)
+      state.jobApplications.forEach(app => {
+        if (app.status !== 'pending') return;
+        if (state.day >= app.resolveDay) {
+          const job = JOBS_LIST.find(j => j.id === app.jobId);
+          if (!job) return;
+
+          // Check Corporate Grooming Surprise (Long hair rejected in corporate!)
+          if (job.isCorporate && state.hair === 'gondrong') {
+            app.status = 'rejected';
+            pushFormalEmail(
+              `HRD ${job.company}`,
+              `Hasil Seleksi Lamaran: ${job.title}`,
+              `Yth. Saudara ${state.name},\n\nTerima kasih telah melamar posisi ${job.title} di ${job.company}. Setelah evaluasi tahap awal, mohon maaf kami belum dapat melanjutkan proses rekrutmen karena standar grooming & penampilan rapi perusahaan belum terpenuhi.\n\nHormat kami,\nTim Rekrutmen ${job.company}`,
+              'reject'
+            );
+            return;
+          }
+
+          // Realistic Acceptance vs Rejection vs Ghosting Roll
+          const roll = Math.random();
+          const boost = (state.curatedPortfolio.length * 0.06) + (state.skillLevel * 0.03) + (state.hasCert ? 0.08 : 0);
+          if (roll < (0.48 + boost)) {
+            app.status = 'offered';
+            pushFormalEmail(
+              `HRD ${job.company}`,
+              `🎉 OFFERING LETTER: ${job.title}`,
+              `Halo ${state.name},\n\nSelamat! Portofolio dan kualifikasimu lolos seleksi tim ${job.company}. Kami menawarkan posisi ${job.title} dengan gaji ${formatRp(job.salary)}/bulan (${job.scheduleLabel}).\n\nSilakan konfirmasi penerimaan tawaran kerja melalui tombol di bawah ini.`,
+              'offer',
+              { appId: app.id, jobId: job.id }
+            );
+          } else if (roll < 0.78) {
+            app.status = 'rejected';
+            pushFormalEmail(
+              `HRD ${job.company}`,
+              `Update Lamaran: ${job.title}`,
+              `Halo ${state.name},\n\nTerima kasih atas ketertarikanmu bergabung di ${job.company}. Saat ini kami memutuskan untuk melanjutkan proses dengan kandidat lain yang lebih sesuai dengan kebutuhan tim kami.\n\nTetap semangat berkarya,\nHRD ${job.company}`,
+              'reject'
+            );
+          } else {
+            // Ghosted by HRD!
+            app.status = 'ghosted';
+          }
+        }
+      });
+
+      // 2. Process Competitions (Grade A/B/C/D) & Freelance Payouts
+      const stillPending = [];
+      state.pendingComps.forEach(item => {
+        item.daysLeft -= 1;
+        if (item.daysLeft <= 0) {
+          if (item.type === 'freelance') {
+            addTransaction(`Cair: ${item.title}`, item.rewardIdr);
+            pushChatMessage('klien_fl', 'Klien Proyek Freelance', 'Klien', `Halo ${state.name}, pelunasan proyek desain sebesar ${formatRp(item.rewardIdr)} sudah ditransfer ke rekening JagoanBank ya. Terima kasih!`);
+          } else {
+            // Competition Results via G-Mailk!
+            const gradeLabels = {
+              A: 'GRADE A • JUARA 1 (100% Hadiah Utama)',
+              B: 'GRADE B • JUARA 2 (60% Hadiah)',
+              C: 'GRADE C • JUARA 3 (35% Hadiah)',
+              D: 'GRADE D • JUARA HARAPAN 1-3 (15% Uang Pembinaan)'
+            };
+            if (item.grade !== 'NONE' && item.rewardIdr > 0) {
+              addTransaction(`Hadiah Lomba [${item.grade}]: ${item.title}`, item.rewardIdr);
+              addPortfolioWork(`[Grade ${item.grade}] ${item.title}`, item.tag, item.grade);
+              if (item.grade === 'A') unlockTrophy('juara_1', 'Juara 1 Sayembara Desain');
+              const taxDetail = item.isIntl
+                ? `Rincian Hadiah Internasional: Porsi hadiah setara ${formatRp(item.grossPrizeIdr)}, dipotong pajak & biaya transfer internasional 25%. Dana bersih masuk JagoanBank: ${formatRp(item.rewardIdr)}.`
+                : `Dana bersih sebesar ${formatRp(item.rewardIdr)} telah ditransfer ke rekening JagoanBank.`;
+              pushFormalEmail(
+                'Komite Juri Sayembara',
+                `🏆 Pengumuman Pemenang: ${item.title}`,
+                `Selamat ${state.name}!\n\nKaryamu berhasil meraih ${gradeLabels[item.grade]} dalam ajang ${item.title}.\n\n${taxDetail}\n\nKarya ini otomatis tersimpan di Arsip Portofoliomu.`,
+                'comp'
+              );
+            } else {
+              addPortfolioWork(`[Partisipan] ${item.title}`, item.tag, 'C');
+              pushFormalEmail(
+                'Komite Juri Sayembara',
+                `Hasil Penjurian: ${item.title}`,
+                `Halo ${state.name},\n\nTerima kasih telah mengirimkan karyamu pada ajang ${item.title}. Kali ini karyamu belum masuk nominasi Juara (Grade A-D). Terus asah portofoliomu untuk sayembara berikutnya!`,
+                'comp'
+              );
+            }
+          }
+        } else {
+          stillPending.push(item);
+        }
+      });
+      state.pendingComps = stillPending;
+
+      // 3. Tunas Investment Redemption Delay
+      const remainingTunas = [];
+      state.tunas.pendingWithdrawals.forEach(w => {
+        w.daysLeft -= 1;
+        if (w.daysLeft <= 0) {
+          addTransaction('Pencairan Reksadana Tunas', w.amount);
+          pushChatMessage('tunas_bot', 'Tunas Investasi', 'Keuangan', `Halo ${state.name}, pencairan dana sebesar ${formatRp(w.amount)} telah masuk ke saldo JagoanBank.`);
+        } else {
+          remainingTunas.push(w);
+        }
+      });
+      state.tunas.pendingWithdrawals = remainingTunas;
+
+      if (state.tunas.pasarUang > 0) state.tunas.pasarUang = Math.round(state.tunas.pasarUang * 1.0002);
+      if (state.tunas.saham > 0) {
+        const swing = 1 + ((Math.random() * 0.04) - 0.016);
+        state.tunas.saham = Math.max(0, Math.round(state.tunas.saham * swing));
+      }
+
+      // 4. Payday Cycle (Every 30 days)
+      if (state.job) {
+        state.paydayIn -= 1;
+        if (state.paydayIn <= 0) {
+          const expectedDays = state.job.workDays.length * 4;
+          const ratio = Math.min(1.1, Math.max(0.2, state.unpaidWorkDays / expectedDays));
+          const grossSalary = Math.round(state.job.salary * ratio);
+          const bpjsTax = Math.round(grossSalary * 0.03);
+          const netSalary = grossSalary - bpjsTax;
+          addTransaction(`Gaji Bulanan: ${state.job.title}`, netSalary);
+          unlockTrophy('first_payday', 'Gajian Pertama Anak Rantau');
+          pushFormalEmail(
+            `Finance ${state.job.company}`,
+            `Slip Gaji Bulanan - ${state.name}`,
+            `Halo ${state.name},\n\nBerikut rincian gaji bulan ini (${state.unpaidWorkDays} hari kehadiran):\n- Gaji Kotor: ${formatRp(grossSalary)}\n- Potongan BPJS & PPh: -${formatRp(bpjsTax)}\n- Gaji Bersih Ditransfer: ${formatRp(netSalary)}\n\nTerima kasih atas kontribusimu!`,
+            'info'
+          );
+          state.unpaidWorkDays = 0;
+          state.paydayIn = 30;
+        }
+      }
+
+      // 5. Monthly Rent & Subscriptions
+      state.rentDueIn -= 1;
+      if (state.rentDueIn === 3 && !house.isOwned) {
+        pushChatMessage('ibu_kos', 'Ibu Kos', 'Hunian', `Halo ${state.name}, mengingatkan 3 hari lagi jatuh tempo sewa ${house.name} sebesar ${formatRp(house.rent)} ya.`);
+      }
+      if (state.rentDueIn <= 0) {
+        state.rentDueIn = 30;
+        if (!house.isOwned) {
+          addTransaction(`Sewa Bulanan: ${house.name}`, -house.rent);
+          pushChatMessage('ibu_kos', 'Ibu Kos', 'Hunian', `Terima kasih ${state.name}, pembayaran sewa bulanan ${house.name} (${formatRp(house.rent)}) sudah diterima.`);
+        }
+        state.subs.forEach(subId => {
+          const sub = SUBSCRIPTIONS.find(s => s.id === subId);
+          if (sub) addTransaction(`Langganan: ${sub.name}`, -sub.price);
+        });
+      }
+
+      // 6. Monthly Financial Wrap-Up Pop-up
+      if (isEndOfMonth) {
+        const netMonth = state.monthIncome - state.monthExpense;
+        document.getElementById('monthlyTitle').textContent = `Laporan Keuangan Bulan ke-${finishedMonth} (${state.name})`;
+        document.getElementById('monthlyBody').innerHTML = `
+          <div class="cozy-card p-3 space-y-1.5">
+            <div class="flex justify-between"><span>Total Pemasukan:</span><span class="font-bold text-emerald-700">+${formatRp(state.monthIncome)}</span></div>
+            <div class="flex justify-between"><span>Total Pengeluaran:</span><span class="font-bold text-rose-700">-${formatRp(state.monthExpense)}</span></div>
+            <div class="border-t border-stone-300 pt-1.5 flex justify-between font-bold">
+              <span>Selisih Bersih:</span>
+              <span class="${netMonth >= 0 ? 'text-emerald-800' : 'text-rose-800'}">${netMonth >= 0 ? '+' : ''}${formatRp(netMonth)}</span>
+            </div>
+          </div>
+          <div class="text-sm text-stone-700 text-center">Cek rincian mutasi & saldo lengkap di aplikasi <b>JagoanBank</b>.</div>
+        `;
+        document.getElementById('monthlyModal').classList.remove('hidden');
+        state.monthIncome = 0;
+        state.monthExpense = 0;
+      }
+
+      // 7. Personalized Random Events
+      if (Math.random() < 0.28) {
+        const friendName = state.gender === 'cewek' ? 'Rani (Teman Kuliah)' : 'Dimas (Teman Kuliah)';
+        const events = [
+          () => {
+            addTransaction('Kiriman Uang Jajan dari Ibu', 150000);
+            pushChatMessage('ibu', 'Ibu di Kampung ❤️', 'Keluarga', `Assalamualaikum ${state.name}, Ibu baru transfer Rp 150.000 buat tambah-tambah beli lauk & buah ya Nak.`);
+          },
+          () => {
+            pushChatMessage('teman', friendName, 'Sesama Desainer', `Halo ${state.name}, gimana kabar lamaran kerjamu? Jangan lupa cek G-Mailk secara berkala ya!`);
+          },
+          () => {
+            state.stress += 6;
+            setSpeech('🎸', 'TETANGGA KOS BERISIK', 'Semalam tetangga sebelah genjreng gitar sampai jam 2 pagi. Agak kurang tidur!');
+          },
+          () => {
+            state.reputation += 2;
+            setSpeech('✨', 'POSTINGAN PORTOFOLIO RAMAI', `Karya desain ${state.name} di medsos dapat banyak apresiasi dari sesama kreator!`);
+          }
+        ];
+        events[Math.floor(Math.random() * events.length)]();
+      } else {
+        setSpeech('🌅', `HARI KE-${state.day} DIMULAI`, `Selamat pagi ${state.name}! Cuaca hari ini ${state.weather.label}. Energi pulih menjadi ${state.energy}%.`);
+      }
+
+      renderAll();
+    }
+
+    /* ============================================================================
+       SMARTPHONE ("RANTAU-OS 16") APPS
+    ============================================================================ */
+    function openPhone() {
+      document.getElementById('phoneOverlay').classList.remove('hidden');
+      renderPhoneHome();
+    }
+
+    function closePhone() {
+      document.getElementById('phoneOverlay').classList.add('hidden');
+      renderAll();
+    }
+
+    function renderPhoneHome() {
+      const waUnread = state.chats.filter(c => c.unread).length;
+      const mailUnread = state.emails.filter(e => e.unread).length;
+      const bankUnread = state.unreadBank ? 1 : 0;
+
+      const apps = [
+        { id: 'bank', icon: '🏦', name: 'JagoanBank', color: 'bg-emerald-300 border-emerald-900 text-emerald-950', badge: bankUnread },
+        { id: 'whatsup', icon: '💬', name: 'WhatsUp', color: 'bg-green-300 border-green-900 text-green-950', badge: waUnread },
+        { id: 'gmailk', icon: '📧', name: 'G-Mailk', color: 'bg-rose-300 border-rose-900 text-rose-950', badge: mailUnread },
+        { id: 'loker', icon: '💼', name: 'LokerHub', color: 'bg-sky-300 border-sky-900 text-sky-950', badge: 0 },
+        { id: 'toko', icon: '🛒', name: 'TukuPedia', color: 'bg-amber-300 border-amber-900 text-amber-950', badge: 0 },
+        { id: 'kursus', icon: '🎓', name: 'SkillAkademi', color: 'bg-indigo-300 border-indigo-900 text-indigo-950', badge: 0 },
+        { id: 'properti', icon: '🏠', name: 'Kos & Motor', color: 'bg-purple-300 border-purple-900 text-purple-950', badge: 0 },
+        { id: 'tunas', icon: '🌱', name: 'Tunas Invest', color: 'bg-teal-300 border-teal-900 text-teal-950', badge: 0 },
+        { id: 'save', icon: '⚙️', name: 'Save & Info', color: 'bg-stone-300 border-stone-800 text-stone-950', badge: 0 }
+      ];
+
+      document.getElementById('phoneScreen').innerHTML = `
+        <div class="text-center pt-0.5 pb-1">
+          <div class="font-pixel text-[10px] text-sky-950">HALO, ${state.name.toUpperCase()}</div>
+          <div class="text-sm text-stone-600 font-bold">Pantau email karier, keuangan, & portofolio di HP</div>
+        </div>
+        <div class="grid grid-cols-3 gap-2.5 pt-1">
+          ${apps.map(app => `
+            <button onclick="openPhoneApp('${app.id}')" class="pixel-btn relative ${app.color} border-2 p-3 flex flex-col items-center justify-center gap-1">
+              ${app.badge > 0 ? `<span class="absolute -top-2 -right-1 bg-rose-600 border-2 border-white text-white font-pixel text-[8px] px-1.5 py-0.5 rounded-full shadow">${app.badge}</span>` : ''}
+              <span class="text-2xl">${app.icon}</span>
+              <span class="font-pixel text-[7px] text-center leading-tight">${app.name}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function openPhoneApp(appId) {
+      const scr = document.getElementById('phoneScreen');
+
+      if (appId === 'bank') {
+        state.unreadBank = false;
+        updateUnreadBadge();
+        saveGame();
+        const house = HOUSING_CATALOG[state.housing];
+        scr.innerHTML = `
+          <div class="font-pixel text-xs text-emerald-900">🏦 JAGOANBANK MOBILE</div>
+          <div class="bg-gradient-to-br from-emerald-300 to-teal-400 border-2 border-emerald-900 rounded-2xl p-4 space-y-1 shadow">
+            <div class="text-sm font-bold text-emerald-950">Saldo Rekening ${state.name}</div>
+            <div class="font-pixel text-base text-stone-950">${formatRp(state.balance)}</div>
+            ${state.loan > 0 ? `<div class="text-sm font-bold text-rose-900">Pinjaman Darurat: ${formatRp(state.loan)}</div>` : ''}
+          </div>
+
+          ${!house.hasPLN ? `
+            <div class="cozy-card p-3 space-y-2">
+              <div class="font-bold text-amber-950">⚡ Isi Token Listrik Kos (Sisa: ${state.kwh} kWh)</div>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="buyToken(25000, 20)" class="pixel-btn bg-amber-300 border-2 border-amber-800 py-2 text-sm font-bold text-amber-950">Rp 25rb (+20 kWh)</button>
+                <button onclick="buyToken(55000, 50)" class="pixel-btn bg-amber-400 border-2 border-amber-900 py-2 text-sm font-bold text-amber-950">Rp 55rb (+50 kWh)</button>
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="cozy-card p-3 space-y-2">
+            <div class="font-bold text-rose-900">🆘 Dana Darurat Teman/Pinjol Legal</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="takeEmergencyLoan(500000)" class="pixel-btn bg-stone-200 border-2 border-stone-600 py-2 text-sm font-bold text-stone-900">Pinjam Rp 500rb</button>
+              <button onclick="repayLoan()" ${state.loan <= 0 ? 'disabled' : ''} class="pixel-btn bg-emerald-400 border-2 border-emerald-900 py-2 text-sm font-bold text-emerald-950">Lunasi Pinjaman</button>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="font-bold text-stone-800">Mutasi Rekening Terakhir:</div>
+            ${state.transactions.slice(0, 14).map(t => `
+              <div class="bg-white border-2 border-stone-200 px-3 py-2 rounded-xl flex justify-between items-center text-base">
+                <div>
+                  <div class="text-stone-900 font-bold leading-tight">${t.desc}</div>
+                  <div class="text-xs text-stone-500">Hari ke-${t.day}</div>
+                </div>
+                <div class="font-bold ${t.amount >= 0 ? 'text-emerald-700' : 'text-rose-700'} shrink-0">
+                  ${t.amount >= 0 ? '+' : ''}${formatRp(t.amount)}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      if (appId === 'whatsup') {
+        const sortedChats = [...state.chats].sort((a, b) => {
+          if (a.unread !== b.unread) return a.unread ? -1 : 1;
+          return b.updatedAt - a.updatedAt;
+        });
+
+        scr.innerHTML = `
+          <div class="font-pixel text-xs text-green-900">💬 WHATSUP MESSENGER</div>
+          <div class="text-xs text-stone-600 font-bold">Chat personal & klien santai (chat terbaru selalu di atas).</div>
+          <div class="space-y-2">
+            ${sortedChats.map(c => {
+              const lastMsg = c.messages[c.messages.length - 1];
+              return `
+                <button onclick="openChatDetail('${c.id}')" class="w-full cozy-card p-3 text-left flex items-start justify-between gap-2 ${c.unread ? 'border-green-600 bg-green-100/80' : ''}">
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-2">
+                      <span class="font-bold text-stone-900 truncate">${c.name}</span>
+                      ${c.unread ? '<span class="bg-green-600 text-white text-xs font-bold px-1.5 rounded">BARU</span>' : ''}
+                    </div>
+                    <div class="text-sm text-stone-700 truncate mt-0.5">${lastMsg ? lastMsg.text : ''}</div>
+                  </div>
+                  <span class="text-stone-500 font-bold text-base">›</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      if (appId === 'gmailk') {
+        scr.innerHTML = `
+          <div class="font-pixel text-xs text-rose-900">📧 G-MAILK KARIER & LOMBA</div>
+          <div class="text-xs text-stone-600 font-bold">Kotak masuk resmi lamaran kerja, Offering Letter, & hasil sayembara.</div>
+          <div class="space-y-2">
+            ${state.emails.map(em => `
+              <button onclick="openEmailDetail('${em.id}')" class="w-full cozy-card p-3 text-left flex items-start justify-between gap-2 ${em.unread ? 'border-rose-600 bg-rose-50' : ''}">
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xs font-bold text-stone-600 truncate">${em.from}</span>
+                    ${em.unread ? '<span class="bg-rose-600 text-white text-[10px] font-bold px-1.5 rounded">BARU</span>' : ''}
+                  </div>
+                  <div class="font-bold text-stone-900 text-base truncate">${em.subject}</div>
+                  <div class="text-xs text-stone-500">Hari ke-${em.day}</div>
+                </div>
+                <span class="text-stone-500 font-bold">›</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      if (appId === 'loker') renderLokerApp('jobs');
+      if (appId === 'toko') renderTokoApp('device');
+      if (appId === 'kursus') renderKursusApp();
+      if (appId === 'properti') renderPropertiApp();
+      if (appId === 'tunas') renderTunasApp();
+
+      if (appId === 'save') {
+        const exportStr = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+        scr.innerHTML = `
+          <div class="font-pixel text-xs text-stone-900">⚙️ PENGATURAN & SAVE CODE</div>
+          <div class="cozy-card p-3 space-y-2">
+            <div class="font-bold text-amber-950">Backup / Pindah Perangkat</div>
+            <div class="text-sm text-stone-700">Salin kode save ini untuk memindahkan progres game antara HP dan Laptop.</div>
+            <textarea id="saveCodeArea" readonly rows="3" class="w-full bg-amber-50 border-2 border-amber-700/40 rounded-lg p-2 text-xs text-stone-900 font-mono">${exportStr}</textarea>
+            <button onclick="copySaveCode()" class="pixel-btn w-full bg-sky-400 border-2 border-sky-900 py-2 text-sm font-bold text-sky-950">📋 Salin Kode Save</button>
+          </div>
+
+          <div class="cozy-card p-3 space-y-2">
+            <div class="font-bold text-sky-950">Muat Kode Save</div>
+            <textarea id="importCodeArea" rows="2" placeholder="Tempel kode save di sini..." class="w-full bg-white border-2 border-stone-400 rounded-lg p-2 text-xs text-stone-900 font-mono"></textarea>
+            <button onclick="importSaveCode()" class="pixel-btn w-full bg-emerald-400 border-2 border-emerald-900 py-2 text-sm font-bold text-emerald-950">📥 Muat Progres</button>
+          </div>
+
+          <button onclick="resetFullGame()" class="pixel-btn w-full bg-rose-500 border-2 border-rose-900 py-2.5 text-sm font-bold text-white">🗑️ Reset & Mulai Baru</button>
+        `;
+      }
+    }
+
+    function openChatDetail(chatId) {
+      const chat = state.chats.find(c => c.id === chatId);
+      if (!chat) return;
+      chat.unread = false;
+      updateUnreadBadge();
+      saveGame();
+
+      document.getElementById('phoneScreen').innerHTML = `
+        <div class="flex items-center justify-between border-b-2 border-stone-200 pb-2">
+          <div>
+            <div class="font-bold text-stone-900">${chat.name}</div>
+            <div class="text-xs text-green-700 font-bold">${chat.role} • Online</div>
+          </div>
+          <button onclick="openPhoneApp('whatsup')" class="pixel-btn bg-stone-200 border border-stone-500 px-2.5 py-1 rounded-lg text-sm font-bold text-stone-900">← Chat</button>
+        </div>
+        <div class="space-y-2.5 py-2">
+          ${chat.messages.map(m => `
+            <div class="bg-white border-2 border-green-600/40 rounded-2xl p-3 text-base text-stone-900 leading-snug shadow-xs">
+              ${m.text}
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function openEmailDetail(emailId) {
+      const em = state.emails.find(e => e.id === emailId);
+      if (!em) return;
+      em.unread = false;
+      updateUnreadBadge();
+      saveGame();
+
+      let offerActionsHtml = '';
+      if (em.type === 'offer' && em.meta) {
+        const app = state.jobApplications.find(a => a.id === em.meta.appId);
+        const alreadyAccepted = state.job && state.job.id === em.meta.jobId;
+        if (alreadyAccepted) {
+          offerActionsHtml = `<div class="bg-emerald-100 border-2 border-emerald-700 p-2.5 rounded-xl text-center font-bold text-emerald-950">✅ Tawaran Kerja Sudah Diterima!</div>`;
+        } else if (app && app.status === 'offered') {
+          offerActionsHtml = `
+            <div class="grid grid-cols-2 gap-2 pt-2">
+              <button onclick="acceptJobOffer('${em.meta.appId}', '${em.meta.jobId}')" class="pixel-btn bg-emerald-400 border-2 border-emerald-950 py-2.5 font-bold text-sm text-emerald-950">✅ Terima Tawaran</button>
+              <button onclick="declineJobOffer('${em.meta.appId}')" class="pixel-btn bg-rose-400 border-2 border-rose-950 py-2.5 font-bold text-sm text-rose-950">✕ Tolak</button>
+            </div>
+          `;
+        }
+      }
+
+      document.getElementById('phoneScreen').innerHTML = `
+        <div class="flex items-center justify-between border-b-2 border-stone-200 pb-2">
+          <div class="font-bold text-rose-900 text-sm">Kotak Masuk G-Mailk</div>
+          <button onclick="openPhoneApp('gmailk')" class="pixel-btn bg-stone-200 border border-stone-500 px-2.5 py-1 rounded-lg text-sm font-bold text-stone-900">← Inbox</button>
+        </div>
+        <div class="cozy-card p-3.5 space-y-2">
+          <div class="font-bold text-stone-900 text-lg leading-snug">${em.subject}</div>
+          <div class="text-xs text-stone-600 border-b border-stone-200 pb-2">Dari: <b>${em.from}</b> • Hari ke-${em.day}</div>
+          <div class="text-base text-stone-800 whitespace-pre-line leading-relaxed">${em.body}</div>
+          ${offerActionsHtml}
+        </div>
+      `;
+    }
+
+    function acceptJobOffer(appId, jobId) {
+      const job = JOBS_LIST.find(j => j.id === jobId);
+      const app = state.jobApplications.find(a => a.id === appId);
+      if (!job) return;
+      if (app) app.status = 'accepted';
+      state.job = job;
+      state.unpaidWorkDays = 0;
+      state.paydayIn = 30;
+      showToast('🎉', `Resmi bergabung di ${job.company}!`);
+      openPhoneApp('gmailk');
+      renderAll();
+    }
+
+    function declineJobOffer(appId) {
+      const app = state.jobApplications.find(a => a.id === appId);
+      if (app) app.status = 'declined';
+      showToast('📩', 'Tawaran kerja ditolak dengan sopan.');
+      openPhoneApp('gmailk');
+    }
+
+    function buyToken(price, kwhAdd) {
+      if (state.balance < price) return showToast('❌', 'Saldo JagoanBank tidak cukup!');
+      addTransaction(`Token Listrik Kos (+${kwhAdd} kWh)`, -price);
+      state.kwh += kwhAdd;
+      showToast('⚡', `Token berhasil diisi (+${kwhAdd} kWh)!`);
+      openPhoneApp('bank');
+      renderAll();
+    }
+
+    function takeEmergencyLoan(amount) {
+      if (state.loan >= 1500000) return showToast('⚠️', 'Batas pinjaman darurat tercapai!');
+      state.loan += Math.round(amount * 1.1);
+      addTransaction('Pencairan Dana Darurat', amount);
+      showToast('🆘', `Dana darurat ${formatRp(amount)} masuk ke rekening.`);
+      openPhoneApp('bank');
+      renderAll();
+    }
+
+    function repayLoan() {
+      if (state.loan <= 0) return;
+      const pay = Math.min(state.balance, state.loan);
+      if (pay <= 0) return showToast('❌', 'Saldo tidak cukup untuk cicil!');
+      state.loan -= pay;
+      addTransaction('Pelunasan Pinjaman Darurat', -pay);
+      showToast('✅', `Pinjaman dibayar ${formatRp(pay)}!`);
+      openPhoneApp('bank');
+      renderAll();
+    }
+
+    /* ============================================================================
+       LOKERHUB, SKILL INDICATOR & PORTFOLIO CURATION APP
+    ============================================================================ */
+    function renderLokerApp(subTab) {
+      const scr = document.getElementById('phoneScreen');
+      const badges = [];
+      state.completedCourses.forEach(cid => {
+        const c = COURSES.find(x => x.id === cid);
+        if (c) badges.push(c.badge);
+      });
+      if (state.hasCert) badges.push('BNSP Junior Designer');
+
+      const newPortoCount = state.portfolio.filter(p => p.isNew).length;
+
+      scr.innerHTML = `
+        <div class="font-pixel text-xs text-sky-950">💼 LOKERHUB & CV PORTOFOLIO</div>
+
+        <!-- Skill & Badge Card -->
+        <div class="cozy-card p-2.5 bg-indigo-50/70 space-y-1">
+          <div class="flex justify-between items-center text-sm font-bold">
+            <span class="text-indigo-950">🎨 Skill Desain ${state.name}: Lv.${state.skillLevel}/10</span>
+            <span class="text-stone-700">${state.skillXp}/100 XP</span>
+          </div>
+          <div class="w-full h-2.5 bg-white rounded-full overflow-hidden border border-indigo-400">
+            <div class="h-full bg-indigo-500" style="width:${state.skillXp}%"></div>
+          </div>
+          <div class="flex flex-wrap gap-1 pt-1">
+            ${badges.length > 0
+              ? badges.map(b => `<span class="bg-indigo-100 border border-indigo-600 text-indigo-950 px-1.5 py-0.5 rounded text-[11px] font-bold">🏅 ${b}</span>`).join('')
+              : `<span class="text-xs text-stone-600">Belum ada sertifikat kursus/BNSP.</span>`
+            }
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-1.5">
+          <button onclick="renderLokerApp('jobs')" class="py-1.5 rounded-xl font-bold text-xs border-2 ${subTab === 'jobs' ? 'choice-selected' : 'choice-unselected'}">📋 Lowongan</button>
+          <button onclick="renderLokerApp('status')" class="py-1.5 rounded-xl font-bold text-xs border-2 ${subTab === 'status' ? 'choice-selected' : 'choice-unselected'}">⏳ Lamaran (${state.jobApplications.length})</button>
+          <button onclick="renderLokerApp('cv')" class="py-1.5 rounded-xl font-bold text-xs border-2 ${subTab === 'cv' ? 'choice-selected' : 'choice-unselected'}">🗂️ Porto (${state.curatedPortfolio.length}/3)${newPortoCount > 0 ? ' •!' : ''}</button>
+        </div>
+
+        ${subTab === 'jobs' ? `
+          <div class="space-y-2.5">
+            ${JOBS_LIST.map(j => {
+              const isCurrent = state.job && state.job.id === j.id;
+              const existingApp = state.jobApplications.find(a => a.jobId === j.id && (a.status === 'pending' || a.status === 'ghosted'));
+              return `
+                <div class="cozy-card p-3 space-y-1.5">
+                  <div class="flex justify-between items-start gap-2">
+                    <div>
+                      <span class="bg-sky-100 border border-sky-700 text-sky-950 px-2 py-0.5 rounded text-xs font-bold">${j.portal}</span>
+                      <div class="font-bold text-stone-900 text-base mt-1 leading-tight">${j.title}</div>
+                      <div class="text-xs text-stone-600 font-bold">${j.company}</div>
+                    </div>
+                    <div class="text-right font-bold text-emerald-700 text-sm shrink-0">${formatRp(j.salary)}/bln</div>
+                  </div>
+                  <div class="text-xs text-sky-900 font-bold">🕒 ${j.scheduleLabel}</div>
+                  <div class="text-xs text-stone-700">${j.desc}</div>
+                  <div class="flex flex-wrap gap-1 text-[11px] font-bold pt-0.5">
+                    <span class="bg-amber-100 border border-amber-700 px-1.5 py-0.2 rounded text-amber-950">Skill Lv.${j.reqSkillLv}</span>
+                    <span class="bg-amber-100 border border-amber-700 px-1.5 py-0.2 rounded text-amber-950">Dress: ${j.dress.toUpperCase()}</span>
+                    ${j.reqCert ? '<span class="bg-purple-100 border border-purple-700 px-1.5 py-0.2 rounded text-purple-950">Wajib BNSP</span>' : ''}
+                    ${j.reqAdobee ? '<span class="bg-rose-100 border border-rose-700 px-1.5 py-0.2 rounded text-rose-950">Wajib Adobee Ori</span>' : ''}
+                    ${j.reqEnglish ? '<span class="bg-indigo-100 border border-indigo-700 px-1.5 py-0.2 rounded text-indigo-950">Fluent English</span>' : ''}
+                  </div>
+                  <button onclick="applyJob('${j.id}')" ${isCurrent || existingApp ? 'disabled' : ''} class="pixel-btn w-full ${isCurrent || existingApp ? 'bg-stone-300 text-stone-700' : 'bg-emerald-400 border-2 border-emerald-950 text-emerald-950'} py-1.5 text-sm font-bold mt-1">
+                    ${isCurrent ? '✅ Pekerjaan Kamu Saat Ini' : (existingApp ? '⏳ Lamaran Terkirim (Cek G-Mailk)' : '📩 Kirim Lamaran Kerja')}
+                  </button>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        ` : ''}
+
+        ${subTab === 'status' ? `
+          <div class="space-y-2">
+            <div class="text-xs text-stone-600 font-bold">Hasil seleksi dikirim ke G-Mailk dalam 1-3 hari. Sebagian HRD bisa saja tidak membalas (ghosting).</div>
+            ${state.jobApplications.length === 0 ? '<div class="cozy-card p-3 text-sm text-stone-600">Belum ada lamaran dikirim.</div>' : ''}
+            ${state.jobApplications.map(app => {
+              const job = JOBS_LIST.find(j => j.id === app.jobId);
+              const badgeMap = {
+                pending: '<span class="bg-amber-200 text-amber-950 px-2 py-0.5 rounded text-xs font-bold">⏳ Ditinjau HRD</span>',
+                ghosted: '<span class="bg-stone-300 text-stone-800 px-2 py-0.5 rounded text-xs font-bold">👻 Tidak Ada Kabar (Ghosted)</span>',
+                offered: '<span class="bg-emerald-200 text-emerald-950 px-2 py-0.5 rounded text-xs font-bold">🎉 Offering di G-Mailk!</span>',
+                accepted: '<span class="bg-emerald-500 text-white px-2 py-0.5 rounded text-xs font-bold">✅ Diterima</span>',
+                rejected: '<span class="bg-rose-200 text-rose-950 px-2 py-0.5 rounded text-xs font-bold">✕ Ditolak</span>',
+                declined: '<span class="bg-stone-200 text-stone-700 px-2 py-0.5 rounded text-xs font-bold">Ditolak Pelamar</span>'
+              };
+              return `
+                <div class="cozy-card p-3 flex justify-between items-center gap-2">
+                  <div>
+                    <div class="font-bold text-stone-900 text-sm">${job ? job.title : 'Posisi'}</div>
+                    <div class="text-xs text-stone-600">${job ? job.company : ''}</div>
+                  </div>
+                  ${badgeMap[app.status] || ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        ` : ''}
+
+        ${subTab === 'cv' ? `
+          <div class="cozy-card p-3 space-y-2">
+            <div class="font-bold text-amber-950">Kurasi 3 Karya Andalan CV ${state.name}:</div>
+            <div class="text-xs text-stone-700">Karya terbaru dari kerja, lomba (Grade A-D), & kursus otomatis masuk ke daftar ini.</div>
+            <div class="space-y-1.5 pt-1">
+              ${state.portfolio.map(p => {
+                const selected = state.curatedPortfolio.includes(p.id);
+                return `
+                  <button onclick="toggleCuratePorto('${p.id}')" class="w-full p-2.5 rounded-xl border-2 text-left flex justify-between items-center font-bold ${selected ? 'choice-selected' : 'choice-unselected'}">
+                    <div class="min-w-0 pr-2">
+                      <div class="text-sm truncate">${p.title}</div>
+                      <div class="text-[11px] text-stone-600">Grade: ${p.grade || 'B'} ${p.isNew ? '• <span class="text-rose-700 font-bold">NEW!</span>' : ''}</div>
+                    </div>
+                    <span class="text-xs shrink-0">${selected ? '✓ CV' : '+ Pilih'}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function toggleCuratePorto(pid) {
+      const work = state.portfolio.find(p => p.id === pid);
+      if (work) work.isNew = false;
+      const idx = state.curatedPortfolio.indexOf(pid);
+      if (idx >= 0) {
+        state.curatedPortfolio.splice(idx, 1);
+      } else {
+        if (state.curatedPortfolio.length >= 3) return showToast('⚠️', 'Maksimal 3 karya di halaman depan CV!');
+        state.curatedPortfolio.push(pid);
+      }
+      renderLokerApp('cv');
+      saveGame();
+    }
+
+    function applyJob(jobId) {
+      const job = JOBS_LIST.find(j => j.id === jobId);
+      const dev = DEVICES.find(d => d.id === state.device) || DEVICES[0];
+      const totalFormal = state.wardrobe.formalClean + state.wardrobe.formalDirty;
+
+      if (dev.tier < job.reqDevice) return showToast('💻', `Laptop/PC belum memenuhi syarat (Butuh Lv.${job.reqDevice})!`);
+      if (state.skillLevel < job.reqSkillLv) return showToast('🎨', `Level Skill Desain minimal Lv.${job.reqSkillLv}!`);
+      if (job.reqCert && !state.hasCert) return showToast('📜', 'Wajib lulus Sertifikasi BNSP di SkillAkademi!');
+      if (job.reqCourse && !state.completedCourses.includes(job.reqCourse)) return showToast('🎓', `Wajib lulus kursus ${job.reqCourse.toUpperCase()} dulu!`);
+      if (job.reqEnglish && !state.completedCourses.includes('english')) return showToast('🌐', 'Wajib lulus kursus Bahasa Inggris dulu!');
+      if (job.reqAdobee && !state.subs.includes('adobee')) return showToast('🅰️', 'Perusahaan internasional ini mewajibkan Adobee Ori!');
+      if (job.dress === 'formal' && totalFormal < 3) return showToast('👔', 'Kantor formal mewajibkan punya minimal 3 stel baju formal di lemari!');
+
+      const waitDays = Math.floor(Math.random() * 3) + 1; // 1 to 3 days processing
+      state.jobApplications.unshift({
+        id: 'app_' + Date.now(),
+        jobId: job.id,
+        status: 'pending',
+        resolveDay: state.day + waitDays
+      });
+
+      pushFormalEmail(
+        `Sistem Rekrutmen ${job.company}`,
+        `Konfirmasi Lamaran: ${job.title}`,
+        `Halo ${state.name},\n\nLamaranmu untuk posisi ${job.title} di ${job.company} telah kami terima. Tim HRD akan meninjau CV & portofoliomu dalam beberapa hari ke depan.\n\nSalam,\n${job.company}`
+      );
+      showToast('📩', `Lamaran dikirim! Cek balasan di G-Mailk dalam 1-3 hari.`);
+      renderLokerApp('jobs');
+      renderAll();
+    }
+
+    /* ============================================================================
+       TUKUPEDIA & SUBSCRIPTIONS APP
+    ============================================================================ */
+    function renderTokoApp(cat) {
+      const scr = document.getElementById('phoneScreen');
+      const tabs = [
+        { id: 'device', label: '💻 Laptop/PC' },
+        { id: 'peri', label: '🖱️ Aksesoris' },
+        { id: 'furni', label: '🪑 Kos & Masak' },
+        { id: 'outfit', label: '👕 Baju (5/5)' },
+        { id: 'subs', label: '💳 Langganan' }
+      ];
+
+      let contentHtml = '';
+      if (cat === 'device') {
+        contentHtml = DEVICES.map(d => {
+          const owned = state.device === d.id;
+          return `
+            <div class="cozy-card p-3 space-y-1.5">
+              <div class="flex justify-between items-start gap-2">
+                <div class="font-bold text-stone-900">${d.name} <span class="text-xs text-amber-800">(Lv.${d.tier})</span></div>
+                <div class="font-bold text-emerald-700 text-sm shrink-0">${d.price === 0 ? 'Bawaan' : formatRp(d.price)}</div>
+              </div>
+              <div class="text-xs text-stone-700">${d.desc}</div>
+              <button onclick="buyDevice('${d.id}')" ${owned || d.price === 0 ? 'disabled' : ''} class="pixel-btn w-full ${owned ? 'bg-stone-300 text-stone-700' : 'bg-amber-400 border-2 border-amber-900 text-amber-950'} py-1.5 text-sm font-bold">
+                ${owned ? '✓ Terpasang di Meja' : '🛒 Beli & Pasang'}
+              </button>
+            </div>
+          `;
+        }).join('');
+      } else if (cat === 'peri') {
+        contentHtml = PERIPHERALS.map(p => {
+          const owned = state.peripherals.includes(p.id);
+          return `
+            <div class="cozy-card p-3 space-y-1.5">
+              <div class="flex justify-between items-start">
+                <div class="font-bold text-stone-900">${p.name}</div>
+                <div class="font-bold text-emerald-700 text-sm">${formatRp(p.price)}</div>
+              </div>
+              <div class="text-xs text-stone-700">${p.desc}</div>
+              <button onclick="buyPeripheral('${p.id}')" ${owned ? 'disabled' : ''} class="pixel-btn w-full ${owned ? 'bg-stone-300 text-stone-700' : 'bg-amber-400 border-2 border-amber-900 text-amber-950'} py-1.5 text-sm font-bold">
+                ${owned ? '✓ Sudah Dimiliki' : '🛒 Beli Sekarang'}
+              </button>
+            </div>
+          `;
+        }).join('');
+      } else if (cat === 'furni') {
+        contentHtml = FURNITURE_COOK.map(f => {
+          let owned = false;
+          if (f.type === 'desk' && state.desk === f.id) owned = true;
+          if (f.type === 'chair' && state.chair === f.id) owned = true;
+          if (f.type === 'bed' && state.bedLevel >= f.level) owned = true;
+          if (f.type === 'cool' && state.coolLevel >= f.level) owned = true;
+          if (f.type === 'cook' && state.cookingGear.includes(f.id)) owned = true;
+          return `
+            <div class="cozy-card p-3 space-y-1.5">
+              <div class="flex justify-between items-start">
+                <div class="font-bold text-stone-900">${f.name}</div>
+                <div class="font-bold text-emerald-700 text-sm">${formatRp(f.price)}</div>
+              </div>
+              <div class="text-xs text-stone-700">${f.desc}</div>
+              <button onclick="buyFurniture('${f.id}')" ${owned ? 'disabled' : ''} class="pixel-btn w-full ${owned ? 'bg-stone-300 text-stone-700' : 'bg-amber-400 border-2 border-amber-900 text-amber-950'} py-1.5 text-sm font-bold">
+                ${owned ? '✓ Terpasang di Kamar' : '🛒 Beli & Taruh di Kos'}
+              </button>
+            </div>
+          `;
+        }).join('');
+      } else if (cat === 'outfit') {
+        const isCewek = state.gender === 'cewek';
+        const w = state.wardrobe;
+        const totalFormal = w.formalClean + w.formalDirty;
+        const totalAgency = w.agencyClean + w.agencyDirty;
+        const totalCasual = w.casualClean + w.casualDirty;
+        const MAX_OUTFIT = 5;
+
+        const outfits = [
+          { key: 'formal', stock: totalFormal, max: MAX_OUTFIT, name: isCewek ? '1 Stel Blouse & Celana/Rok Formal' : '1 Stel Kemeja & Celana Bahan Formal', price: 145000, desc: 'Wajib punya min. 3 stel untuk kerja kantor korporat.' },
+          { key: 'agency', stock: totalAgency, max: MAX_OUTFIT, name: isCewek ? 'Cardigan / Oversized Blazer Agensi' : 'Jaket Coach / Hoodie Kreatif Agensi', price: 175000, desc: 'Kece buat ngantor di agensi & startup.' },
+          { key: 'casual', stock: totalCasual, max: MAX_OUTFIT, name: isCewek ? 'Daster / Kaos Santai Kos' : 'Kaos Oblong & Celana Pendek Kos', price: 65000, desc: 'Cadangan baju bersih di kos.' },
+          { key: 'raincoat', stock: w.hasRaincoat ? 1 : 0, max: 1, name: 'Jas Hujan Setelan Tebal', price: 85000, desc: 'Anti masuk angin saat kehujanan naik motor.' }
+        ];
+        contentHtml = outfits.map(o => {
+          const isFull = o.stock >= o.max;
+          return `
+            <div class="cozy-card p-3 space-y-1.5">
+              <div class="flex justify-between items-start gap-2">
+                <div class="font-bold text-stone-900">${o.name}</div>
+                <div class="font-bold text-emerald-700 text-sm shrink-0">${formatRp(o.price)}</div>
+              </div>
+              <div class="text-xs text-stone-700">${o.desc} • <b class="text-amber-900">Stok Lemari: ${o.stock}/${o.max}</b></div>
+              <button onclick="buyOutfit('${o.key}', ${o.price}, '${o.name}')" ${isFull ? 'disabled' : ''} class="pixel-btn w-full ${isFull ? 'bg-stone-300 text-stone-700' : 'bg-amber-400 border-2 border-amber-900 text-amber-950'} py-1.5 text-sm font-bold">
+                ${isFull ? `✓ Stok Lemari Penuh (${o.stock}/${o.max})` : '🛒 Beli 1 Stel ke Lemari'}
+              </button>
+            </div>
+          `;
+        }).join('');
+      } else if (cat === 'subs') {
+        contentHtml = SUBSCRIPTIONS.map(s => {
+          const active = state.subs.includes(s.id);
+          return `
+            <div class="cozy-card p-3 space-y-1.5">
+              <div class="flex justify-between items-start">
+                <div class="font-bold text-stone-900">${s.name}</div>
+                <div class="font-bold text-sky-800 text-sm">${formatRp(s.price)}/bln</div>
+              </div>
+              <div class="text-xs text-stone-700">${s.desc}</div>
+              <button onclick="toggleSub('${s.id}')" class="pixel-btn w-full ${active ? 'bg-rose-500 border-2 border-rose-900 text-white' : 'bg-emerald-400 border-2 border-emerald-950 text-emerald-950'} py-1.5 text-sm font-bold">
+                ${active ? '✕ Berhenti Langganan' : '✓ Aktifkan Langganan'}
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      scr.innerHTML = `
+        <div class="font-pixel text-xs text-amber-950">🛒 TUKUPEDIA & SUBS</div>
+        <div class="flex gap-1.5 overflow-x-auto pb-1">
+          ${tabs.map(t => `
+            <button onclick="renderTokoApp('${t.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold shrink-0 border-2 ${cat === t.id ? 'choice-selected' : 'choice-unselected'}">${t.label}</button>
+          `).join('')}
+        </div>
+        <div class="space-y-2.5">${contentHtml}</div>
+      `;
+    }
+
+    function buyDevice(id) {
+      runDebouncedPurchase(() => {
+        const dev = DEVICES.find(d => d.id === id);
+        if (state.device === dev.id) return;
+        if (dev.id === 'rakitpc' && state.desk !== 'mejaluas' && state.housing !== 'apartemen' && state.housing !== 'rumah') {
+          return showToast('🪑', 'Beli Meja Kerja Minimalis Luas dulu untuk menaruh Rakit PC!');
+        }
+        if (state.balance < dev.price) return showToast('❌', 'Saldo JagoanBank tidak cukup!');
+        addTransaction(`Beli Device: ${dev.name}`, -dev.price);
+        state.device = dev.id;
+        if (dev.id === 'rakitpc') unlockTrophy('pc_sultan', 'Rakit PC Sultan RTX');
+        showToast('💻', `Berhasil beli ${dev.name}!`);
+        renderTokoApp('device');
+        renderAll();
+      });
+    }
+
+    function buyPeripheral(id) {
+      runDebouncedPurchase(() => {
+        if (state.peripherals.includes(id)) return;
+        const p = PERIPHERALS.find(x => x.id === id);
+        if (id === 'monitor' && state.desk !== 'mejaluas' && state.housing !== 'apartemen' && state.housing !== 'rumah') {
+          return showToast('🪑', 'Butuh Meja Kerja Minimalis Luas untuk Dual Monitor!');
+        }
+        if (state.balance < p.price) return showToast('❌', 'Saldo JagoanBank tidak cukup!');
+        addTransaction(`Beli Aksesoris: ${p.name}`, -p.price);
+        state.peripherals.push(id);
+        showToast('🖱️', `Berhasil beli ${p.name}!`);
+        renderTokoApp('peri');
+        renderAll();
+      });
+    }
+
+    function buyFurniture(id) {
+      runDebouncedPurchase(() => {
+        const f = FURNITURE_COOK.find(x => x.id === id);
+        if (state.balance < f.price) return showToast('❌', 'Saldo JagoanBank tidak cukup!');
+        addTransaction(`Beli Perlengkapan: ${f.name}`, -f.price);
+        if (f.type === 'desk') state.desk = f.id;
+        if (f.type === 'chair') state.chair = f.id;
+        if (f.type === 'bed') state.bedLevel = f.level;
+        if (f.type === 'cool') state.coolLevel = f.level;
+        if (f.type === 'cook' && !state.cookingGear.includes(f.id)) state.cookingGear.push(f.id);
+        showToast('🛋️', `${f.name} langsung terpasang di kamarmu!`);
+        renderTokoApp('furni');
+        renderAll();
+      });
+    }
+
+    function buyOutfit(key, price, label) {
+      runDebouncedPurchase(() => {
+        const w = state.wardrobe;
+        const MAX_OUTFIT = 5;
+        if (key === 'formal' && (w.formalClean + w.formalDirty) >= MAX_OUTFIT) {
+          return showToast('👕', 'Stok baju formal di lemari sudah penuh (5/5)!');
+        }
+        if (key === 'agency' && (w.agencyClean + w.agencyDirty) >= MAX_OUTFIT) {
+          return showToast('🧥', 'Stok outfit agensi di lemari sudah penuh (5/5)!');
+        }
+        if (key === 'casual' && (w.casualClean + w.casualDirty) >= MAX_OUTFIT) {
+          return showToast('👕', 'Stok baju santai di lemari sudah penuh (5/5)!');
+        }
+        if (key === 'raincoat' && w.hasRaincoat) return;
+
+        if (state.balance < price) return showToast('❌', 'Saldo JagoanBank tidak cukup!');
+        addTransaction(`Beli Outfit: ${label}`, -price);
+        let newStockText = '';
+        if (key === 'formal') {
+          w.formalClean += 1;
+          newStockText = ` (${w.formalClean + w.formalDirty}/${MAX_OUTFIT})`;
+        }
+        if (key === 'agency') {
+          w.agencyClean += 1;
+          newStockText = ` (${w.agencyClean + w.agencyDirty}/${MAX_OUTFIT})`;
+        }
+        if (key === 'casual') {
+          w.casualClean += 1;
+          newStockText = ` (${w.casualClean + w.casualDirty}/${MAX_OUTFIT})`;
+        }
+        if (key === 'raincoat') w.hasRaincoat = true;
+        showToast('✅', `Terbeli: ${label}${newStockText}!`);
+        renderTokoApp('outfit');
+        renderAll();
+      });
+    }
+
+    function toggleSub(subId) {
+      runDebouncedPurchase(() => {
+        const sub = SUBSCRIPTIONS.find(s => s.id === subId);
+        const idx = state.subs.indexOf(subId);
+        if (idx >= 0) {
+          state.subs.splice(idx, 1);
+          showToast('💳', `Langganan ${sub.name} dihentikan.`);
+        } else {
+          if (state.balance < sub.price) return showToast('❌', 'Saldo JagoanBank tidak cukup!');
+          addTransaction(`Aktivasi Subs: ${sub.name}`, -sub.price);
+          state.subs.push(subId);
+          showToast('✅', `${sub.name} aktif!`);
+        }
+        renderTokoApp('subs');
+        renderAll();
+      });
+    }
+
+    /* ============================================================================
+       SKILLAKADEMI (MULTI-SESSION COURSES + ENGLISH + BNSP)
+    ============================================================================ */
+    function renderKursusApp() {
+      const scr = document.getElementById('phoneScreen');
+      scr.innerHTML = `
+        <div class="font-pixel text-xs text-indigo-950">🎓 SKILLAKADEMI & BNSP</div>
+        <div class="text-xs text-stone-700 font-bold">Selesaikan semua sesi kelas untuk dapat Sertifikat, Skill XP, & Karya Portofolio!</div>
+
+        <div class="space-y-2.5">
+          ${COURSES.map(c => {
+            const done = state.completedCourses.includes(c.id);
+            const prog = state.courseProgress[c.id] || 0;
+            const started = prog > 0;
+            return `
+              <div class="cozy-card p-3 space-y-1.5">
+                <div class="flex justify-between items-start gap-2">
+                  <div class="font-bold text-stone-900 text-base leading-tight">${c.name}</div>
+                  <div class="font-bold text-emerald-700 text-sm shrink-0">${started || done ? `Sesi ${prog}/${c.sessions}` : formatRp(c.price)}</div>
+                </div>
+                <div class="text-xs text-stone-700">Membuka: <b>${c.unlocks}</b></div>
+                <button onclick="attendCourse('${c.id}')" ${done ? 'disabled' : ''} class="pixel-btn w-full ${done ? 'bg-stone-300 text-stone-700' : 'bg-indigo-400 border-2 border-indigo-950 text-indigo-950'} py-1.5 text-sm font-bold">
+                  ${done ? '🎓 Lulus & Sertifikat Terbit' : (started ? `📖 Lanjut Sesi ${prog + 1}/${c.sessions} (1 Slot)` : `📝 Daftar & Ikut Sesi 1/${c.sessions}`)}
+                </button>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <div class="cozy-card p-3 space-y-1.5 bg-amber-50">
+          <div class="flex justify-between items-center">
+            <div class="font-bold text-amber-950">📜 Ujian Sertifikasi Kompetensi BNSP</div>
+            <div class="font-bold text-emerald-700 text-sm">Rp 400.000</div>
+          </div>
+          <div class="text-xs text-stone-700">Syarat wajib untuk lowongan desainer di perusahaan korporat & BUMN.</div>
+          <button onclick="takeCertExam()" ${state.hasCert ? 'disabled' : ''} class="pixel-btn w-full ${state.hasCert ? 'bg-stone-300 text-stone-700' : 'bg-amber-400 border-2 border-amber-900 text-amber-950'} py-1.5 text-sm font-bold">
+            ${state.hasCert ? '✅ Tersertifikasi BNSP' : '📝 Ikut Ujian Sertifikasi (1 Slot)'}
+          </button>
+        </div>
+      `;
+    }
+
+    function attendCourse(cid) {
+      const c = COURSES.find(x => x.id === cid);
+      const dev = DEVICES.find(d => d.id === state.device) || DEVICES[0];
+      const prog = state.courseProgress[cid] || 0;
+
+      if (state.slotsLeft < 1) return showToast('⏳', 'Slot waktu hari ini habis!');
+      if (state.energy < 18) return showToast('⚡', 'Energi kurang untuk belajar!');
+      if (dev.tier < c.reqDevice) return showToast('💻', `Laptop/PC kurang kuat (Butuh Lv.${c.reqDevice})!`);
+      if (c.reqSub && !state.subs.includes(c.reqSub)) return showToast('💳', `Wajib langganan ${c.reqSub.toUpperCase()} di TukuPedia dulu!`);
+      if (c.reqPeri && !state.peripherals.includes(c.reqPeri)) return showToast('🖊️', 'Wajib beli Pen Tablet di TukuPedia dulu!');
+
+      if (prog === 0) {
+        if (state.balance < c.price) return showToast('❌', 'Saldo JagoanBank tidak cukup untuk biaya kursus!');
+        addTransaction(`Daftar Kursus: ${c.name}`, -c.price);
+      }
+
+      const step = state.subs.includes('metube') ? 2 : 1;
+      const nextProg = Math.min(c.sessions, prog + step);
+      state.courseProgress[cid] = nextProg;
+      state.slotsLeft -= 1;
+      state.energy -= 18;
+      state.stress += 5;
+      gainSkillXp(25);
+
+      if (nextProg >= c.sessions) {
+        state.completedCourses.push(cid);
+        addPortfolioWork(c.portoTitle, c.portoTag, 'A');
+        showToast('🎓', `Selamat ${state.name}! Lulus ${c.name} + Karya masuk Portofolio!`);
+      } else {
+        showToast('📖', `Sesi kelas selesai (${nextProg}/${c.sessions})! +25 Skill XP`);
+      }
+      renderKursusApp();
+      renderAll();
+    }
+
+    function takeCertExam() {
+      if (state.slotsLeft < 1) return showToast('⏳', 'Slot waktu habis!');
+      if (state.balance < 400000) return showToast('❌', 'Saldo kurang dari Rp 400.000!');
+      addTransaction('Biaya Ujian Sertifikasi BNSP', -400000);
+      closePhone();
+      launchDesignMiniGame('UJIAN SERTIFIKASI BNSP', 4, ({ correct, wrong, total }) => {
+        state.slotsLeft -= 1;
+        state.energy -= 20;
+        state.stress += wrong * 4;
+        if ((correct / total) >= 0.75) {
+          state.hasCert = true;
+          gainSkillXp(45);
+          unlockTrophy('bnsp_cert', 'Desainer Tersertifikasi BNSP');
+          setSpeech('📜', 'LULUS SERTIFIKASI BNSP!', `Selamat ${state.name}, kamu resmi menyandang gelar Junior Graphic Designer tersertifikasi!`);
+        } else {
+          setSpeech('😥', 'BELUM LULUS UJIAN', 'Skor ujian sertifikasi kurang dari 3 benar. Coba pelajari dasar desain lagi.');
+        }
+        renderAll();
+      });
+    }
+
+    /* ============================================================================
+       PROPERTI & DEALER MOTOR
+    ============================================================================ */
+    function renderPropertiApp() {
+      const scr = document.getElementById('phoneScreen');
+      scr.innerHTML = `
+        <div class="font-pixel text-xs text-purple-950">🏠 HUNIAN & DEALER MOTOR</div>
+
+        <div class="space-y-2">
+          <div class="font-bold text-amber-950">Pindah Kos / Apartemen / Beli Rumah:</div>
+          ${Object.values(HOUSING_CATALOG).map(h => {
+            const current = state.housing === h.id;
+            const costLabel = h.isOwned ? formatRp(h.price) : `${formatRp(h.rent)}/bln`;
+            return `
+              <div class="cozy-card p-3 space-y-1">
+                <div class="flex justify-between items-start">
+                  <div class="font-bold text-stone-900">${h.name}</div>
+                  <div class="font-bold text-emerald-700 text-sm">${costLabel}</div>
+                </div>
+                <div class="text-xs text-stone-700">${h.desc}</div>
+                <button onclick="moveHousing('${h.id}')" ${current ? 'disabled' : ''} class="pixel-btn w-full ${current ? 'bg-stone-300 text-stone-700' : 'bg-purple-300 border-2 border-purple-950 text-purple-950'} py-1.5 text-sm font-bold">
+                  ${current ? '✓ Hunian Saat Ini' : (h.isOwned ? '🏡 Beli Rumah Pribadi' : '🚚 Pindah ke Sini')}
+                </button>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <div class="space-y-2 pt-2">
+          <div class="font-bold text-amber-950">Dealer Motor (Second & Baru):</div>
+          ${VEHICLES.map(v => {
+            const current = state.vehicle === v.id;
+            return `
+              <div class="cozy-card p-3 space-y-1">
+                <div class="flex justify-between items-start">
+                  <div class="font-bold text-stone-900">${v.name}</div>
+                  <div class="font-bold text-emerald-700 text-sm">${v.price === 0 ? 'Umum' : formatRp(v.price)}</div>
+                </div>
+                <div class="text-xs text-stone-700">${v.desc}</div>
+                <button onclick="buyVehicle('${v.id}')" ${current || v.price === 0 ? 'disabled' : ''} class="pixel-btn w-full ${current ? 'bg-stone-300 text-stone-700' : 'bg-amber-400 border-2 border-amber-900 text-amber-950'} py-1.5 text-sm font-bold">
+                  ${current ? '✓ Kendaraan Aktif' : '🏍️ Beli Motor Ini'}
+                </button>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function moveHousing(hid) {
+      runDebouncedPurchase(() => {
+        const h = HOUSING_CATALOG[hid];
+        const cost = h.isOwned ? h.price : h.rent;
+        if (state.balance < cost) return showToast('❌', 'Saldo JagoanBank tidak cukup!');
+        addTransaction(h.isOwned ? `Beli ${h.name}` : `Pindah ke ${h.name}`, -cost);
+        state.housing = hid;
+        state.rentDueIn = 30;
+        if (h.acIncluded && state.coolLevel < 2) state.coolLevel = 2;
+        if (h.isOwned) unlockTrophy('home_owner', 'Punya Rumah Studio Sendiri');
+        showToast('🏠', `Selamat menempati ${h.name}!`);
+        renderPropertiApp();
+        renderAll();
+      });
+    }
+
+    function buyVehicle(vid) {
+      runDebouncedPurchase(() => {
+        const v = VEHICLES.find(x => x.id === vid);
+        if (state.balance < v.price) return showToast('❌', 'Saldo JagoanBank tidak cukup!');
+        addTransaction(`Beli Kendaraan: ${v.name}`, -v.price);
+        state.vehicle = vid;
+        showToast('🏍️', `${v.name} siap dipakai ngantor & parkir di luar kos!`);
+        renderPropertiApp();
+        renderAll();
+      });
+    }
+
+    /* ============================================================================
+       TUNAS INVESTMENT APP (DELAYED REDEMPTION)
+    ============================================================================ */
+    function renderTunasApp() {
+      const scr = document.getElementById('phoneScreen');
+      scr.innerHTML = `
+        <div class="font-pixel text-xs text-teal-950">🌱 TUNAS INVESTASI</div>
+        <div class="text-xs text-stone-700 font-bold">Pencairan dana butuh waktu proses 1-2 hari kerja ke rekening JagoanBank.</div>
+
+        <div class="cozy-card p-3 space-y-2">
+          <div class="flex justify-between">
+            <span class="font-bold text-emerald-800">Reksadana Pasar Uang (Stabil)</span>
+            <span class="font-bold text-stone-900">${formatRp(state.tunas.pasarUang)}</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="investTunas('pasarUang', 200000)" class="pixel-btn bg-emerald-400 border-2 border-emerald-900 py-1.5 text-sm font-bold text-emerald-950">+ Beli Rp 200rb</button>
+            <button onclick="redeemTunas('pasarUang', 1)" ${state.tunas.pasarUang <= 0 ? 'disabled' : ''} class="pixel-btn bg-amber-300 border-2 border-amber-800 py-1.5 text-sm font-bold text-amber-950">Cairkan (1 Hari)</button>
+          </div>
+        </div>
+
+        <div class="cozy-card p-3 space-y-2">
+          <div class="flex justify-between">
+            <span class="font-bold text-sky-800">Reksadana Saham & Emas</span>
+            <span class="font-bold text-stone-900">${formatRp(state.tunas.saham)}</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="investTunas('saham', 500000)" class="pixel-btn bg-sky-400 border-2 border-sky-900 py-1.5 text-sm font-bold text-sky-950">+ Beli Rp 500rb</button>
+            <button onclick="redeemTunas('saham', 2)" ${state.tunas.saham <= 0 ? 'disabled' : ''} class="pixel-btn bg-amber-300 border-2 border-amber-800 py-1.5 text-sm font-bold text-amber-950">Cairkan (2 Hari)</button>
+          </div>
+        </div>
+
+        ${state.tunas.pendingWithdrawals.length > 0 ? `
+          <div class="cozy-card p-3 space-y-1">
+            <div class="font-bold text-amber-950">⏳ Antrean Pencairan:</div>
+            ${state.tunas.pendingWithdrawals.map(w => `
+              <div class="text-sm text-stone-700">• ${formatRp(w.amount)} (Cair ${w.daysLeft} hari lagi)</div>
+            `).join('')}
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function investTunas(type, amt) {
+      runDebouncedPurchase(() => {
+        if (state.balance < amt) return showToast('❌', 'Saldo JagoanBank tidak cukup!');
+        addTransaction(`Investasi Tunas (${type})`, -amt);
+        state.tunas[type] += amt;
+        showToast('🌱', `Investasi ${formatRp(amt)} berhasil!`);
+        renderTunasApp();
+        renderAll();
+      });
+    }
+
+    function redeemTunas(type, days) {
+      const amt = state.tunas[type];
+      if (amt <= 0) return;
+      state.tunas[type] = 0;
+      state.tunas.pendingWithdrawals.push({ amount: amt, daysLeft: days });
+      showToast('⏳', `Pencairan ${formatRp(amt)} diproses (${days} hari).`);
+      renderTunasApp();
+      renderAll();
+    }
+
+    function copySaveCode() {
+      const area = document.getElementById('saveCodeArea');
+      area.select();
+      document.execCommand('copy');
+      showToast('📋', 'Kode Save berhasil disalin!');
+    }
+
+    function importSaveCode() {
+      try {
+        const raw = document.getElementById('importCodeArea').value.trim();
+        const json = decodeURIComponent(escape(atob(raw)));
+        const parsed = JSON.parse(json);
+        if (parsed && parsed.started) {
+          state = parsed;
+          saveGame();
+          closePhone();
+          renderAll();
+          showToast('✅', 'Progres berhasil dimuat!');
+        }
+      } catch (e) {
+        showToast('❌', 'Kode Save tidak valid!');
+      }
+    }
+
+    function resetFullGame() {
+      localStorage.removeItem(SAVE_KEY);
+      location.reload();
+    }
+
+    /* ============================================================================
+       EASY & INTUITIVE 3-4 QUESTION MINI-GAME (STRESS-ONLY PENALTY ON WRONG)
+    ============================================================================ */
+    const STATIC_DESIGN_QUESTIONS = [
+      { q: 'Shortcut paling sering dipakai untuk membatalkan langkah (Undo) adalah...', opts: ['Ctrl + Z', 'Ctrl + P', 'Ctrl + W'], ans: 0 },
+      { q: 'Mode warna yang tepat untuk kebutuhan cetak brosur & spanduk adalah...', opts: ['CMYK', 'RGB', 'Grayscale'], ans: 0 },
+      { q: 'Mode warna yang digunakan untuk desain tampilan layar HP dan website adalah...', opts: ['RGB', 'CMYK', 'Pantone Ink'], ans: 0 },
+      { q: 'Format gambar yang mendukung latar belakang transparan adalah...', opts: ['PNG', 'JPG', 'BMP'], ans: 0 },
+      { q: 'Format file vektor yang tidak pecah saat diperbesar ukuran baliho adalah...', opts: ['SVG / AI', 'JPEG Kecil', 'GIF'], ans: 0 },
+      { q: 'Agar teks judul mudah dibaca di atas foto yang ramai, sebaiknya...', opts: ['Beri latar gelap/overlay kontras', 'Pakai warna teks mirip foto', 'Perkecil ukuran huruf judul'], ans: 0 },
+      { q: 'Shortcut untuk melakukan Free Transform (ubah ukuran/rotasi objek) di Potoshop adalah...', opts: ['Ctrl + T', 'Ctrl + B', 'Ctrl + U'], ans: 0 },
+      { q: 'Ruang kosong di sekitar elemen desain agar layout terlihat rapi dan lega disebut...', opts: ['Whitespace', 'Drop Shadow', 'Watermark'], ans: 0 }
+    ];
+
+    let mgSession = null;
+    let mgAnswering = false;
+
+    function generateDistinctColorQuestion(usedHues) {
+      let baseHue = Math.floor(Math.random() * 360);
+      let tries = 0;
+      while (usedHues.some(h => Math.abs(h - baseHue) < 55) && tries < 25) {
+        baseHue = (baseHue + 73) % 360;
+        tries++;
+      }
+      usedHues.push(baseHue);
+
+      const compHue = (baseHue + 180) % 360;
+      const wrongHue1 = (baseHue + 55) % 360;
+      const wrongHue2 = (baseHue + 305) % 360;
+
+      const baseHex = `hsl(${baseHue}, 82%, 48%)`;
+      const compHex = `hsl(${compHue}, 82%, 48%)`;
+      const w1Hex = `hsl(${wrongHue1}, 75%, 52%)`;
+      const w2Hex = `hsl(${wrongHue2}, 75%, 52%)`;
+
+      return {
+        visualHtml: `
+          <div class="flex items-center justify-center gap-4">
+            <div class="w-16 h-16 rounded-xl border-2 border-stone-800 shadow" style="background:${baseHex}"></div>
+            <span class="text-2xl font-bold">+</span>
+            <div class="w-16 h-16 rounded-xl border-2 border-dashed border-stone-500 flex items-center justify-center text-2xl font-bold">?</div>
+          </div>
+          <div class="text-xs text-stone-600 font-bold mt-2">Cari warna kontras komplementer (berseberangan roda warna)</div>
+        `,
+        q: 'Pilih warna yang paling kontras untuk dipasangkan dengan kotak warna di atas!',
+        colorSwatches: [compHex, w1Hex, w2Hex],
+        opts: ['Warna Kontras Komplementer', 'Warna Mirip / Analog', 'Warna Senada Dekat'],
+        ans: 0
+      };
+    }
+
+    function launchDesignMiniGame(title, totalQ, onFinish) {
+      const usedHues = [];
+      const shuffledStatic = [...STATIC_DESIGN_QUESTIONS].sort(() => Math.random() - 0.5);
+      const questions = [];
+
+      for (let i = 0; i < totalQ; i++) {
+        if (i % 2 === 0) {
+          questions.push(generateDistinctColorQuestion(usedHues));
+        } else {
+          const item = shuffledStatic.pop();
+          questions.push({
+            visualHtml: `<div class="text-4xl">🎨</div>`,
+            q: item.q,
+            opts: item.opts,
+            ans: item.ans
+          });
+        }
+      }
+
+      mgSession = { title, questions, index: 0, correct: 0, wrong: 0, onFinish };
+      mgAnswering = false;
+      document.getElementById('miniGameModal').classList.remove('hidden');
+      renderMiniGameQuestion();
+    }
+
+    function renderMiniGameQuestion() {
+      const qObj = mgSession.questions[mgSession.index];
+      const fb = document.getElementById('mgFeedback');
+      fb.classList.add('hidden');
+      document.getElementById('mgTitle').textContent = mgSession.title;
+      document.getElementById('mgProgress').textContent = `Soal ${mgSession.index + 1}/${mgSession.questions.length}`;
+      document.getElementById('mgVisualBox').innerHTML = qObj.visualHtml;
+      document.getElementById('mgQuestion').textContent = qObj.q;
+
+      const indexedOpts = qObj.opts.map((text, idx) => ({
+        text,
+        isCorrect: idx === qObj.ans,
+        swatch: qObj.colorSwatches ? qObj.colorSwatches[idx] : null
+      })).sort(() => Math.random() - 0.5);
+
+      document.getElementById('mgOptions').innerHTML = indexedOpts.map(o => `
+        <button onclick="answerMiniGame(${o.isCorrect}, this)" class="pixel-btn w-full bg-white hover:bg-amber-100 border-2 border-amber-800 p-3 text-left flex items-center gap-3">
+          ${o.swatch ? `<span class="w-8 h-8 rounded-lg border-2 border-stone-800 shrink-0" style="background:${o.swatch}"></span>` : ''}
+          <span class="text-lg font-bold text-stone-900">${o.text}</span>
+        </button>
+      `).join('');
+    }
+
+    function answerMiniGame(isCorrect, btnEl) {
+      if (mgAnswering) return;
+      mgAnswering = true;
+
+      const fb = document.getElementById('mgFeedback');
+      fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'border-emerald-600', 'bg-rose-100', 'text-rose-900', 'border-rose-600');
+
+      if (isCorrect) {
+        mgSession.correct += 1;
+        if (btnEl) btnEl.classList.add('bg-emerald-200', 'border-emerald-700');
+        fb.classList.add('bg-emerald-100', 'text-emerald-900', 'border-2', 'border-emerald-600');
+        fb.textContent = '✅ Tepat sekali!';
+      } else {
+        mgSession.wrong += 1;
+        if (btnEl) btnEl.classList.add('bg-rose-200', 'border-rose-700', 'shake-wrong');
+        fb.classList.add('bg-rose-100', 'text-rose-900', 'border-2', 'border-rose-600');
+        fb.textContent = '❌ Kurang tepat! (+4% Stres)';
+      }
+
+      setTimeout(() => {
+        mgAnswering = false;
+        mgSession.index += 1;
+        if (mgSession.index >= mgSession.questions.length) {
+          const result = {
+            correct: mgSession.correct,
+            wrong: mgSession.wrong,
+            total: mgSession.questions.length
+          };
+          const cb = mgSession.onFinish;
+          document.getElementById('miniGameModal').classList.add('hidden');
+          mgSession = null;
+          cb(result);
+        } else {
+          renderMiniGameQuestion();
+        }
+      }, 650);
+    }
+
+    /* ============================================================================
+       BOOT ON WINDOW LOAD
+    ============================================================================ */
+    window.onload = function () {
+      renderSetupHairOptions();
+      if (loadGame()) {
+        document.getElementById('setupModal').classList.add('hidden');
+        generateCompetitions();
+        renderAll();
+      }
+      window.addEventListener('resize', renderRoomCanvas);
+    };
+  </script>
+</body>
+</html>
+```
