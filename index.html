@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Desain Survival: Anak Rantau 16-Bit</title>
+  <title>DESAIN SURVIVAL: ANAK RANTAU 16-BIT</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,9 +20,8 @@
     }
     body {
       font-family: var(--font-body);
-      /* Warm, bright, cozy Stardew-inspired daylight palette */
       background: linear-gradient(180deg, #dff3e4 0%, #f5ebd6 100%);
-      color: #2b1d12;
+      color: #2b2118;
       font-size: 20px;
       line-height: 1.35;
       overflow-x: hidden;
@@ -35,45 +34,55 @@
     .font-body {
       font-family: var(--font-body);
     }
-    /* Cozy wooden & parchment 16-bit panels */
     .cozy-panel {
       background: #fffbeb;
-      border: 3px solid #7c4d2b;
-      box-shadow: inset 0 0 0 2px #fde68a, 0 4px 0 #59351c;
+      border: 3px solid #6f4e37;
+      box-shadow: inset 0 0 0 2px #fde68a, 0 4px 0 #523826;
       border-radius: 14px;
     }
     .cozy-card {
       background: #ffffff;
-      border: 2px solid #c29b70;
+      border: 2px solid #b58d67;
       border-radius: 12px;
-      box-shadow: 0 3px 0 #d6bc9c;
+      box-shadow: 0 3px 0 #d4b99a;
     }
-    /* High-contrast selected state for setup & tabs */
     .choice-selected {
       background: #ffd166 !important;
-      border: 3px solid #59351c !important;
-      box-shadow: 0 4px 0 #59351c !important;
-      color: #2b1d12 !important;
+      border: 3px solid #523826 !important;
+      box-shadow: 0 4px 0 #523826 !important;
+      color: #2b2118 !important;
       transform: translateY(-1px);
     }
     .choice-unselected {
       background: #ffffff !important;
-      border: 2px solid #cbb394 !important;
+      border: 2px solid #c9b092 !important;
       color: #5c4330 !important;
-      opacity: 0.88;
+      opacity: 0.9;
     }
     .pixel-btn {
-      transition: transform 0.08s ease, filter 0.1s ease;
-      box-shadow: 0 4px 0 rgba(62, 36, 18, 0.45);
+      transition: transform 0.06s cubic-bezier(0.2, 0.9, 0.3, 1.2), filter 0.08s ease, box-shadow 0.06s ease;
+      box-shadow: 0 4px 0 rgba(58, 36, 18, 0.55);
       border-radius: 12px;
+      position: relative;
     }
-    .pixel-btn:active:not(:disabled) {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 rgba(62, 36, 18, 0.45);
+    .pixel-btn:active:not(:disabled),
+    .pixel-btn.btn-pressed {
+      transform: translateY(3px) scale(0.97) !important;
+      box-shadow: 0 1px 0 rgba(58, 36, 18, 0.55) !important;
+      filter: brightness(1.12);
     }
     .pixel-btn:disabled {
-      opacity: 0.45;
+      opacity: 0.5;
       cursor: not-allowed;
+    }
+    @keyframes shakeBox {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+    .shake-wrong {
+      animation: shakeBox 0.32s ease;
     }
     canvas {
       image-rendering: pixelated;
@@ -87,7 +96,7 @@
       background: #f3e5c8;
     }
     ::-webkit-scrollbar-thumb {
-      background: #a47551;
+      background: #9c6f4a;
       border-radius: 6px;
     }
     @keyframes pulseBadge {
@@ -102,49 +111,67 @@
 <body class="min-h-screen flex flex-col justify-between max-w-lg mx-auto px-3.5 py-3">
 
   <!-- ==================== 1. BRIGHT & COMPACT TOP HUD (NO MONEY OUTSIDE PHONE) ==================== -->
-  <header id="topHud" class="cozy-panel px-4 py-3 mb-3">
-    <div class="flex items-center justify-between gap-2 mb-2.5">
+  <header id="topHud" class="cozy-panel px-3.5 py-2.5 mb-2.5">
+    <div class="flex items-center justify-between gap-2 mb-2">
       <div>
-        <div id="hudDate" class="font-pixel text-[10px] text-amber-900">BLN 1 • TGL 1 (SEN)</div>
-        <div id="hudWeather" class="text-lg text-stone-700 font-bold">☀️ Cerah • <span id="hudTimeSlot" class="text-emerald-700">3/3 Slot</span></div>
+        <div id="hudDate" class="font-pixel text-[10px] text-amber-950">BLN 1 • TGL 1 (SEN)</div>
+        <div id="hudWeather" class="text-lg text-stone-800 font-bold">☀️ Cerah • <span id="hudTimeSlot" class="text-emerald-700">3/3 Slot</span></div>
       </div>
       <div class="text-right">
-        <div id="hudHousingBadge" class="inline-block bg-amber-100 border-2 border-amber-700/50 px-2.5 py-0.5 rounded-lg text-sm font-bold text-amber-950">
+        <div id="hudHousingBadge" class="inline-block bg-amber-100 border-2 border-amber-800/50 px-2.5 py-0.5 rounded-lg text-sm font-bold text-amber-950">
           Kos Gang Sempit
         </div>
-        <div id="hudToken" class="text-base font-bold text-amber-800 mt-0.5">⚡ 35 kWh</div>
+        <div id="hudToken" class="text-base font-bold text-amber-900 mt-0.5">⚡ 35 kWh</div>
       </div>
     </div>
 
-    <!-- Energy & Stress Bars -->
-    <div class="grid grid-cols-2 gap-3.5">
+    <!-- 4 Vital & Career Progress Bars -->
+    <div class="grid grid-cols-2 gap-x-3 gap-y-1.5">
       <div>
-        <div class="flex justify-between text-base mb-0.5 font-bold">
+        <div class="flex justify-between text-sm font-bold">
           <span class="text-emerald-800">⚡ Energi</span>
           <span id="hudEnergyVal" class="text-stone-900">100%</span>
         </div>
-        <div class="w-full h-3.5 bg-amber-100 rounded-full overflow-hidden border-2 border-amber-800/40">
+        <div class="w-full h-3 bg-amber-100 rounded-full overflow-hidden border-2 border-amber-900/40">
           <div id="hudEnergyBar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 100%"></div>
         </div>
       </div>
       <div>
-        <div class="flex justify-between text-base mb-0.5 font-bold">
+        <div class="flex justify-between text-sm font-bold">
           <span class="text-rose-800">🧠 Stres</span>
           <span id="hudStressVal" class="text-stone-900">10%</span>
         </div>
-        <div class="w-full h-3.5 bg-amber-100 rounded-full overflow-hidden border-2 border-amber-800/40">
+        <div class="w-full h-3 bg-amber-100 rounded-full overflow-hidden border-2 border-amber-900/40">
           <div id="hudStressBar" class="h-full bg-rose-500 transition-all duration-300" style="width: 10%"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between text-sm font-bold">
+          <span class="text-teal-800">❤️ Kesehatan</span>
+          <span id="hudHealthVal" class="text-stone-900">100%</span>
+        </div>
+        <div class="w-full h-3 bg-amber-100 rounded-full overflow-hidden border-2 border-amber-900/40">
+          <div id="hudHealthBar" class="h-full bg-teal-500 transition-all duration-300" style="width: 100%"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between text-sm font-bold">
+          <span class="text-indigo-900">🎨 Skill Lv.<span id="hudSkillLv">1</span></span>
+          <span id="hudSkillXpVal" class="text-stone-900">0/100 XP</span>
+        </div>
+        <div class="w-full h-3 bg-amber-100 rounded-full overflow-hidden border-2 border-amber-900/40">
+          <div id="hudSkillBar" class="h-full bg-indigo-500 transition-all duration-300" style="width: 0%"></div>
         </div>
       </div>
     </div>
 
     <!-- Status Chips -->
-    <div id="hudStatusChips" class="flex flex-wrap gap-1.5 mt-2.5 text-sm font-bold"></div>
+    <div id="hudStatusChips" class="flex flex-wrap gap-1.5 mt-2 text-xs font-bold"></div>
   </header>
 
-  <!-- ==================== 2. COZY 16-BIT ROOM CANVAS & DIALOGUE BOX ==================== -->
-  <main class="flex-1 flex flex-col justify-center gap-3 my-1">
-    <div class="cozy-panel p-2.5 relative overflow-hidden">
+  <!-- ==================== 2. INTERACTIVE 16-BIT ROOM CANVAS & DIALOGUE BOX ==================== -->
+  <main class="flex-1 flex flex-col justify-center gap-2.5 my-1">
+    <div class="cozy-panel p-2 relative overflow-hidden">
       <div id="canvasWrapper" class="w-full aspect-[16/11] rounded-xl overflow-hidden bg-[#f5e6c8] border-2 border-amber-900/30 relative">
         <canvas id="roomCanvas" class="w-full h-full block"></canvas>
         <!-- Job status pill -->
@@ -152,17 +179,17 @@
           🎓 Jobseeker
         </div>
         <!-- Wardrobe quick button -->
-        <button onclick="openActionSheet('wardrobe')" class="absolute top-2 right-2 bg-sky-100 hover:bg-sky-200 active:scale-95 border-2 border-sky-700 px-2.5 py-0.5 rounded-lg text-sm font-bold text-sky-950 shadow">
+        <button onclick="openActionSheet('wardrobe')" class="pixel-btn absolute top-2 right-2 bg-sky-100 hover:bg-sky-200 border-2 border-sky-800 px-2.5 py-0.5 rounded-lg text-sm font-bold text-sky-950 shadow">
           👕 Lemari
         </button>
       </div>
     </div>
 
-    <!-- Single Clean RPG Dialogue Box -->
-    <div class="cozy-panel px-4 py-3 flex items-start gap-3">
+    <!-- Clean RPG Dialogue Box -->
+    <div class="cozy-panel px-3.5 py-2.5 flex items-start gap-3">
       <div id="speechIcon" class="text-2xl mt-0.5">💬</div>
       <div class="flex-1 min-w-0">
-        <div id="speechTitle" class="font-pixel text-[9px] text-amber-800 mb-1">CATATAN HARI INI</div>
+        <div id="speechTitle" class="font-pixel text-[9px] text-amber-900 mb-0.5">CATATAN HARI INI</div>
         <p id="speechText" class="text-lg text-stone-800 leading-snug">
           Selamat datang di kota rantau! Buka HP untuk cek lowongan atau atur belanja kosmu.
         </p>
@@ -171,97 +198,97 @@
   </main>
 
   <!-- ==================== 3. SPACIOUS 3-BUTTON MOBILE BOTTOM DOCK ==================== -->
-  <nav class="grid grid-cols-3 gap-3 mt-3 pt-1">
-    <button onclick="openActionSheet('kos')" class="pixel-btn bg-amber-500 hover:bg-amber-400 border-2 border-amber-900 py-3.5 px-2 flex flex-col items-center justify-center gap-1">
-      <span class="text-2xl">🛏️</span>
-      <span class="font-pixel text-[9px] text-amber-950 tracking-tight">KOS & DAPUR</span>
-    </button>
-
-    <button onclick="openActionSheet('kerja')" class="pixel-btn bg-emerald-500 hover:bg-emerald-400 border-2 border-emerald-950 py-3.5 px-2 flex flex-col items-center justify-center gap-1">
-      <span class="text-2xl">💼</span>
-      <span class="font-pixel text-[9px] text-emerald-950 tracking-tight">KERJA & LOMBA</span>
-    </button>
-
-    <button onclick="openPhone()" class="pixel-btn relative bg-sky-500 hover:bg-sky-400 border-2 border-sky-950 py-3.5 px-2 flex flex-col items-center justify-center gap-1">
+  <nav class="grid grid-cols-3 gap-2.5 mt-2.5 pt-1">
+    <button onclick="openPhone()" class="pixel-btn relative bg-sky-400 hover:bg-sky-300 border-2 border-sky-950 py-3.5 px-2 flex flex-col items-center justify-center gap-1">
       <span id="phoneUnreadBadge" class="hidden badge-pulse absolute -top-2.5 -right-1 bg-rose-600 border-2 border-white text-white font-pixel text-[9px] px-2 py-0.5 rounded-full shadow">
         1
       </span>
       <span class="text-2xl">📱</span>
-      <span class="font-pixel text-[9px] text-sky-950 tracking-tight">BUKA HP</span>
+      <span class="font-pixel text-[8px] text-sky-950 tracking-tight text-center leading-tight">BUKA HP</span>
+    </button>
+
+    <button onclick="openActionSheet('aktivitas')" class="pixel-btn bg-emerald-400 hover:bg-emerald-300 border-2 border-emerald-950 py-3.5 px-2 flex flex-col items-center justify-center gap-1">
+      <span class="text-2xl">💼</span>
+      <span class="font-pixel text-[8px] text-emerald-950 tracking-tight text-center leading-tight">KERJA & AKTIVITAS</span>
+    </button>
+
+    <button onclick="sleepNextDay()" class="pixel-btn bg-amber-400 hover:bg-amber-300 border-2 border-amber-950 py-3.5 px-2 flex flex-col items-center justify-center gap-1">
+      <span class="text-2xl">🛏️</span>
+      <span class="font-pixel text-[8px] text-amber-950 tracking-tight text-center leading-tight">TIDUR / GANTI HARI</span>
     </button>
   </nav>
 
-  <!-- ==================== 4. BRIGHT CHARACTER & INITIAL KOS SETUP MODAL ==================== -->
-  <div id="setupModal" class="fixed inset-0 z-50 bg-amber-950/75 backdrop-blur-sm flex items-center justify-center p-3.5 overflow-y-auto">
-    <div class="cozy-panel w-full max-w-md p-4 my-auto space-y-3.5">
-      <div class="text-center border-b-2 border-amber-800/20 pb-2.5">
-        <div class="font-pixel text-[10px] text-amber-800 mb-1">DESAIN SURVIVAL 16-BIT</div>
-        <h1 class="font-pixel text-sm text-stone-900">ANAK RANTAU EDITION</h1>
-        <p class="text-stone-700 text-lg mt-1">Modal awal dari kampung: <span class="text-emerald-700 font-bold">Rp 2.500.000</span></p>
+  <!-- ==================== 4. CHARACTER & INITIAL KOS SETUP MODAL ==================== -->
+  <div id="setupModal" class="fixed inset-0 z-50 bg-amber-950/75 backdrop-blur-sm flex items-center justify-center p-3 overflow-y-auto">
+    <div class="cozy-panel w-full max-w-md p-4 my-auto space-y-3">
+      <div class="text-center border-b-2 border-amber-800/20 pb-2">
+        <div class="font-pixel text-[9px] text-amber-900 mb-1">DESAIN SURVIVAL 16-BIT</div>
+        <h1 class="font-pixel text-xs text-stone-900">ANAK RANTAU EDITION</h1>
+        <p class="text-stone-700 text-lg mt-0.5">Modal awal dari kampung: <span class="text-emerald-700 font-bold">Rp 2.500.000</span></p>
       </div>
 
       <!-- Live Character Preview + Name Input -->
-      <div class="flex items-center gap-3 bg-amber-100/80 border-2 border-amber-700/40 rounded-xl p-2.5">
+      <div class="flex items-center gap-3 bg-amber-100/80 border-2 border-amber-800/40 rounded-xl p-2.5">
         <canvas id="setupPreviewCanvas" width="64" height="64" class="w-16 h-16 rounded-lg bg-sky-200 border-2 border-amber-800 shrink-0"></canvas>
         <div class="flex-1">
           <label class="block text-sm font-bold text-amber-950 mb-1">Nama Panggilanmu:</label>
           <input id="setupName" type="text" maxlength="16" value="Nadia" placeholder="Ketik namamu..."
-            class="w-full bg-white border-2 border-amber-700 rounded-xl px-3 py-1.5 text-xl font-bold text-stone-900 focus:outline-none focus:border-emerald-600" />
+            class="w-full bg-white border-2 border-amber-800 rounded-xl px-3 py-1 text-xl font-bold text-stone-900 focus:outline-none focus:border-emerald-600" />
         </div>
       </div>
 
       <!-- Step 1: Gender Selection -->
       <div>
-        <label class="block font-bold text-amber-950 mb-1.5">1. Pilih Karakter:</label>
-        <div class="grid grid-cols-2 gap-2.5">
+        <label class="block font-bold text-amber-950 mb-1">1. Pilih Karakter:</label>
+        <div class="grid grid-cols-2 gap-2">
           <button type="button" onclick="selectSetupGender('cewek')" id="btnGenCewek"
             class="choice-selected rounded-xl p-2.5 text-left transition-all">
             <div class="flex justify-between items-center">
-              <span class="text-xl font-bold">👩 Cewek</span>
-              <span id="badgeGenCewek" class="bg-amber-900 text-amber-100 text-xs font-bold px-2 py-0.5 rounded">✓ DIPILIH</span>
+              <span class="text-lg font-bold">👩 Cewek</span>
+              <span id="badgeGenCewek" class="bg-amber-900 text-amber-100 text-[11px] font-bold px-1.5 py-0.5 rounded">✓ DIPILIH</span>
             </div>
-            <div class="text-xs mt-1 leading-tight">Blouse & cardigan. Ada siklus bulanan (PMS).</div>
+            <div class="text-xs mt-1 leading-tight">Blouse & cardigan. Siklus bulanan (PMS/Haid) tiap ~28 hari.</div>
           </button>
 
           <button type="button" onclick="selectSetupGender('cowok')" id="btnGenCowok"
             class="choice-unselected rounded-xl p-2.5 text-left transition-all">
             <div class="flex justify-between items-center">
-              <span class="text-xl font-bold">👦 Cowok</span>
-              <span id="badgeGenCowok" class="hidden bg-amber-900 text-amber-100 text-xs font-bold px-2 py-0.5 rounded">✓ DIPILIH</span>
+              <span class="text-lg font-bold">👦 Cowok</span>
+              <span id="badgeGenCowok" class="hidden bg-amber-900 text-amber-100 text-[11px] font-bold px-1.5 py-0.5 rounded">✓ DIPILIH</span>
             </div>
-            <div class="text-xs mt-1 leading-tight">Kemeja & jaket. Kebutuhan makan lebih besar.</div>
+            <div class="text-xs mt-1 leading-tight">Kemeja & jaket. Kebutuhan makan & grooming lebih besar.</div>
           </button>
         </div>
       </div>
 
-      <!-- Step 2: Hair / Hijab Style -->
+      <!-- Step 2: Hair / Hijab Style (NO SPOILERS ABOUT LONG HAIR IN CORPORATE!) -->
       <div>
-        <label class="block font-bold text-amber-950 mb-1.5">2. Pilih Gaya Rambut / Hijab:</label>
-        <div id="hairChoiceGrid" class="grid grid-cols-2 gap-2.5"></div>
+        <label class="block font-bold text-amber-950 mb-1">2. Pilih Gaya Rambut / Hijab:</label>
+        <div id="hairChoiceGrid" class="grid grid-cols-2 gap-2"></div>
       </div>
 
       <!-- Step 3: Initial Housing -->
       <div>
-        <label class="block font-bold text-amber-950 mb-1.5">3. Pilih Hunian Pertama (Potong Modal):</label>
-        <div class="space-y-2">
+        <label class="block font-bold text-amber-950 mb-1">3. Pilih Hunian Pertama (Langsung Potong Modal):</label>
+        <div class="space-y-1.5">
           <button type="button" onclick="selectSetupKos('gang')" id="btnKosGang"
-            class="choice-selected w-full rounded-xl p-2.5 text-left flex justify-between items-center transition-all">
+            class="choice-selected w-full rounded-xl p-2 text-left flex justify-between items-center transition-all">
             <div>
-              <div class="flex items-center gap-2">
-                <span class="font-bold">🏚️ Kos Gang Sempit (Rp 650rb/bln)</span>
-                <span id="badgeKosGang" class="bg-amber-900 text-amber-100 text-xs font-bold px-1.5 py-0.5 rounded">✓ DIPILIH</span>
+              <div class="flex items-center gap-1.5">
+                <span class="font-bold text-base">🏚️ Kos Gang Sempit (Rp 650rb/bln)</span>
+                <span id="badgeKosGang" class="bg-amber-900 text-amber-100 text-[11px] font-bold px-1.5 py-0.5 rounded">✓ DIPILIH</span>
               </div>
-              <div class="text-xs">Kamar sederhana, sisa uang pegangan paling aman.</div>
+              <div class="text-xs">Kamar sederhana, sisa pegangan awal paling aman.</div>
             </div>
             <div class="text-right text-emerald-800 font-bold text-sm shrink-0">Sisa<br>Rp 1,85 Jt</div>
           </button>
 
           <button type="button" onclick="selectSetupKos('standar')" id="btnKosStandar"
-            class="choice-unselected w-full rounded-xl p-2.5 text-left flex justify-between items-center transition-all">
+            class="choice-unselected w-full rounded-xl p-2 text-left flex justify-between items-center transition-all">
             <div>
-              <div class="flex items-center gap-2">
-                <span class="font-bold">🏠 Kos Standar Nyaman (Rp 1,35 Jt/bln)</span>
-                <span id="badgeKosStandar" class="hidden bg-amber-900 text-amber-100 text-xs font-bold px-1.5 py-0.5 rounded">✓ DIPILIH</span>
+              <div class="flex items-center gap-1.5">
+                <span class="font-bold text-base">🏠 Kos Standar Nyaman (Rp 1,35 Jt/bln)</span>
+                <span id="badgeKosStandar" class="hidden bg-amber-900 text-amber-100 text-[11px] font-bold px-1.5 py-0.5 rounded">✓ DIPILIH</span>
               </div>
               <div class="text-xs">Kamar mandi dalam, uang pegangan cukup mepet.</div>
             </div>
@@ -269,37 +296,37 @@
           </button>
 
           <button type="button" onclick="selectSetupKos('eksklusif')" id="btnKosEksklusif"
-            class="choice-unselected w-full rounded-xl p-2.5 text-left flex justify-between items-center transition-all">
+            class="choice-unselected w-full rounded-xl p-2 text-left flex justify-between items-center transition-all">
             <div>
-              <div class="flex items-center gap-2">
-                <span class="font-bold">🏢 Kos Eksklusif AC (Rp 2,1 Jt/bln)</span>
-                <span id="badgeKosEksklusif" class="hidden bg-amber-900 text-amber-100 text-xs font-bold px-1.5 py-0.5 rounded">✓ DIPILIH</span>
+              <div class="flex items-center gap-1.5">
+                <span class="font-bold text-base">🏢 Kos Eksklusif AC (Rp 2,1 Jt/bln)</span>
+                <span id="badgeKosEksklusif" class="hidden bg-amber-900 text-amber-100 text-[11px] font-bold px-1.5 py-0.5 rounded">✓ DIPILIH</span>
               </div>
-              <div class="text-xs text-rose-700">Hardcore! Sisa pegangan tipis banget.</div>
+              <div class="text-xs text-rose-700">Hardcore! Sisa pegangan cuma Rp 400rb.</div>
             </div>
             <div class="text-right text-rose-700 font-bold text-sm shrink-0">Sisa<br>Rp 400rb</div>
           </button>
         </div>
       </div>
 
-      <button onclick="startNewGame()" class="pixel-btn w-full bg-emerald-500 hover:bg-emerald-400 border-2 border-emerald-950 py-3 font-pixel text-xs text-emerald-950">
+      <button onclick="startNewGame()" class="pixel-btn w-full bg-emerald-400 hover:bg-emerald-300 border-2 border-emerald-950 py-3 font-pixel text-xs text-emerald-950">
         MULAI MERANTAU 🚀
       </button>
     </div>
   </div>
 
-  <!-- ==================== 5. BOTTOM SHEET MODAL (KOS / KERJA / WARDROBE / SUPERMARKET) ==================== -->
+  <!-- ==================== 5. BOTTOM SHEET MODAL (AKTIVITAS / DAPUR / WARDROBE / SUPERMARKET) ==================== -->
   <div id="actionSheet" class="hidden fixed inset-0 z-40 bg-stone-900/60 backdrop-blur-xs flex flex-col justify-end">
-    <div class="cozy-panel w-full max-w-lg mx-auto rounded-b-none rounded-t-2xl max-h-[85vh] flex flex-col">
-      <div class="flex items-center justify-between px-4 py-3 border-b-2 border-amber-800/30 bg-amber-100/70 rounded-t-xl">
-        <h2 id="sheetTitle" class="font-pixel text-[10px] text-amber-950">AKTIVITAS KOS</h2>
-        <button onclick="closeActionSheet()" class="bg-rose-500 border-2 border-rose-900 text-white px-3 py-1 rounded-lg font-pixel text-[9px]">TUTUP ✕</button>
+    <div class="cozy-panel w-full max-w-lg mx-auto rounded-b-none rounded-t-2xl max-h-[86vh] flex flex-col">
+      <div class="flex items-center justify-between px-4 py-3 border-b-2 border-amber-800/30 bg-amber-100/80 rounded-t-xl">
+        <h2 id="sheetTitle" class="font-pixel text-[10px] text-amber-950">KERJA & AKTIVITAS</h2>
+        <button onclick="closeActionSheet()" class="pixel-btn bg-rose-500 border-2 border-rose-900 text-white px-3 py-1 rounded-lg font-pixel text-[9px]">TUTUP ✕</button>
       </div>
-      <div id="sheetBody" class="p-4 overflow-y-auto space-y-3"></div>
+      <div id="sheetBody" class="p-3.5 overflow-y-auto space-y-3"></div>
     </div>
   </div>
 
-  <!-- ==================== 6. BRIGHT FULLSCREEN SMARTPHONE ("RANTAU-OS 16") ==================== -->
+  <!-- ==================== 6. FULLSCREEN SMARTPHONE ("RANTAU-OS 16") ==================== -->
   <div id="phoneOverlay" class="hidden fixed inset-0 z-40 bg-stone-900/65 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-4">
     <div class="w-full max-w-md h-[92vh] bg-[#f8fafc] border-4 border-stone-800 rounded-[28px] shadow-2xl flex flex-col overflow-hidden">
       <!-- Phone Top Status Bar -->
@@ -309,11 +336,11 @@
       </div>
 
       <!-- Phone Screen Body -->
-      <div id="phoneScreen" class="flex-1 overflow-y-auto p-4 space-y-3.5 bg-gradient-to-b from-sky-50 to-amber-50/60"></div>
+      <div id="phoneScreen" class="flex-1 overflow-y-auto p-3.5 space-y-3 bg-gradient-to-b from-sky-50 to-amber-50/70"></div>
 
       <!-- Phone Bottom Navigation -->
       <div class="bg-white px-4 py-2.5 border-t-2 border-slate-200 grid grid-cols-2 gap-3">
-        <button onclick="renderPhoneHome()" class="pixel-btn bg-amber-400 border-2 border-amber-800 py-2.5 text-center font-pixel text-[9px] text-amber-950">
+        <button onclick="renderPhoneHome()" class="pixel-btn bg-amber-400 border-2 border-amber-900 py-2.5 text-center font-pixel text-[9px] text-amber-950">
           ⌂ HOME HP
         </button>
         <button onclick="closePhone()" class="pixel-btn bg-rose-500 border-2 border-rose-900 py-2.5 text-center font-pixel text-[9px] text-white">
@@ -323,20 +350,35 @@
     </div>
   </div>
 
-  <!-- ==================== 7. DYNAMIC DESIGN MINI-GAME MODAL (3-5 QUESTIONS) ==================== -->
+  <!-- ==================== 7. DYNAMIC DESIGN MINI-GAME MODAL (3-4 QUESTIONS) ==================== -->
   <div id="miniGameModal" class="hidden fixed inset-0 z-50 bg-stone-900/75 flex items-center justify-center p-4">
-    <div class="cozy-panel w-full max-w-md p-5 space-y-4">
-      <div class="flex justify-between items-center border-b-2 border-amber-800/20 pb-2.5">
+    <div class="cozy-panel w-full max-w-md p-4 space-y-3.5">
+      <div class="flex justify-between items-center border-b-2 border-amber-800/20 pb-2">
         <span id="mgTitle" class="font-pixel text-[9px] text-amber-900">TANTANGAN DESAIN</span>
-        <span id="mgProgress" class="bg-amber-200 border border-amber-700 px-2.5 py-0.5 rounded-lg text-sm font-bold text-amber-950">Soal 1/4</span>
+        <span id="mgProgress" class="bg-amber-200 border border-amber-700 px-2.5 py-0.5 rounded-lg text-sm font-bold text-amber-950">Soal 1/3</span>
       </div>
-      <div id="mgVisualBox" class="bg-white border-2 border-amber-700/40 rounded-xl p-4 text-center"></div>
+      <div id="mgVisualBox" class="bg-white border-2 border-amber-700/40 rounded-xl p-3.5 text-center"></div>
       <p id="mgQuestion" class="text-xl text-stone-900 font-bold leading-snug"></p>
-      <div id="mgOptions" class="space-y-2.5"></div>
+      <div id="mgFeedback" class="hidden rounded-xl px-3 py-1.5 text-center font-bold text-base"></div>
+      <div id="mgOptions" class="space-y-2"></div>
     </div>
   </div>
 
-  <!-- ==================== 8. CUSTOM TOAST BANNER ==================== -->
+  <!-- ==================== 8. MONTHLY WRAP-UP MODAL ==================== -->
+  <div id="monthlyModal" class="hidden fixed inset-0 z-50 bg-stone-900/75 flex items-center justify-center p-4">
+    <div class="cozy-panel w-full max-w-md p-4 space-y-3">
+      <div class="text-center border-b-2 border-amber-800/20 pb-2">
+        <div class="font-pixel text-[10px] text-amber-900">📊 REKAP KEUANGAN BULANAN</div>
+        <div id="monthlyTitle" class="font-bold text-lg text-stone-800 mt-0.5">Laporan Bulan ke-1</div>
+      </div>
+      <div id="monthlyBody" class="space-y-2 text-lg"></div>
+      <button onclick="document.getElementById('monthlyModal').classList.add('hidden')" class="pixel-btn w-full bg-emerald-400 border-2 border-emerald-950 py-2.5 font-pixel text-[10px] text-emerald-950">
+        LANJUTKAN BULAN BARU ✓
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== 9. CUSTOM TOAST BANNER ==================== -->
   <div id="toastBanner" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md bg-amber-100 border-3 border-amber-800 text-stone-900 px-4 py-3 rounded-xl shadow-xl text-lg font-bold flex items-center gap-3">
     <span id="toastIcon" class="text-2xl">🔔</span>
     <span id="toastMsg" class="flex-1 leading-snug">Notifikasi</span>
@@ -351,2267 +393,4 @@
       { id: 'cerah', label: '☀️ Cerah', rain: false },
       { id: 'berawan', label: '⛅ Berawan', rain: false },
       { id: 'panas', label: '🌤️ Hangat Terik', rain: false },
-      { id: 'hujan', label: '🌧️ Hujan Deras', rain: true }
-    ];
-
-    const HOUSING_CATALOG = {
-      gang: { id: 'gang', name: 'Kos Gang Sempit', rent: 650000, isOwned: false, hasPLN: false, acIncluded: false, commuteEnergy: 12, stressMod: 3, desc: 'Kamar sederhana, kamar mandi luar.' },
-      standar: { id: 'standar', name: 'Kos Standar Nyaman', rent: 1350000, isOwned: false, hasPLN: false, acIncluded: false, commuteEnergy: 9, stressMod: 0, desc: 'Lantai keramik bersih, kamar mandi dalam.' },
-      eksklusif: { id: 'eksklusif', name: 'Kos Eksklusif AC', rent: 2100000, isOwned: false, hasPLN: false, acIncluded: true, commuteEnergy: 6, stressMod: -4, desc: 'AC dingin, lokasi strategis dekat pusat kota.' },
-      apartemen: { id: 'apartemen', name: 'Apartemen Studio', rent: 3800000, isOwned: false, hasPLN: true, acIncluded: true, commuteEnergy: 4, stressMod: -7, desc: 'Studio luas ber-AC, listrik pascabayar (tanpa token).' },
-      rumah: { id: 'rumah', name: 'Rumah Studio Pribadi', price: 150000000, rent: 0, isOwned: true, hasPLN: true, acIncluded: true, commuteEnergy: 3, stressMod: -10, desc: 'Milik sendiri! Bebas sewa bulanan & siap buka studio.' }
-    };
-
-    const DEVICES = [
-      { id: 'kentang', name: 'Lptp Warisan Kuliah', tier: 1, price: 0, portable: true, bonusScore: 0, desc: 'Sering nge-lag, kipas bunyi berisik.' },
-      { id: 'kantoran', name: 'Lptp Kantoran Bekas', tier: 2, price: 3200000, portable: true, bonusScore: 5, desc: 'Badak tahan banting, layar lumayan.' },
-      { id: 'ultrabook', name: 'Lptp Desain Tipis 100% sRGB', tier: 3, price: 6500000, portable: true, bonusScore: 12, desc: 'Warna akurat, ringan dibawa WFA ke kafe.' },
-      { id: 'geming', name: 'Lptp Geming RGB', tier: 4, price: 11500000, portable: true, bonusScore: 18, desc: 'Kencang buat Motion & 3D, tapi boros listrik kos.' },
-      { id: 'pearbook', name: 'PearBook Pro M-Chip', tier: 5, price: 16000000, portable: true, bonusScore: 22, desc: 'Baterai super awet, tetap bisa kerja walau mati lampu!' },
-      { id: 'rakitpc', name: 'Rakit PC Sultan RTX', tier: 6, price: 18500000, portable: false, bonusScore: 30, desc: 'Performa monster! Wajib meja kerja luas.' }
-    ];
-
-    const PERIPHERALS = [
-      { id: 'mouse', name: 'Mouse Wireless Silent', price: 160000, desc: 'Presisi tinggi, tidak pegal pakai touchpad.' },
-      { id: 'keyboard', name: 'Keyboard Mechanical Custom', price: 550000, desc: 'Suara thocky bikin rileks (-3 Stres tiap kerja).' },
-      { id: 'pentab', name: 'Pen Tablet / Drawing Pad', price: 850000, desc: 'Wajib untuk kursus & proyek Ilustrasi 2D.' },
-      { id: 'monitor', name: 'Monitor Eksternal 24" IPS', price: 1850000, desc: 'Dual-screen! Wajib meja luas. Bonus skor desain.' }
-    ];
-
-    const FURNITURE_COOK = [
-      { id: 'mejaluas', type: 'desk', name: 'Meja Kerja Minimalis Luas', price: 650000, desc: 'Muat Dual Monitor & Rakit PC Sultan.' },
-      { id: 'kursiergo', type: 'chair', name: 'Kursi Ergonomis / Gaming', price: 1450000, desc: 'Punggung aman! Menghemat energi saat kerja.' },
-      { id: 'springbed', type: 'bed', level: 2, name: 'Kasur Springbed Single Kayu', price: 1200000, desc: 'Tidur memulihkan energi hingga 90%.' },
-      { id: 'queenbed', type: 'bed', level: 3, name: 'Kasur Queen Estetik + Bedcover', price: 2500000, desc: 'Tidur pulas 100% energi & kurangi stres!' },
-      { id: 'kipas', type: 'cool', level: 1, name: 'Kipas Angin Berdiri', price: 240000, desc: 'Mengurangi gerah di kos murah.' },
-      { id: 'ac', type: 'cool', level: 2, name: 'AC Split Low-Watt', price: 2800000, desc: 'Kamar sejuk! Tidur makin nyenyak (boros +1 kWh).' },
-      { id: 'panci', type: 'cook', name: 'Panci Listrik Serbaguna', price: 125000, desc: 'Bisa rebus Mi Instan & Telur di kos.' },
-      { id: 'ricecooker', type: 'cook', name: 'Rice Cooker Mini', price: 220000, desc: 'Bisa masak nasi dari stok Beras.' },
-      { id: 'kompor', type: 'cook', name: 'Kompor Portable + Wajan', price: 360000, desc: 'Bisa masak tumis sayur, ayam & lauk bergizi.' }
-    ];
-
-    const VEHICLES = [
-      { id: 'krl', name: 'Jalan Kaki & KRL / TransKota', price: 0, commuteCost: 8000, energySave: 0, desc: 'Murah meriah, tapi rawan telat & kehujanan.' },
-      { id: 'bebek', name: 'Motor Bebek Second Lawas', price: 3800000, commuteCost: 6000, energySave: 3, desc: 'Lebih cepat dari KRL, butuh jas hujan saat hujan.' },
-      { id: 'matic2nd', name: 'Motor Matic Second Mulus', price: 6800000, commuteCost: 5000, energySave: 5, desc: 'Lincah selap-selip kemacetan kota.' },
-      { id: 'maticnew', name: 'Motor Matic Baru Dealer', price: 17500000, commuteCost: 4000, energySave: 7, desc: 'Super irit, nyaman, & naikin reputasi!' }
-    ];
-
-    const SUBSCRIPTIONS = [
-      { id: 'spotipie', name: 'Spotipie Premium', price: 55000, desc: 'Kerja ditemani musik tanpa iklan (-3 Stres/shift).' },
-      { id: 'metube', name: 'MeTube No-Ads', price: 69000, desc: 'Belajar & kursus lebih cepat paham (+2x progres).' },
-      { id: 'kanpa', name: 'Kanpa Pro', price: 95000, desc: 'Template cepat buat kerjaan instansi & medsos.' },
-      { id: 'sigma', name: 'Sigma UI Pro', price: 180000, desc: 'Wajib untuk kursus & loker UI/UX Designer.' },
-      { id: 'netplik', name: 'Netplik HD', price: 120000, desc: 'Hiburan akhir pekan di kos (-10 Stres ekstra saat santai).' },
-      { id: 'adobee', name: 'Adobee Creative Cloud Ori', price: 320000, desc: 'Wajib untuk beberapa perusahaan internasional!' }
-    ];
-
-    const COURSES = [
-      { id: 'uiux', name: 'Bootcamp UI/UX & Product Design', sessions: 4, price: 350000, reqDevice: 2, reqSub: 'sigma', unlocks: 'Loker & Gigs UI/UX Designer', portoTitle: 'Redesign Aplikasi Fintech (UI/UX)', portoTag: 'uiux' },
-      { id: 'motion', name: 'Motion Graphic & Video Editing', sessions: 4, price: 450000, reqDevice: 3, reqSub: null, unlocks: 'Loker & Gigs Motion / Video Editor', portoTitle: 'Bumper Animasi Brand Lokal (Motion)', portoTag: 'motion' },
-      { id: 'illus2d', name: '2D Illustration & Character Art', sessions: 3, price: 300000, reqDevice: 1, reqPeri: 'pentab', unlocks: 'Loker & Gigs 2D Illustrator', portoTitle: 'Maskot Karakter & Stiker Pack (2D)', portoTag: 'illus2d' },
-      { id: 'model3d', name: '3D Modeling & Product Render', sessions: 5, price: 600000, reqDevice: 4, reqSub: null, unlocks: 'Loker & Gigs 3D Visualizer Sultan', portoTitle: '3D Kemasan Minuman Botol (3D)', portoTag: 'model3d' },
-      { id: 'english', name: 'English for Creatives & Remote Work', sessions: 4, price: 300000, reqDevice: 1, reqSub: null, unlocks: 'Akses Loker Remote Luar Negeri & Lomba USD', portoTitle: 'International Pitch Deck (English)', portoTag: 'english' }
-    ];
-
-    const JOBS_LIST = [
-      { id: 'magang_kampus', portal: 'MagangKuy', title: 'Magang Desain Instansi/Kampus', salary: 1250000, dress: 'formal', reqDevice: 1, reqCourse: null, reqCert: false, reqAdobee: false, reqEnglish: false, isIntl: false, stress: 13, energy: 26, desc: 'Bikin sertifikat, spanduk, & dokumentasi acara. Gaji cair tiap tanggal gajian.' },
-      { id: 'magang_agensi', portal: 'Glitz', title: 'Intern Graphic Designer Agency', salary: 1500000, dress: 'agency', reqDevice: 2, reqCourse: null, reqCert: false, reqAdobee: false, reqEnglish: false, isIntl: false, stress: 17, energy: 28, desc: 'Konten medsos & rebranding klien. Gaya bebas pakai jaket/cardigan.' },
-      { id: 'korporat_staff', portal: 'JobGang', title: 'In-House Graphic Designer (Korporat)', salary: 3600000, dress: 'formal', reqDevice: 2, reqCourse: null, reqCert: true, reqAdobee: false, reqEnglish: false, isIntl: false, stress: 16, energy: 28, desc: 'Wajib baju formal rapi tiap hari & sertifikat BNSP.' },
-      { id: 'uiux_startup', portal: 'Glitz', title: 'Junior UI/UX Product Designer', salary: 5200000, dress: 'agency', reqDevice: 3, reqCourse: 'uiux', reqCert: false, reqAdobee: false, reqEnglish: false, isIntl: false, stress: 18, energy: 28, desc: 'Desain aplikasi mobile startup. Wajib lulus kursus UI/UX.' },
-      { id: 'motion_studio', portal: 'LinkUp', title: 'Motion & Video Creative Specialist', salary: 6400000, dress: 'agency', reqDevice: 3, reqCourse: 'motion', reqCert: false, reqAdobee: false, reqEnglish: false, isIntl: false, stress: 19, energy: 30, desc: 'Produksi video kampanye & motion ads.' },
-      { id: 'remote_intl_brand', portal: 'LinkUp', title: 'Remote Brand Designer (SG/AU)', salary: 11500000, dress: 'casual', reqDevice: 3, reqCourse: 'english', reqCert: false, reqAdobee: true, reqEnglish: true, isIntl: true, stress: 18, energy: 26, desc: 'WFH klien luar negeri! Wajib English & Adobee Creative Cloud Ori.' },
-      { id: 'senior_3d_global', portal: 'LinkUp', title: 'Senior 3D & Visual Lead (Global)', salary: 16500000, dress: 'casual', reqDevice: 5, reqCourse: 'model3d', reqCert: false, reqAdobee: true, reqEnglish: true, isIntl: true, stress: 21, energy: 30, desc: 'Posisi elit! Wajib spek tinggi, kursus 3D, English, & Adobee Ori.' }
-    ];
-
-    /* ============================================================================
-       SETUP SCREEN STATE & CLEAR SELECTION UI
-    ============================================================================ */
-    const SAVE_KEY = 'desain_survival_rantau_v4_bright';
-    let setupChoice = { gender: 'cewek', hair: 'hijab', kos: 'gang' };
-    let state = null;
-
-    function renderSetupHairOptions() {
-      const grid = document.getElementById('hairChoiceGrid');
-      if (!grid) return;
-      const options = setupChoice.gender === 'cewek'
-        ? [
-            { id: 'hijab', label: '🧕 Berhijab', desc: 'Tampilan hijab rapi & sopan' },
-            { id: 'panjang', label: '👩 Rambut Panjang', desc: 'Gaya kasual & modern' }
-          ]
-        : [
-            { id: 'rapi', label: '💇‍♂️ Rambut Rapi', desc: 'Potongan pendek bersih' },
-            { id: 'gondrong', label: '🎸 Gondrong Kreatif', desc: 'Gaya anak desain agensi' }
-          ];
-
-      if (!options.some(o => o.id === setupChoice.hair)) {
-        setupChoice.hair = options[0].id;
-      }
-
-      grid.innerHTML = options.map(opt => {
-        const isSelected = setupChoice.hair === opt.id;
-        return `
-          <button type="button" onclick="selectSetupHair('${opt.id}')"
-            class="${isSelected ? 'choice-selected' : 'choice-unselected'} rounded-xl p-2.5 text-left transition-all">
-            <div class="flex justify-between items-center gap-1">
-              <span class="font-bold text-base">${opt.label}</span>
-              ${isSelected ? '<span class="bg-amber-900 text-amber-100 text-[11px] font-bold px-1.5 py-0.5 rounded">✓ DIPILIH</span>' : ''}
-            </div>
-            <div class="text-xs mt-0.5">${opt.desc}</div>
-          </button>
-        `;
-      }).join('');
-      drawSetupPreview();
-    }
-
-    function selectSetupGender(gender) {
-      setupChoice.gender = gender;
-      const btnCewek = document.getElementById('btnGenCewek');
-      const btnCowok = document.getElementById('btnGenCowok');
-      const badgeCewek = document.getElementById('badgeGenCewek');
-      const badgeCowok = document.getElementById('badgeGenCowok');
-
-      if (gender === 'cewek') {
-        btnCewek.className = 'choice-selected rounded-xl p-2.5 text-left transition-all';
-        btnCowok.className = 'choice-unselected rounded-xl p-2.5 text-left transition-all';
-        badgeCewek.classList.remove('hidden');
-        badgeCowok.classList.add('hidden');
-      } else {
-        btnCowok.className = 'choice-selected rounded-xl p-2.5 text-left transition-all';
-        btnCewek.className = 'choice-unselected rounded-xl p-2.5 text-left transition-all';
-        badgeCowok.classList.remove('hidden');
-        badgeCewek.classList.add('hidden');
-      }
-      renderSetupHairOptions();
-    }
-
-    function selectSetupHair(hairId) {
-      setupChoice.hair = hairId;
-      renderSetupHairOptions();
-    }
-
-    function selectSetupKos(kosId) {
-      setupChoice.kos = kosId;
-      ['gang', 'standar', 'eksklusif'].forEach(id => {
-        const cap = id.charAt(0).toUpperCase() + id.slice(1);
-        const btn = document.getElementById('btnKos' + cap);
-        const badge = document.getElementById('badgeKos' + cap);
-        if (id === kosId) {
-          btn.className = 'choice-selected w-full rounded-xl p-2.5 text-left flex justify-between items-center transition-all';
-          badge.classList.remove('hidden');
-        } else {
-          btn.className = 'choice-unselected w-full rounded-xl p-2.5 text-left flex justify-between items-center transition-all';
-          badge.classList.add('hidden');
-        }
-      });
-    }
-
-    function drawSetupPreview() {
-      const c = document.getElementById('setupPreviewCanvas');
-      if (!c) return;
-      const ctx = c.getContext('2d');
-      ctx.clearRect(0, 0, 64, 64);
-      // Warm daylight background
-      ctx.fillStyle = '#bae6fd';
-      ctx.fillRect(0, 0, 64, 48);
-      ctx.fillStyle = '#86efac';
-      ctx.fillRect(0, 48, 64, 16);
-
-      // Head
-      ctx.fillStyle = '#fed7aa';
-      ctx.fillRect(22, 12, 20, 20);
-      // Eyes
-      ctx.fillStyle = '#1e293b';
-      ctx.fillRect(26, 20, 3, 3);
-      ctx.fillRect(35, 20, 3, 3);
-
-      // Hair / Hijab
-      if (setupChoice.gender === 'cewek' && setupChoice.hair === 'hijab') {
-        ctx.fillStyle = '#db2777';
-        ctx.fillRect(19, 9, 26, 26);
-        ctx.fillStyle = '#fed7aa';
-        ctx.fillRect(23, 14, 18, 16);
-        ctx.fillStyle = '#1e293b';
-        ctx.fillRect(26, 20, 3, 3);
-        ctx.fillRect(35, 20, 3, 3);
-      } else if (setupChoice.gender === 'cewek') {
-        ctx.fillStyle = '#292524';
-        ctx.fillRect(19, 9, 26, 8);
-        ctx.fillRect(19, 15, 4, 22);
-        ctx.fillRect(41, 15, 4, 22);
-      } else if (setupChoice.hair === 'gondrong') {
-        ctx.fillStyle = '#292524';
-        ctx.fillRect(20, 9, 24, 8);
-        ctx.fillRect(20, 15, 3, 16);
-        ctx.fillRect(41, 15, 3, 16);
-      } else {
-        ctx.fillStyle = '#292524';
-        ctx.fillRect(20, 9, 24, 7);
-      }
-
-      // Shirt
-      ctx.fillStyle = setupChoice.gender === 'cewek' ? '#f59e0b' : '#0284c7';
-      ctx.fillRect(19, 34, 26, 20);
-      // Pants
-      ctx.fillStyle = '#1e293b';
-      ctx.fillRect(21, 54, 9, 10);
-      ctx.fillRect(34, 54, 9, 10);
-    }
-
-    /* ============================================================================
-       INITIAL STATE & PERSONALIZED MESSAGES (USING PLAYER NAME, NO "BRO/SIS")
-    ============================================================================ */
-    function createInitialState(rawName, gender, hair, kosId) {
-      const playerName = rawName.trim() || (gender === 'cewek' ? 'Nadia' : 'Raka');
-      const initialKos = HOUSING_CATALOG[kosId];
-      const startBalance = 2500000 - initialKos.rent;
-      const friendName = gender === 'cewek' ? 'Rani (Teman Kuliah)' : 'Dimas (Teman Kuliah)';
-
-      return {
-        started: true,
-        name: playerName,
-        gender,
-        hair,
-        day: 1,
-        slotsLeft: 3,
-        weather: WEATHERS[0],
-        balance: startBalance,
-        loan: 0,
-        energy: 100,
-        stress: 10,
-        sick: null,
-        reputation: 10,
-        kwh: 35,
-        housing: kosId,
-        rentDueIn: 30,
-        paydayIn: 30,
-        unpaidWorkDays: 0,
-        job: null,
-        cycleDay: 1,
-        isPeriod: false,
-        wardrobe: {
-          formalClean: 1,
-          formalDirty: 0,
-          agencyClean: 1,
-          agencyDirty: 0,
-          casualClean: 3,
-          casualDirty: 0,
-          currentOutfit: 'casual',
-          hasRaincoat: false
-        },
-        device: 'kentang',
-        peripherals: [],
-        desk: 'lipat',
-        chair: 'plastik',
-        bedLevel: 1,
-        coolLevel: initialKos.acIncluded ? 2 : 0,
-        cookingGear: [],
-        vehicle: 'krl',
-        subs: [],
-        pantry: {
-          mie: 2,
-          telur: 2,
-          beras: 0,
-          sayur: 0,
-          bumbu: 0,
-          obat: 0,
-          pembalut: gender === 'cewek' ? 2 : 0
-        },
-        courseProgress: {},
-        completedCourses: [],
-        hasCert: false,
-        portfolio: [
-          { id: 'p_init', title: 'Poster Tugas Akhir Kuliah', tag: 'basic' }
-        ],
-        curatedPortfolio: ['p_init'],
-        availableComps: [],
-        usedCompSignatures: [],
-        pendingComps: [],
-        microstokBalance: 0,
-        tunas: {
-          pasarUang: 0,
-          saham: 0,
-          pendingWithdrawals: []
-        },
-        trophies: [],
-        transactions: [
-          { day: 1, desc: 'Tabungan Awal dari Kampung', amount: 2500000 },
-          { day: 1, desc: `Bayar Awal ${initialKos.name}`, amount: -initialKos.rent }
-        ],
-        // Personalized WhatsUp chats calling the player by their chosen name!
-        chats: [
-          {
-            id: 'ibu',
-            name: 'Ibu di Kampung ❤️',
-            role: 'Keluarga',
-            unread: true,
-            updatedAt: 2,
-            messages: [
-              { from: 'them', text: `Assalamualaikum ${playerName}, sudah sampai kosan dengan selamat Nak? Jangan telat makan ya, kalau uang mepet masak sendiri aja di kamar.` }
-            ]
-          },
-          {
-            id: 'teman',
-            name: friendName,
-            role: 'Sesama Desainer',
-            unread: true,
-            updatedAt: 3,
-            messages: [
-              { from: 'them', text: `Halo ${playerName}! Selamat merantau ya. Kalau mau cari kerja cek LokerHub di HP, terus kalau ikut lomba desain hadiahnya cair H+5 setelah pengumuman!` }
-            ]
-          }
-        ],
-        lastSpeech: {
-          icon: '🏡',
-          title: `HARI PERTAMA ${playerName.toUpperCase()}`,
-          text: `Kamu resmi menempati ${initialKos.name}. Buka HP untuk cek chat WhatsUp, melamar kerja, atau belanja kebutuhan kos!`
-        }
-      };
-    }
-
-    function saveGame() {
-      if (!state) return;
-      try {
-        localStorage.setItem(SAVE_KEY, JSON.stringify(state));
-      } catch (e) {
-        console.error('Save failed', e);
-      }
-    }
-
-    function loadGame() {
-      try {
-        const raw = localStorage.getItem(SAVE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && parsed.started) {
-            state = parsed;
-            return true;
-          }
-        }
-      } catch (e) {
-        console.error('Load failed', e);
-      }
-      return false;
-    }
-
-    function startNewGame() {
-      const name = document.getElementById('setupName').value;
-      state = createInitialState(name, setupChoice.gender, setupChoice.hair, setupChoice.kos);
-      generateCompetitions();
-      saveGame();
-      document.getElementById('setupModal').classList.add('hidden');
-      renderAll();
-    }
-
-    /* ============================================================================
-       PROCEDURAL COMPETITIONS (UNIQUE, NON-REPEATING, LOCAL & INTL USD)
-    ============================================================================ */
-    const COMP_BRANDS_LOCAL = [
-      'Kopi Senja Nusantara', 'Pemkot Seberang', 'Festival Musik Indie', 'Sepatu LangkahKaki',
-      'Museum Kota Tua', 'Teh Melati Keraton', 'Logistik Kilat ID', 'Taman Nasional Rimba'
-    ];
-    const COMP_BRANDS_INTL = [
-      'Tokyo Indie Poster Fest', 'Nordic Minimalist Award', 'Silicon Valley Icon Jam',
-      'Berlin Type & Brand Week', 'Global Esports Jersey Cup', 'Seoul Streetwear Packaging'
-    ];
-    const COMP_CATEGORIES = [
-      { label: 'Logo & Identitas Visual', tag: 'basic', reqCourse: null },
-      { label: 'Desain Kemasan Produk', tag: 'basic', reqCourse: null },
-      { label: 'Redesign UI Aplikasi', tag: 'uiux', reqCourse: 'uiux' },
-      { label: 'Karakter Maskot 2D', tag: 'illus2d', reqCourse: 'illus2d' },
-      { label: '3D Product Mockup', tag: 'model3d', reqCourse: 'model3d' }
-    ];
-
-    function generateCompetitions() {
-      if (!state) return;
-      while (state.availableComps.length < 4) {
-        const isIntl = Math.random() < 0.38;
-        const brandPool = isIntl ? COMP_BRANDS_INTL : COMP_BRANDS_LOCAL;
-        const brand = brandPool[Math.floor(Math.random() * brandPool.length)];
-        const cat = COMP_CATEGORIES[Math.floor(Math.random() * COMP_CATEGORIES.length)];
-        const signature = `${brand}::${cat.label}`;
-
-        if (state.usedCompSignatures.includes(signature) || state.availableComps.some(c => c.signature === signature)) {
-          const edition = Math.floor(Math.random() * 90) + 10;
-          const altSig = `${brand} #${edition}::${cat.label}`;
-          if (state.usedCompSignatures.includes(altSig)) continue;
-          state.availableComps.push(buildCompObject(`${brand} #${edition}`, cat, isIntl, altSig));
-        } else {
-          state.availableComps.push(buildCompObject(brand, cat, isIntl, signature));
-        }
-      }
-    }
-
-    function buildCompObject(brand, cat, isIntl, signature) {
-      if (isIntl) {
-        const usd = [250, 350, 500, 750, 1000][Math.floor(Math.random() * 5)];
-        const grossIdr = usd * 16000;
-        const netIdr = Math.round(grossIdr * 0.75); // 25% international tax & SWIFT fee
-        return {
-          id: 'comp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-          signature,
-          title: `${brand} - ${cat.label}`,
-          isIntl: true,
-          usd,
-          grossIdr,
-          netIdr,
-          reqDevice: 3,
-          reqCourse: cat.reqCourse,
-          reqEnglish: true
-        };
-      } else {
-        const prize = [850000, 1250000, 2000000, 3500000, 5000000][Math.floor(Math.random() * 5)];
-        return {
-          id: 'comp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-          signature,
-          title: `${brand} - ${cat.label}`,
-          isIntl: false,
-          usd: 0,
-          grossIdr: prize,
-          netIdr: prize,
-          reqDevice: prize >= 3000000 ? 2 : 1,
-          reqCourse: cat.reqCourse,
-          reqEnglish: false
-        };
-      }
-    }
-
-    /* ============================================================================
-       HELPERS (CURRENCY, TOAST, CHATS, TROPHIES)
-    ============================================================================ */
-    function formatRp(num) {
-      const sign = num < 0 ? '-' : '';
-      return sign + 'Rp ' + Math.abs(Math.round(num)).toLocaleString('id-ID');
-    }
-
-    function showToast(icon, msg) {
-      const banner = document.getElementById('toastBanner');
-      document.getElementById('toastIcon').textContent = icon;
-      document.getElementById('toastMsg').textContent = msg;
-      banner.classList.remove('hidden');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => banner.classList.add('hidden'), 3200);
-    }
-
-    function setSpeech(icon, title, text) {
-      state.lastSpeech = { icon, title, text };
-      document.getElementById('speechIcon').textContent = icon;
-      document.getElementById('speechTitle').textContent = title;
-      document.getElementById('speechText').textContent = text;
-    }
-
-    function addTransaction(desc, amount) {
-      state.balance += amount;
-      state.transactions.unshift({ day: state.day, desc, amount });
-      if (state.transactions.length > 35) state.transactions.pop();
-      if (state.balance > 0 && state.balance < 15000) {
-        unlockTrophy('survivor_15k', 'Bertahan Hidup < Rp 15rb');
-      }
-    }
-
-    function pushChatMessage(chatId, senderName, role, text) {
-      const nowStamp = Date.now() + Math.random();
-      let chat = state.chats.find(c => c.id === chatId);
-      if (!chat) {
-        chat = { id: chatId, name: senderName, role, unread: true, updatedAt: nowStamp, messages: [] };
-        state.chats.push(chat);
-      }
-      chat.messages.push({ from: 'them', text });
-      chat.unread = true;
-      chat.updatedAt = nowStamp; // Automatically jumps newest chat to the top!
-      updateUnreadBadge();
-    }
-
-    function updateUnreadBadge() {
-      const unreadCount = state.chats.filter(c => c.unread).length;
-      const badge = document.getElementById('phoneUnreadBadge');
-      if (unreadCount > 0) {
-        badge.textContent = unreadCount;
-        badge.classList.remove('hidden');
-      } else {
-        badge.classList.add('hidden');
-      }
-    }
-
-    function unlockTrophy(id, label) {
-      if (!state.trophies.some(t => t.id === id)) {
-        state.trophies.push({ id, label });
-        showToast('🏆', `Piala Baru di Rak Kos: ${label}!`);
-      }
-    }
-
-    function clampStats() {
-      state.energy = Math.max(0, Math.min(100, Math.round(state.energy)));
-      state.stress = Math.max(0, Math.min(100, Math.round(state.stress)));
-      state.kwh = Math.max(0, Math.round(state.kwh));
-    }
-
-    /* ============================================================================
-       BRIGHT 16-BIT ROOM & CHARACTER CANVAS RENDERER
-    ============================================================================ */
-    function renderRoomCanvas() {
-      const canvas = document.getElementById('roomCanvas');
-      if (!canvas || !state) return;
-      const ctx = canvas.getContext('2d');
-      const W = 320;
-      const H = 220;
-      canvas.width = W;
-      canvas.height = H;
-
-      const house = HOUSING_CATALOG[state.housing];
-      const powerOn = house.hasPLN || state.kwh > 0;
-
-      // Bright, warm Stardew-inspired interior palettes
-      const palettes = {
-        gang: { wall: '#e7d8c1', trim: '#b08968', floor: '#c39a6b', floorLine: '#9c7449' },
-        standar: { wall: '#fef3c7', trim: '#d97706', floor: '#d4a373', floorLine: '#a97c50' },
-        eksklusif: { wall: '#e0f2fe', trim: '#0284c7', floor: '#deb887', floorLine: '#b88b58' },
-        apartemen: { wall: '#f0fdf4', trim: '#16a34a', floor: '#e6ccb2', floorLine: '#b08968' },
-        rumah: { wall: '#fffbeb', trim: '#b45309', floor: '#c68b59', floorLine: '#8c582c' }
-      };
-      const pal = palettes[state.housing] || palettes.gang;
-
-      // Wall & Baseboard
-      ctx.fillStyle = pal.wall;
-      ctx.fillRect(0, 0, W, 145);
-      ctx.fillStyle = pal.trim;
-      ctx.fillRect(0, 138, W, 7);
-
-      // Warm Wooden Floor
-      ctx.fillStyle = pal.floor;
-      ctx.fillRect(0, 145, W, 75);
-      ctx.fillStyle = pal.floorLine;
-      for (let y = 155; y < H; y += 12) {
-        ctx.fillRect(0, y, W, 2);
-      }
-
-      // Daylight Window
-      const winX = 126, winY = 24, winW = (state.housing === 'apartemen' || state.housing === 'rumah') ? 78 : 54, winH = 44;
-      ctx.fillStyle = '#78350f';
-      ctx.fillRect(winX - 3, winY - 3, winW + 6, winH + 6);
-      ctx.fillStyle = state.weather.rain ? '#94a3b8' : '#7dd3fc';
-      ctx.fillRect(winX, winY, winW, winH);
-      // Sun / Clouds in window
-      if (!state.weather.rain) {
-        ctx.fillStyle = '#fde047';
-        ctx.fillRect(winX + 6, winY + 6, 10, 10);
-      }
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(winX + Math.floor(winW / 2) - 1, winY, 2, winH);
-      ctx.fillRect(winX, winY + Math.floor(winH / 2) - 1, winW, 2);
-
-      // AC or Fan
-      if (state.coolLevel >= 2 || house.acIncluded) {
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(220, 18, 56, 16);
-        ctx.strokeStyle = '#94a3b8';
-        ctx.strokeRect(220, 18, 56, 16);
-        ctx.fillStyle = '#0ea5e9';
-        ctx.fillRect(224, 30, 48, 2);
-      } else if (state.coolLevel === 1) {
-        ctx.fillStyle = '#64748b';
-        ctx.fillRect(268, 95, 4, 48);
-        ctx.fillRect(260, 140, 20, 4);
-        ctx.fillStyle = '#38bdf8';
-        ctx.beginPath();
-        ctx.arc(270, 88, 12, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // Trophy Shelf
-      ctx.fillStyle = '#92400e';
-      ctx.fillRect(22, 46, 78, 5);
-      state.trophies.slice(0, 5).forEach((t, idx) => {
-        ctx.fillStyle = '#f59e0b';
-        ctx.fillRect(28 + idx * 14, 35, 8, 11);
-        ctx.fillStyle = '#78350f';
-        ctx.fillRect(27 + idx * 14, 44, 10, 2);
-      });
-
-      // Wardrobe
-      ctx.fillStyle = '#8c5a3c';
-      ctx.fillRect(16, 72, 42, 74);
-      ctx.strokeStyle = '#5c3a21';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(16, 72, 42, 74);
-      ctx.fillStyle = '#fcd34d';
-      ctx.fillRect(34, 106, 2, 8);
-      ctx.fillRect(39, 106, 2, 8);
-
-      // Bed (Reflects Bed Upgrades)
-      const bedX = 212, bedY = 122;
-      if (state.bedLevel === 1) {
-        ctx.fillStyle = '#60a5fa';
-        ctx.fillRect(bedX, bedY + 16, 92, 14);
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(bedX + 68, bedY + 12, 20, 7);
-      } else if (state.bedLevel === 2) {
-        ctx.fillStyle = '#92400e';
-        ctx.fillRect(bedX - 2, bedY + 4, 96, 28);
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(bedX + 2, bedY + 6, 88, 14);
-        ctx.fillStyle = '#38bdf8';
-        ctx.fillRect(bedX + 2, bedY + 12, 58, 10);
-        ctx.fillStyle = '#fef3c7';
-        ctx.fillRect(bedX + 66, bedY + 3, 22, 8);
-      } else {
-        ctx.fillStyle = '#78350f';
-        ctx.fillRect(bedX - 8, bedY - 4, 104, 36);
-        ctx.fillStyle = '#fffbeb';
-        ctx.fillRect(bedX - 4, bedY + 2, 96, 18);
-        ctx.fillStyle = '#34d399';
-        ctx.fillRect(bedX - 4, bedY + 10, 64, 14);
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(bedX + 64, bedY - 1, 24, 9);
-      }
-
-      // Desk & Device
-      const deskX = 76, deskY = 114;
-      const isWideDesk = state.desk === 'mejaluas' || state.housing === 'apartemen' || state.housing === 'rumah';
-      const deskW = isWideDesk ? 96 : 68;
-      ctx.fillStyle = isWideDesk ? '#b45309' : '#92400e';
-      ctx.fillRect(deskX, deskY, deskW, 8);
-      ctx.fillRect(deskX + 4, deskY + 8, 6, 30);
-      ctx.fillRect(deskX + deskW - 10, deskY + 8, 6, 30);
-
-      const dev = DEVICES.find(d => d.id === state.device) || DEVICES[0];
-      if (dev.id === 'rakitpc') {
-        ctx.fillStyle = '#1e293b';
-        ctx.fillRect(deskX + 6, deskY - 26, 16, 26);
-        ctx.fillStyle = '#f43f5e';
-        ctx.fillRect(deskX + 9, deskY - 22, 3, 18);
-        ctx.fillStyle = '#334155';
-        ctx.fillRect(deskX + 28, deskY - 28, 36, 22);
-        ctx.fillStyle = powerOn ? '#38bdf8' : '#0f172a';
-        ctx.fillRect(deskX + 30, deskY - 26, 32, 18);
-      } else {
-        const lidColor = dev.id === 'pearbook' ? '#f1f5f9' : (dev.id === 'geming' ? '#312e81' : '#64748b');
-        ctx.fillStyle = lidColor;
-        ctx.fillRect(deskX + 22, deskY - 18, 26, 16);
-        ctx.fillStyle = powerOn ? '#38bdf8' : '#1e293b';
-        ctx.fillRect(deskX + 24, deskY - 16, 22, 12);
-      }
-
-      if (state.peripherals.includes('monitor') && isWideDesk) {
-        ctx.fillStyle = '#334155';
-        ctx.fillRect(deskX + 60, deskY - 24, 28, 18);
-        ctx.fillStyle = powerOn ? '#c084fc' : '#0f172a';
-        ctx.fillRect(deskX + 62, deskY - 22, 24, 14);
-      }
-
-      // Cooking Corner
-      if (state.cookingGear.length > 0) {
-        ctx.fillStyle = '#78716c';
-        ctx.fillRect(176, 124, 26, 22);
-        ctx.fillStyle = '#f43f5e';
-        ctx.fillRect(181, 114, 16, 10);
-      }
-
-      // 16-Bit Character Sprite (Gender, Hair/Hijab, Outfit)
-      const charX = 112, charY = 104;
-      ctx.fillStyle = '#fed7aa';
-      ctx.fillRect(charX + 6, charY, 14, 14);
-      ctx.fillStyle = '#1e293b';
-      ctx.fillRect(charX + 9, charY + 6, 2, 2);
-      ctx.fillRect(charX + 15, charY + 6, 2, 2);
-
-      if (state.gender === 'cewek' && state.hair === 'hijab') {
-        ctx.fillStyle = state.wardrobe.currentOutfit === 'formal' ? '#1d4ed8' : '#db2777';
-        ctx.fillRect(charX + 4, charY - 2, 18, 18);
-        ctx.fillStyle = '#fed7aa';
-        ctx.fillRect(charX + 7, charY + 2, 12, 11);
-        ctx.fillStyle = '#1e293b';
-        ctx.fillRect(charX + 9, charY + 6, 2, 2);
-        ctx.fillRect(charX + 15, charY + 6, 2, 2);
-      } else if (state.gender === 'cewek') {
-        ctx.fillStyle = '#292524';
-        ctx.fillRect(charX + 4, charY - 2, 18, 6);
-        ctx.fillRect(charX + 4, charY + 2, 3, 16);
-        ctx.fillRect(charX + 19, charY + 2, 3, 16);
-      } else if (state.hair === 'gondrong') {
-        ctx.fillStyle = '#292524';
-        ctx.fillRect(charX + 5, charY - 2, 16, 5);
-        ctx.fillRect(charX + 5, charY + 3, 2, 11);
-        ctx.fillRect(charX + 19, charY + 3, 2, 11);
-      } else {
-        ctx.fillStyle = '#292524';
-        ctx.fillRect(charX + 5, charY - 2, 16, 5);
-      }
-
-      let shirtColor = state.gender === 'cewek' ? '#fb7185' : '#38bdf8';
-      if (state.wardrobe.currentOutfit === 'formal') shirtColor = '#ffffff';
-      else if (state.wardrobe.currentOutfit === 'agency') shirtColor = '#f59e0b';
-
-      ctx.fillStyle = shirtColor;
-      ctx.fillRect(charX + 4, charY + 15, 18, 18);
-      if (state.wardrobe.currentOutfit === 'formal') {
-        ctx.fillStyle = '#0284c7';
-        ctx.fillRect(charX + 12, charY + 16, 2, 12);
-      }
-
-      ctx.fillStyle = state.wardrobe.currentOutfit === 'formal' ? '#1e293b' : '#2563eb';
-      ctx.fillRect(charX + 5, charY + 33, 7, 13);
-      ctx.fillRect(charX + 14, charY + 33, 7, 13);
-
-      // Blackout alert if token 0
-      if (!powerOn) {
-        ctx.fillStyle = 'rgba(30, 27, 24, 0.48)';
-        ctx.fillRect(0, 0, W, H);
-        ctx.fillStyle = '#fef08a';
-        ctx.font = '10px "Press Start 2P"';
-        ctx.fillText('TOKEN HABIS!', 98, 205);
-      }
-    }
-
-    /* ============================================================================
-       MAIN UI RENDERING
-    ============================================================================ */
-    function renderAll() {
-      if (!state) return;
-      clampStats();
-      const month = Math.floor((state.day - 1) / 30) + 1;
-      const dayOfMonth = ((state.day - 1) % 30) + 1;
-      const weekday = DAYS_NAME[(state.day - 1) % 7];
-      const house = HOUSING_CATALOG[state.housing];
-
-      document.getElementById('hudDate').textContent = `BLN ${month} • TGL ${dayOfMonth} (${weekday})`;
-      document.getElementById('hudWeather').innerHTML = `${state.weather.label} • <span class="text-emerald-700">${state.slotsLeft}/3 Slot</span>`;
-      document.getElementById('hudHousingBadge').textContent = house.name;
-      document.getElementById('hudToken').textContent = house.hasPLN ? '⚡ PLN Pascabayar' : `⚡ ${state.kwh} kWh`;
-
-      document.getElementById('hudEnergyVal').textContent = `${state.energy}%`;
-      document.getElementById('hudEnergyBar').style.width = `${state.energy}%`;
-      document.getElementById('hudStressVal').textContent = `${state.stress}%`;
-      document.getElementById('hudStressBar').style.width = `${state.stress}%`;
-
-      document.getElementById('phoneClock').textContent = `H${state.day} (${weekday}) • 5G 🔋94%`;
-      document.getElementById('roomJobTag').textContent = state.job ? `💼 ${state.job.title}` : `🎓 ${state.name} (Jobseeker)`;
-
-      const chips = [];
-      if (state.job) {
-        chips.push(`<span class="bg-emerald-100 border border-emerald-600 text-emerald-900 px-2 py-0.5 rounded-md">💰 Gajian ${state.paydayIn} hr lagi</span>`);
-      }
-      if (state.pendingComps.length > 0) {
-        chips.push(`<span class="bg-amber-100 border border-amber-600 text-amber-900 px-2 py-0.5 rounded-md">🏆 ${state.pendingComps.length} Lomba Nunggu Hasil</span>`);
-      }
-      if (state.gender === 'cewek' && state.isPeriod) {
-        chips.push(`<span class="bg-rose-100 border border-rose-600 text-rose-900 px-2 py-0.5 rounded-md">🩸 Fase Haid (Stres mudah naik)</span>`);
-      }
-      if (state.sick) {
-        const sickLabel = state.sick === 'maag' ? '🤢 Sakit Maag' : '🤧 Masuk Angin';
-        chips.push(`<span class="bg-red-500 text-white px-2 py-0.5 rounded-md">${sickLabel}</span>`);
-      }
-      document.getElementById('hudStatusChips').innerHTML = chips.join('');
-
-      setSpeech(state.lastSpeech.icon, state.lastSpeech.title, state.lastSpeech.text);
-      updateUnreadBadge();
-      renderRoomCanvas();
-      saveGame();
-    }
-
-    /* ============================================================================
-       ACTION SHEETS (KOS & DAPUR / KERJA & LOMBA / WARDROBE / SUPERMARKET)
-    ============================================================================ */
-    function openActionSheet(tab) {
-      const sheet = document.getElementById('actionSheet');
-      const title = document.getElementById('sheetTitle');
-      const body = document.getElementById('sheetBody');
-      sheet.classList.remove('hidden');
-
-      if (tab === 'wardrobe') {
-        title.textContent = '👕 LEMARI PAKAIAN & CUCI';
-        const w = state.wardrobe;
-        const formalLabel = state.gender === 'cewek' ? 'Blouse & Rok/Celana Formal' : 'Kemeja & Celana Formal';
-        const agencyLabel = state.gender === 'cewek' ? 'Cardigan / Blazer Agensi' : 'Jaket Coach / Hoodie Agensi';
-        body.innerHTML = `
-          <div class="cozy-card p-3 space-y-2">
-            <div class="text-amber-900 font-bold">Outfit Dipakai Sekarang: <span class="uppercase text-emerald-700">${w.currentOutfit}</span></div>
-            <div class="grid grid-cols-3 gap-2 pt-1">
-              <button onclick="changeOutfit('casual')" class="pixel-btn ${w.currentOutfit === 'casual' ? 'choice-selected' : 'bg-stone-200 text-stone-900'} py-2 text-sm font-bold">👕 Santai (${w.casualClean})</button>
-              <button onclick="changeOutfit('formal')" class="pixel-btn ${w.currentOutfit === 'formal' ? 'choice-selected' : 'bg-sky-200 text-sky-950'} py-2 text-sm font-bold">👔 Formal (${w.formalClean})</button>
-              <button onclick="changeOutfit('agency')" class="pixel-btn ${w.currentOutfit === 'agency' ? 'choice-selected' : 'bg-amber-200 text-amber-950'} py-2 text-sm font-bold">🧥 Agensi (${w.agencyClean})</button>
-            </div>
-          </div>
-
-          <div class="cozy-card p-3 space-y-1.5 text-base">
-            <div class="font-bold text-stone-900">Stok Lemari ${state.name}:</div>
-            <div>• ${formalLabel}: <span class="text-emerald-700 font-bold">${w.formalClean} Bersih</span> / <span class="text-rose-700 font-bold">${w.formalDirty} Kotor</span></div>
-            <div>• ${agencyLabel}: <span class="text-emerald-700 font-bold">${w.agencyClean} Bersih</span> / <span class="text-rose-700 font-bold">${w.agencyDirty} Kotor</span></div>
-            <div>• Baju Santai Kos: <span class="text-emerald-700 font-bold">${w.casualClean} Bersih</span> / <span class="text-rose-700 font-bold">${w.casualDirty} Kotor</span></div>
-            <div class="text-sm text-stone-600 pt-1">*Kantor formal mewajibkan punya min. 3 stel baju formal di lemari.</div>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2.5">
-            <button onclick="washClothes('self')" class="pixel-btn bg-indigo-500 border-2 border-indigo-900 p-3 text-left text-white">
-              <div class="font-bold">🧼 Cuci & Setrika</div>
-              <div class="text-xs text-indigo-100">Gratis • 1 Slot • -2 kWh</div>
-            </button>
-            <button onclick="washClothes('laundry')" class="pixel-btn bg-teal-500 border-2 border-teal-900 p-3 text-left text-white">
-              <div class="font-bold">🧺 Laundry Kiloan</div>
-              <div class="text-xs text-teal-100">Rp 18.000 • Tanpa Slot</div>
-            </button>
-          </div>
-        `;
-        return;
-      }
-
-      if (tab === 'kos') {
-        title.textContent = '🛏️ AKTIVITAS KOS & DAPUR';
-        const p = state.pantry;
-        const hasPanci = state.cookingGear.includes('panci');
-        const hasRice = state.cookingGear.includes('ricecooker');
-        const hasKompor = state.cookingGear.includes('kompor');
-
-        body.innerHTML = `
-          <button onclick="sleepNextDay()" class="pixel-btn w-full bg-indigo-500 hover:bg-indigo-400 border-2 border-indigo-950 p-3.5 flex items-center justify-between text-white">
-            <div class="text-left">
-              <div class="font-pixel text-[10px]">🌙 TIDUR & LANJUT HARI ESOK</div>
-              <div class="text-sm text-indigo-100 mt-1">Pulihkan energi sesuai kualitas kasur & AC</div>
-            </div>
-            <span class="text-2xl">💤</span>
-          </button>
-
-          <div class="cozy-card p-3 space-y-2.5">
-            <div class="flex justify-between items-center">
-              <span class="font-bold text-amber-900">🍳 Masak Sendiri di Kos (Lebih Hemat!)</span>
-              <button onclick="openSupermarket()" class="bg-emerald-500 border-2 border-emerald-900 px-2.5 py-1 rounded-lg text-sm font-bold text-emerald-950">🛒 Supermarket</button>
-            </div>
-            <div class="text-sm text-stone-700">
-              Stok Dapur: Mi (${p.mie}) • Telur (${p.telur}) • Beras (${p.beras} porsi) • Sayur/Lauk (${p.sayur}) • Bumbu (${p.bumbu})
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-              <button onclick="cookMeal('mie')" ${!hasPanci || p.mie < 1 ? 'disabled' : ''} class="pixel-btn bg-amber-100 border-2 border-amber-700 p-2.5 text-left">
-                <div class="font-bold text-stone-900">🍜 Masak Mi + Telur</div>
-                <div class="text-xs text-stone-700">${hasPanci ? 'Butuh 1 Mi (+Telur opsional)' : 'Wajib beli Panci Listrik'}</div>
-              </button>
-              <button onclick="cookMeal('lengkap')" ${!hasRice || !hasKompor || p.beras < 1 || p.sayur < 1 || p.bumbu < 1 ? 'disabled' : ''} class="pixel-btn bg-emerald-100 border-2 border-emerald-700 p-2.5 text-left">
-                <div class="font-bold text-emerald-950">🍛 Nasi + Tumis Sayur Lauk</div>
-                <div class="text-xs text-emerald-800">${hasRice && hasKompor ? 'Energi +45% & Sehat!' : 'Wajib Rice Cooker & Kompor'}</div>
-              </button>
-            </div>
-          </div>
-
-          <div class="cozy-card p-3 space-y-2">
-            <div class="font-bold text-amber-900">🍽️ Jajan Luar (Praktis Tanpa Masak)</div>
-            <div class="grid grid-cols-3 gap-2">
-              <button onclick="buyFood('warkop', 13000, 24, -4)" class="pixel-btn bg-amber-200 border-2 border-amber-700 p-2 text-center">
-                <div class="text-lg">🍜</div>
-                <div class="text-sm font-bold text-stone-900">Indomie Warkop</div>
-                <div class="text-xs font-bold text-amber-900">Rp 13rb</div>
-              </button>
-              <button onclick="buyFood('warteg', 16000, 38, -3)" class="pixel-btn bg-emerald-200 border-2 border-emerald-700 p-2 text-center">
-                <div class="text-lg">🍱</div>
-                <div class="text-sm font-bold text-stone-900">Nasi Warteg</div>
-                <div class="text-xs font-bold text-emerald-900">Rp 16rb</div>
-              </button>
-              <button onclick="buyFood('kopi', 24000, 15, -16)" class="pixel-btn bg-rose-200 border-2 border-rose-700 p-2 text-center">
-                <div class="text-lg">🧋</div>
-                <div class="text-sm font-bold text-stone-900">Kopi Kekinian</div>
-                <div class="text-xs font-bold text-rose-900">Rp 24rb (-Stres)</div>
-              </button>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2.5">
-            <button onclick="useMedicine()" ${p.obat < 1 ? 'disabled' : ''} class="pixel-btn bg-teal-100 border-2 border-teal-700 p-3 text-left">
-              <div class="font-bold text-teal-950">💊 Minum Obat (${p.obat})</div>
-              <div class="text-xs text-teal-800">Sembuhkan Masuk Angin/Maag</div>
-            </button>
-            ${state.gender === 'cewek' ? `
-              <button onclick="usePeriodCare()" ${p.pembalut < 1 ? 'disabled' : ''} class="pixel-btn bg-pink-100 border-2 border-pink-700 p-3 text-left">
-                <div class="font-bold text-pink-950">🩸 Pembalut & Kompres (${p.pembalut})</div>
-                <div class="text-xs text-pink-800">Redakan nyeri & stres haid</div>
-              </button>
-            ` : `
-              <button onclick="relaxAtKos()" class="pixel-btn bg-purple-100 border-2 border-purple-700 p-3 text-left">
-                <div class="font-bold text-purple-950">🎮 Santai / Nonton (1 Slot)</div>
-                <div class="text-xs text-purple-800">Kurangi stres secara gratis</div>
-              </button>
-            `}
-          </div>
-          ${state.gender === 'cewek' ? `
-            <button onclick="relaxAtKos()" class="pixel-btn w-full bg-purple-100 border-2 border-purple-700 p-2.5 text-center font-bold text-purple-950">
-              🎬 Santai & Istirahat di Kos (1 Slot • Turunkan Stres)
-            </button>
-          ` : ''}
-        `;
-        return;
-      }
-
-      if (tab === 'kerja') {
-        title.textContent = '💼 KERJA, FREELANCE & LOMBA';
-        generateCompetitions();
-        const isWeekend = ((state.day - 1) % 7) >= 5;
-
-        body.innerHTML = `
-          <div class="cozy-card p-3 space-y-2">
-            <div class="font-bold text-emerald-800">🏢 Pekerjaan Utama</div>
-            ${state.job ? `
-              <div class="text-base text-stone-900 font-bold">${state.job.title} (${state.job.portal})</div>
-              <div class="text-sm text-stone-700">Hari kerja bulan ini: <span class="text-amber-800 font-bold">${state.unpaidWorkDays} hari</span> • Gajian ${state.paydayIn} hari lagi</div>
-              <button onclick="doWorkShift()" ${isWeekend ? 'disabled' : ''} class="pixel-btn w-full bg-emerald-500 border-2 border-emerald-950 py-3 font-bold text-emerald-950">
-                ${isWeekend ? '🏖️ Akhir Pekan (Kantor Libur)' : `💼 Berangkat Kerja Shift (1 Slot • -${state.job.energy} Energi)`}
-              </button>
-            ` : `
-              <div class="text-sm text-stone-700">Kamu belum punya pekerjaan tetap. Buka aplikasi <b>LokerHub</b> di HP untuk melamar!</div>
-            `}
-          </div>
-
-          <div class="grid grid-cols-2 gap-2.5">
-            <button onclick="startFreelanceGig()" class="pixel-btn bg-sky-200 border-2 border-sky-800 p-3 text-left">
-              <div class="font-bold text-sky-950">🎨 Proyek Freelance</div>
-              <div class="text-xs text-sky-900">1 Slot • Cair 1 hari setelah ACC</div>
-            </button>
-            <button onclick="uploadMicrostok()" class="pixel-btn bg-amber-200 border-2 border-amber-800 p-3 text-left">
-              <div class="font-bold text-amber-950">🖼️ Upload MicroStok</div>
-              <div class="text-xs text-amber-900">1 Slot • Saldo: ${formatRp(state.microstokBalance)}</div>
-            </button>
-          </div>
-          ${state.microstokBalance >= 100000 ? `
-            <button onclick="withdrawMicrostok()" class="pixel-btn w-full bg-emerald-500 border-2 border-emerald-900 py-2 text-sm font-bold text-emerald-950">
-              💸 Tarik Saldo MicroStok (${formatRp(state.microstokBalance)}) ke JagoanBank
-            </button>
-          ` : ''}
-
-          <div class="cozy-card p-3 space-y-2.5">
-            <div class="flex justify-between items-center">
-              <span class="font-bold text-amber-900">🏆 Sayembara Desain Aktif</span>
-              <span class="text-xs text-stone-600 font-bold">Cair H+5 • 1x Ikut</span>
-            </div>
-            ${state.availableComps.map(c => `
-              <div class="bg-amber-50 border-2 border-amber-700/40 rounded-xl p-2.5 space-y-1.5">
-                <div class="flex justify-between items-start gap-2">
-                  <div class="font-bold text-stone-900 text-base leading-tight">${c.title}</div>
-                  ${c.isIntl
-                    ? `<span class="bg-indigo-100 border border-indigo-600 text-indigo-900 px-2 py-0.5 rounded text-xs font-bold shrink-0">🌍 $${c.usd} (Kena Pajak)</span>`
-                    : `<span class="bg-emerald-100 border border-emerald-600 text-emerald-900 px-2 py-0.5 rounded text-xs font-bold shrink-0">🇮🇩 ${formatRp(c.grossIdr)}</span>`
-                  }
-                </div>
-                <div class="text-xs text-stone-700">
-                  Syarat: Device Lv.${c.reqDevice} ${c.reqEnglish ? '• Kursus English' : ''} ${c.reqCourse ? `• Kursus ${c.reqCourse.toUpperCase()}` : ''}
-                </div>
-                <button onclick="enterCompetition('${c.id}')" class="pixel-btn w-full bg-amber-400 hover:bg-amber-300 border-2 border-amber-900 py-1.5 text-sm font-bold text-amber-950">
-                  🚀 Kerjakan & Submit Karya (1 Slot)
-                </button>
-              </div>
-            `).join('')}
-          </div>
-        `;
-      }
-    }
-
-    function closeActionSheet() {
-      document.getElementById('actionSheet').classList.add('hidden');
-    }
-
-    /* ============================================================================
-       SUPERMARKET MODAL
-    ============================================================================ */
-    function openSupermarket() {
-      document.getElementById('sheetTitle').textContent = '🛒 SUPERMARKET INDOMART';
-      const p = state.pantry;
-      const items = [
-        { key: 'mie', name: 'Mi Instan (1 Paket Isi 5)', qty: 5, price: 16000, desc: 'Penyelamat tanggal tua.' },
-        { key: 'telur', name: 'Telur Ayam (10 Butir)', qty: 10, price: 28000, desc: 'Protein murah anak kos.' },
-        { key: 'beras', name: 'Beras Pulen 5kg (15 Porsi)', qty: 15, price: 68000, desc: 'Wajib punya Rice Cooker.' },
-        { key: 'sayur', name: 'Sayur Segar & Lauk (5 Porsi)', qty: 5, price: 25000, desc: 'Jaga kesehatan & anti maag.' },
-        { key: 'bumbu', name: 'Minyak, Bumbu, Gula & Garam', qty: 8, price: 24000, desc: 'Stok dapur untuk menumis.' },
-        { key: 'obat', name: 'Herbal Masuk Angin & Obat Maag', qty: 2, price: 15000, desc: 'Sedia payung sebelum sakit.' }
-      ];
-      if (state.gender === 'cewek') {
-        items.push({ key: 'pembalut', name: 'Pembalut & Kompres Hangat', qty: 4, price: 22000, desc: 'Meredam nyeri & stres saat haid.' });
-      }
-
-      document.getElementById('sheetBody').innerHTML = `
-        <div class="text-sm text-stone-800 bg-amber-100 p-2.5 rounded-xl border border-amber-700/40">
-          Pembayaran langsung auto-debit rekening <b>JagoanBank</b>.
-        </div>
-        ${items.map(it => `
-          <div class="cozy-card p-3 flex items-center justify-between gap-3">
-            <div>
-              <div class="font-bold text-stone-900">${it.name}</div>
-              <div class="text-sm text-stone-700">${it.desc} • Stok: <b>${p[it.key]}</b></div>
-            </div>
-            <button onclick="buyGrocery('${it.key}', ${it.qty}, ${it.price}, '${it.name}')" class="pixel-btn bg-emerald-500 border-2 border-emerald-900 px-3 py-2 text-sm font-bold text-emerald-950 shrink-0">
-              ${formatRp(it.price)}
-            </button>
-          </div>
-        `).join('')}
-        <button onclick="openActionSheet('kos')" class="pixel-btn w-full bg-stone-300 border-2 border-stone-700 py-2.5 text-sm font-bold text-stone-900">← Kembali ke Kos</button>
-      `;
-    }
-
-    function buyGrocery(key, qty, price, label) {
-      if (state.balance < price) return showToast('❌', 'Saldo JagoanBank tidak cukup!');
-      addTransaction(`Supermarket: ${label}`, -price);
-      state.pantry[key] += qty;
-      showToast('🛒', `Beli ${label} berhasil!`);
-      openSupermarket();
-      renderAll();
-    }
-
-    /* ============================================================================
-       DAILY SURVIVAL ACTIONS
-    ============================================================================ */
-    function changeOutfit(type) {
-      const w = state.wardrobe;
-      if (type === 'formal' && w.formalClean < 1) return showToast('❌', 'Tidak ada baju formal bersih! Cuci dulu.');
-      if (type === 'agency' && w.agencyClean < 1) return showToast('❌', 'Tidak ada jaket/cardigan bersih!');
-      if (type === 'casual' && w.casualClean < 1) return showToast('❌', 'Baju santai habis! Cuci dulu.');
-      w.currentOutfit = type;
-      showToast('👕', `Ganti outfit ke mode ${type.toUpperCase()}`);
-      openActionSheet('wardrobe');
-      renderAll();
-    }
-
-    function washClothes(method) {
-      const w = state.wardrobe;
-      const totalDirty = w.formalDirty + w.agencyDirty + w.casualDirty;
-      if (totalDirty === 0) return showToast('✨', 'Semua bajumu sudah bersih!');
-
-      if (method === 'self') {
-        if (state.slotsLeft < 1) return showToast('⏳', 'Slot waktu hari ini habis!');
-        const house = HOUSING_CATALOG[state.housing];
-        if (!house.hasPLN && state.kwh < 2) return showToast('⚡', 'Token listrik tidak cukup untuk setrika!');
-        state.slotsLeft -= 1;
-        if (!house.hasPLN) state.kwh -= 2;
-        state.energy -= 8;
-        setSpeech('🧼', 'CUCI & SETRIKA SENDIRI', 'Hemat ongkos laundry! Semua baju kembali bersih & wangi.');
-      } else {
-        if (state.balance < 18000) return showToast('❌', 'Saldo JagoanBank kurang dari Rp 18.000!');
-        addTransaction('Laundry Kiloan Dekat Kos', -18000);
-        setSpeech('🧺', 'LAUNDRY KILOAN', 'Praktis tanpa capek! Semua pakaian kotor sudah bersih.');
-      }
-      w.formalClean += w.formalDirty; w.formalDirty = 0;
-      w.agencyClean += w.agencyDirty; w.agencyDirty = 0;
-      w.casualClean += w.casualDirty; w.casualDirty = 0;
-      closeActionSheet();
-      renderAll();
-    }
-
-    function cookMeal(mode) {
-      const house = HOUSING_CATALOG[state.housing];
-      if (!house.hasPLN && state.kwh < 1) return showToast('⚡', 'Listrik kos mati! Isi token di JagoanBank dulu.');
-      if (!house.hasPLN) state.kwh -= 1;
-
-      if (mode === 'mie') {
-        state.pantry.mie -= 1;
-        let bonusEgg = 0;
-        if (state.pantry.telur > 0) {
-          state.pantry.telur -= 1;
-          bonusEgg = 8;
-        }
-        state.energy += 22 + bonusEgg;
-        state.stress -= 3;
-        if (Math.random() < 0.16 && !state.sick) {
-          state.sick = 'maag';
-          setSpeech('🤢', 'KESERINGAN MI INSTAN', 'Perut perih kena gejala maag! Coba stok sayur & lauk.');
-        } else {
-          setSpeech('🍜', 'MASAK SENDIRI DI KOS', `Mi instan hangat${bonusEgg ? ' + telur rebus' : ''} selesai! Jauh lebih hemat daripada jajan.`);
-        }
-      } else {
-        state.pantry.beras -= 1;
-        state.pantry.sayur -= 1;
-        state.pantry.bumbu -= 1;
-        if (state.pantry.telur > 0) state.pantry.telur -= 1;
-        state.energy += 45;
-        state.stress -= 8;
-        if (state.sick === 'maag') state.sick = null;
-        setSpeech('🍛', 'MASAKAN RUMAHAN BERGIZI', 'Nasi hangat + tumis sayur & lauk! Badan terasa fit dan hemat banget.');
-      }
-      closeActionSheet();
-      renderAll();
-    }
-
-    function buyFood(type, price, energyGain, stressChange) {
-      if (state.balance < price) return showToast('❌', 'Saldo JagoanBank tidak cukup!');
-      addTransaction(`Jajan: ${type.toUpperCase()}`, -price);
-      const maleBonus = state.gender === 'cowok' ? -4 : 0;
-      state.energy += energyGain + maleBonus;
-      state.stress += stressChange;
-      setSpeech('🍽️', 'MAKAN DI LUAR', `Praktis tanpa cuci piring! Energi bertambah, saldo berkurang ${formatRp(price)}.`);
-      closeActionSheet();
-      renderAll();
-    }
-
-    function useMedicine() {
-      if (state.pantry.obat < 1) return;
-      state.pantry.obat -= 1;
-      state.sick = null;
-      state.energy += 15;
-      setSpeech('💊', 'MINUM OBAT HERBAL', 'Badan terasa jauh lebih enakan dan sakit mereda!');
-      closeActionSheet();
-      renderAll();
-    }
-
-    function usePeriodCare() {
-      if (state.pantry.pembalut < 1) return;
-      state.pantry.pembalut -= 1;
-      state.stress -= 18;
-      state.energy += 12;
-      setSpeech('🩸', 'PERAWATAN NYERI HAID', 'Kompres hangat & pembalut bikin kram perut jauh lebih nyaman.');
-      closeActionSheet();
-      renderAll();
-    }
-
-    function relaxAtKos() {
-      if (state.slotsLeft < 1) return showToast('⏳', 'Slot waktu habis! Saatnya tidur.');
-      state.slotsLeft -= 1;
-      const bonus = state.subs.includes('netplik') ? 10 : 0;
-      state.stress -= (16 + bonus);
-      state.energy += 10;
-      setSpeech('🎬', 'SANTAI DI KOS', `Nonton & rebahan sejenak${bonus ? ' lewat Netplik HD' : ''}. Pikiran kembali segar!`);
-      closeActionSheet();
-      renderAll();
-    }
-
-    function doWorkShift() {
-      if (!state.job) return;
-      if (state.slotsLeft < 1) return showToast('⏳', 'Slot waktu hari ini sudah habis!');
-      if (state.energy < state.job.energy) return showToast('⚡', 'Energi terlalu rendah! Makan atau tidur dulu.');
-
-      const w = state.wardrobe;
-      let dressPenalty = false;
-      if (state.job.dress === 'formal') {
-        if (w.formalClean < 1) return showToast('👔', 'Kamu butuh Baju Formal bersih untuk berangkat!');
-        w.formalClean -= 1;
-        w.formalDirty += 1;
-        w.currentOutfit = 'formal';
-        if ((w.formalClean + w.formalDirty) < 3) dressPenalty = true;
-      } else if (state.job.dress === 'agency') {
-        if (w.agencyClean >= 1) {
-          w.agencyClean -= 1;
-          w.agencyDirty += 1;
-          w.currentOutfit = 'agency';
-        } else {
-          w.casualClean = Math.max(0, w.casualClean - 1);
-          w.casualDirty += 1;
-          w.currentOutfit = 'casual';
-        }
-      }
-
-      const veh = VEHICLES.find(v => v.id === state.vehicle) || VEHICLES[0];
-      if (!state.job.isIntl && state.balance >= veh.commuteCost) {
-        addTransaction(`Transport Kerja (${veh.name})`, -veh.commuteCost);
-      }
-      if (!state.job.isIntl && state.weather.rain && !w.hasRaincoat && veh.id !== 'krl') {
-        if (Math.random() < 0.35 && !state.sick) {
-          state.sick = 'masuk_angin';
-        }
-      }
-
-      closeActionSheet();
-      launchDesignMiniGame(`SHIFT: ${state.job.title.toUpperCase()}`, 3, (scoreRatio) => {
-        state.slotsLeft -= 1;
-        const house = HOUSING_CATALOG[state.housing];
-        const chairSave = state.chair === 'kursiergo' ? 5 : 0;
-        const energyCost = Math.max(12, state.job.energy + (state.job.isIntl ? 0 : house.commuteEnergy - veh.energySave) - chairSave);
-        state.energy -= energyCost;
-
-        let stressGain = state.job.stress;
-        if (state.subs.includes('spotipie')) stressGain -= 3;
-        if (state.peripherals.includes('keyboard')) stressGain -= 3;
-        if (state.gender === 'cewek' && state.isPeriod) stressGain += 6;
-        state.stress += Math.max(4, stressGain);
-
-        state.unpaidWorkDays += 1;
-        state.reputation += scoreRatio >= 0.66 ? 2 : 1;
-
-        if (dressPenalty) {
-          state.reputation = Math.max(0, state.reputation - 3);
-          setSpeech('⚠️', 'TEGURAN HRD DRESS CODE', `Shift dicatat (${state.unpaidWorkDays} hari), tapi ${state.name} ditegur karena stok baju formal kurang dari 3 stel!`);
-        } else {
-          setSpeech('💼', 'SHIFT KERJA SELESAI', `Absensi ${state.name} tercatat (${state.unpaidWorkDays} hari kerja). Gaji akan ditransfer saat tanggal gajian!`);
-        }
-        renderAll();
-      });
-    }
-
-    function startFreelanceGig() {
-      if (state.slotsLeft < 1) return showToast('⏳', 'Slot waktu hari ini habis!');
-      if (state.energy < 22) return showToast('⚡', 'Energi kurang! Makan atau istirahat dulu.');
-      const house = HOUSING_CATALOG[state.housing];
-      if (!house.hasPLN && state.kwh < 2 && state.device !== 'pearbook') {
-        return showToast('⚡', 'Listrik mati & baterai laptop habis! Isi token dulu.');
-      }
-
-      closeActionSheet();
-      launchDesignMiniGame('PROYEK FREELANCE KLIEN', 3, (scoreRatio) => {
-        state.slotsLeft -= 1;
-        if (!house.hasPLN && state.device !== 'pearbook') state.kwh -= 2;
-        state.energy -= 22;
-        state.stress += (state.gender === 'cewek' && state.isPeriod) ? 16 : 11;
-
-        const dev = DEVICES.find(d => d.id === state.device) || DEVICES[0];
-        const basePay = 250000 + (dev.tier * 95000) + (state.completedCourses.length * 120000);
-        const finalPay = Math.round(basePay * (0.7 + scoreRatio * 0.6));
-
-        state.pendingComps.push({
-          id: 'fl_' + Date.now(),
-          title: 'Invoice Freelance Klien',
-          isIntl: false,
-          usd: 0,
-          rewardIdr: finalPay,
-          daysLeft: 1,
-          guaranteedWin: true
-        });
-        state.portfolio.push({ id: 'p_' + Date.now(), title: `Proyek Klien (${formatRp(finalPay)})`, tag: 'basic' });
-        setSpeech('🎨', 'FILE FINAL DIKIRIM KE KLIEN', `Klien puas dengan hasil karya ${state.name}! Pembayaran ${formatRp(finalPay)} cair besok.`);
-        renderAll();
-      });
-    }
-
-    function uploadMicrostok() {
-      if (state.slotsLeft < 1) return showToast('⏳', 'Slot waktu habis!');
-      if (state.energy < 18) return showToast('⚡', 'Energi terlalu rendah!');
-      state.slotsLeft -= 1;
-      state.energy -= 18;
-      state.stress += 7;
-      const earn = 35000 + (state.peripherals.includes('pentab') ? 25000 : 0) + (state.completedCourses.length * 15000);
-      state.microstokBalance += earn;
-      setSpeech('🖼️', 'ASET MICROSTOK TERUPLOAD', `Royalti bertambah +${formatRp(earn)} (Total: ${formatRp(state.microstokBalance)}). Minimal tarik Rp 100rb.`);
-      closeActionSheet();
-      renderAll();
-    }
-
-    function withdrawMicrostok() {
-      const amt = state.microstokBalance;
-      if (amt < 100000) return;
-      state.microstokBalance = 0;
-      addTransaction('Payout Royalti MicroStok', amt);
-      showToast('💸', `Cair ${formatRp(amt)} ke JagoanBank!`);
-      openActionSheet('kerja');
-      renderAll();
-    }
-
-    function enterCompetition(compId) {
-      const idx = state.availableComps.findIndex(c => c.id === compId);
-      if (idx === -1) return;
-      const comp = state.availableComps[idx];
-      const dev = DEVICES.find(d => d.id === state.device) || DEVICES[0];
-
-      if (state.slotsLeft < 1) return showToast('⏳', 'Slot waktu hari ini habis!');
-      if (state.energy < 25) return showToast('⚡', 'Energi kurang untuk ikut lomba!');
-      if (dev.tier < comp.reqDevice) return showToast('💻', `Spesifikasi laptop/PC kurang tinggi (Butuh Lv.${comp.reqDevice})!`);
-      if (comp.reqEnglish && !state.completedCourses.includes('english')) return showToast('🌐', 'Wajib lulus kursus Bahasa Inggris dulu!');
-      if (comp.reqCourse && !state.completedCourses.includes(comp.reqCourse)) return showToast('📚', `Wajib lulus kursus ${comp.reqCourse.toUpperCase()} dulu!`);
-
-      closeActionSheet();
-      launchDesignMiniGame(`LOMBA: ${comp.title.toUpperCase()}`, 4, (scoreRatio) => {
-        state.slotsLeft -= 1;
-        state.energy -= 25;
-        state.stress += (state.gender === 'cewek' && state.isPeriod) ? 18 : 13;
-
-        state.usedCompSignatures.push(comp.signature);
-        state.availableComps.splice(idx, 1);
-        generateCompetitions();
-
-        const winChance = 0.25 + (scoreRatio * 0.5) + (dev.bonusScore * 0.005);
-        const isWinner = Math.random() < winChance;
-
-        state.pendingComps.push({
-          id: comp.id,
-          title: comp.title,
-          isIntl: comp.isIntl,
-          usd: comp.usd,
-          grossIdr: comp.grossIdr,
-          rewardIdr: isWinner ? comp.netIdr : 0,
-          daysLeft: 5,
-          guaranteedWin: isWinner
-        });
-
-        state.portfolio.push({ id: 'p_' + Date.now(), title: `Karya Lomba: ${comp.title}`, tag: comp.reqCourse || 'basic' });
-        setSpeech('🏆', 'KARYA LOMBA TERKIRIM!', `Pengumuman juri akan keluar 5 hari lagi. Lomba ini sudah ditutup dari daftar aktif.`);
-        renderAll();
-      });
-    }
-
-    function sleepNextDay() {
-      closeActionSheet();
-      state.day += 1;
-      state.slotsLeft = 3;
-      state.weather = WEATHERS[Math.floor(Math.random() * WEATHERS.length)];
-
-      const house = HOUSING_CATALOG[state.housing];
-      const maxRecover = state.bedLevel === 3 ? 100 : (state.bedLevel === 2 ? 90 : 76);
-      const acBonus = (state.coolLevel >= 2 || house.acIncluded) ? 10 : 0;
-      const sickPenalty = state.sick ? -20 : 0;
-      state.energy = Math.min(100, Math.max(45, maxRecover + acBonus + sickPenalty));
-      state.stress = Math.max(0, state.stress - 8 + house.stressMod);
-
-      if (!house.hasPLN) {
-        const acDrain = state.coolLevel >= 2 ? 2 : 1;
-        state.kwh = Math.max(0, state.kwh - acDrain);
-      }
-
-      if (state.gender === 'cewek') {
-        state.cycleDay = (state.cycleDay % 28) + 1;
-        state.isPeriod = state.cycleDay >= 25;
-        if (state.isPeriod && state.cycleDay === 25) {
-          pushChatMessage('ibu', 'Ibu di Kampung ❤️', 'Keluarga', `Assalamualaikum ${state.name}, kalau lagi datang bulan jaga kesehatan ya Nak. Jangan lupa sedia pembalut & minuman hangat.`);
-        }
-      }
-
-      // Pending Competitions & Freelance Payouts (H+5)
-      const stillPending = [];
-      state.pendingComps.forEach(item => {
-        item.daysLeft -= 1;
-        if (item.daysLeft <= 0) {
-          if (item.guaranteedWin && item.rewardIdr > 0) {
-            addTransaction(`Cair: ${item.title}`, item.rewardIdr);
-            unlockTrophy('first_win', 'Juara Sayembara Desain');
-            const taxNote = item.isIntl
-              ? `Selamat ${state.name}! Hadiah $${item.usd} (${formatRp(item.grossIdr)}) dipotong pajak & biaya kurs 25%. Bersih masuk rekening: ${formatRp(item.rewardIdr)}!`
-              : `Selamat ${state.name}! Dana sebesar ${formatRp(item.rewardIdr)} sudah ditransfer ke JagoanBank.`;
-            pushChatMessage('panitia', 'Panitia & Klien Resmi', 'Notifikasi Hadiah', `🎉 ${item.title}: ${taxNote}`);
-          } else {
-            pushChatMessage('panitia', 'Panitia & Klien Resmi', 'Info Sayembara', `Halo ${state.name}, terima kasih telah berpartisipasi di ${item.title}. Karyamu belum juara kali ini, tetap semangat berkarya!`);
-          }
-        } else {
-          stillPending.push(item);
-        }
-      });
-      state.pendingComps = stillPending;
-
-      // Tunas Investment Redemption Delay
-      const remainingTunas = [];
-      state.tunas.pendingWithdrawals.forEach(w => {
-        w.daysLeft -= 1;
-        if (w.daysLeft <= 0) {
-          addTransaction('Pencairan Reksadana Tunas', w.amount);
-          pushChatMessage('tunas_bot', 'Tunas Investasi', 'Keuangan', `Halo ${state.name}, pencairan dana sebesar ${formatRp(w.amount)} telah masuk ke saldo JagoanBank.`);
-        } else {
-          remainingTunas.push(w);
-        }
-      });
-      state.tunas.pendingWithdrawals = remainingTunas;
-
-      if (state.tunas.pasarUang > 0) state.tunas.pasarUang = Math.round(state.tunas.pasarUang * 1.0002);
-      if (state.tunas.saham > 0) {
-        const swing = 1 + ((Math.random() * 0.04) - 0.016);
-        state.tunas.saham = Math.max(0, Math.round(state.tunas.saham * swing));
-      }
-
-      // Payday Cycle (Every 30 days)
-      if (state.job) {
-        state.paydayIn -= 1;
-        if (state.paydayIn <= 0) {
-          const expectedDays = 20;
-          const ratio = Math.min(1.1, Math.max(0.2, state.unpaidWorkDays / expectedDays));
-          const grossSalary = Math.round(state.job.salary * ratio);
-          const bpjsTax = Math.round(grossSalary * 0.03);
-          const netSalary = grossSalary - bpjsTax;
-          addTransaction(`Gaji Bulanan: ${state.job.title}`, netSalary);
-          unlockTrophy('first_payday', 'Gajian Pertama Anak Rantau');
-          pushChatMessage('hrd', 'HRD & Finance Kantor', 'Perusahaan', `Halo ${state.name}, Slip Gaji Bulan Ini (${state.unpaidWorkDays} hari hadir): Gaji bersih ${formatRp(netSalary)} sudah ditransfer ke JagoanBank!`);
-          state.unpaidWorkDays = 0;
-          state.paydayIn = 30;
-        }
-      }
-
-      // Monthly Rent & Subscriptions
-      state.rentDueIn -= 1;
-      if (state.rentDueIn === 3 && !house.isOwned) {
-        pushChatMessage('ibu_kos', 'Ibu Kos', 'Hunian', `Halo ${state.name}, mengingatkan 3 hari lagi jatuh tempo sewa ${house.name} sebesar ${formatRp(house.rent)} ya.`);
-      }
-      if (state.rentDueIn <= 0) {
-        state.rentDueIn = 30;
-        if (!house.isOwned) {
-          addTransaction(`Sewa Bulanan: ${house.name}`, -house.rent);
-          pushChatMessage('ibu_kos', 'Ibu Kos', 'Hunian', `Terima kasih ${state.name}, pembayaran sewa bulanan ${house.name} (${formatRp(house.rent)}) sudah diterima.`);
-        }
-        state.subs.forEach(subId => {
-          const sub = SUBSCRIPTIONS.find(s => s.id === subId);
-          if (sub) addTransaction(`Langganan: ${sub.name}`, -sub.price);
-        });
-      }
-
-      // Personalized Random Events
-      if (Math.random() < 0.28) {
-        const friendName = state.gender === 'cewek' ? 'Rani (Teman Kuliah)' : 'Dimas (Teman Kuliah)';
-        const events = [
-          () => {
-            addTransaction('Kiriman Uang Jajan dari Ibu', 150000);
-            pushChatMessage('ibu', 'Ibu di Kampung ❤️', 'Keluarga', `Assalamualaikum ${state.name}, Ibu baru transfer Rp 150.000 buat tambah-tambah beli lauk & buah ya Nak.`);
-          },
-          () => {
-            pushChatMessage('teman', friendName, 'Sesama Desainer', `Halo ${state.name}, lagi sibuk ngerjain proyek apa nih? Jangan lupa kurasi 3 karya terbaikmu di LokerHub biar dilirik HRD!`);
-          },
-          () => {
-            state.stress += 6;
-            setSpeech('🎸', 'TETANGGA KOS BERISIK', 'Semalam tetangga sebelah genjreng gitar sampai jam 2 pagi. Agak kurang tidur!');
-          },
-          () => {
-            state.reputation += 2;
-            setSpeech('✨', 'POSTINGAN PORTOFOLIO RAMAI', `Karya desain ${state.name} di medsos dapat banyak apresiasi dari sesama kreator!`);
-          }
-        ];
-        events[Math.floor(Math.random() * events.length)]();
-      } else {
-        setSpeech('🌅', `HARI KE-${state.day} DIMULAI`, `Selamat pagi ${state.name}! Cuaca hari ini ${state.weather.label}. Energi pulih menjadi ${state.energy}%.`);
-      }
-
-      renderAll();
-    }
-
-    /* ============================================================================
-       BRIGHT FULLSCREEN SMARTPHONE ("RANTAU-OS 16") APPS
-    ============================================================================ */
-    function openPhone() {
-      document.getElementById('phoneOverlay').classList.remove('hidden');
-      renderPhoneHome();
-    }
-
-    function closePhone() {
-      document.getElementById('phoneOverlay').classList.add('hidden');
-      renderAll();
-    }
-
-    function renderPhoneHome() {
-      const unreadCount = state.chats.filter(c => c.unread).length;
-      const apps = [
-        { id: 'bank', icon: '🏦', name: 'JagoanBank', color: 'bg-emerald-400 border-emerald-900 text-emerald-950', badge: 0 },
-        { id: 'whatsup', icon: '💬', name: 'WhatsUp', color: 'bg-green-400 border-green-900 text-green-950', badge: unreadCount },
-        { id: 'loker', icon: '💼', name: 'LokerHub', color: 'bg-sky-400 border-sky-900 text-sky-950', badge: 0 },
-        { id: 'toko', icon: '🛒', name: 'TukuPedia', color: 'bg-amber-400 border-amber-900 text-amber-950', badge: 0 },
-        { id: 'kursus', icon: '🎓', name: 'SkillAkademi', color: 'bg-indigo-300 border-indigo-900 text-indigo-950', badge: 0 },
-        { id: 'properti', icon: '🏠', name: 'Kos & Motor', color: 'bg-purple-300 border-purple-900 text-purple-950', badge: 0 },
-        { id: 'tunas', icon: '🌱', name: 'Tunas Invest', color: 'bg-teal-300 border-teal-900 text-teal-950', badge: 0 },
-        { id: 'save', icon: '⚙️', name: 'Save & Info', color: 'bg-stone-300 border-stone-800 text-stone-950', badge: 0 }
-      ];
-
-      document.getElementById('phoneScreen').innerHTML = `
-        <div class="text-center pt-1 pb-1">
-          <div class="font-pixel text-[10px] text-sky-900">HALO, ${state.name.toUpperCase()}</div>
-          <div class="text-sm text-stone-600 font-bold">Semua keuangan, lowongan, & belanja ada di HP</div>
-        </div>
-        <div class="grid grid-cols-2 gap-3.5 pt-1">
-          ${apps.map(app => `
-            <button onclick="openPhoneApp('${app.id}')" class="pixel-btn relative ${app.color} border-2 p-4 flex flex-col items-center justify-center gap-1.5">
-              ${app.badge > 0 ? `<span class="absolute -top-2 -right-1 bg-rose-600 border-2 border-white text-white font-pixel text-[9px] px-2 py-0.5 rounded-full shadow">${app.badge}</span>` : ''}
-              <span class="text-3xl">${app.icon}</span>
-              <span class="font-pixel text-[9px] text-center">${app.name}</span>
-            </button>
-          `).join('')}
-        </div>
-      `;
-    }
-
-    function openPhoneApp(appId) {
-      const scr = document.getElementById('phoneScreen');
-
-      if (appId === 'bank') {
-        const house = HOUSING_CATALOG[state.housing];
-        scr.innerHTML = `
-          <div class="font-pixel text-xs text-emerald-800">🏦 JAGOANBANK MOBILE</div>
-          <div class="bg-gradient-to-br from-emerald-400 to-teal-500 border-2 border-emerald-900 rounded-2xl p-4 space-y-1 shadow">
-            <div class="text-sm font-bold text-emerald-950">Saldo Rekening ${state.name}</div>
-            <div class="font-pixel text-base text-stone-950">${formatRp(state.balance)}</div>
-            ${state.loan > 0 ? `<div class="text-sm font-bold text-rose-900">Pinjaman Darurat: ${formatRp(state.loan)}</div>` : ''}
-          </div>
-
-          ${!house.hasPLN ? `
-            <div class="cozy-card p-3 space-y-2">
-              <div class="font-bold text-amber-900">⚡ Isi Token Listrik Kos (Sisa: ${state.kwh} kWh)</div>
-              <div class="grid grid-cols-2 gap-2">
-                <button onclick="buyToken(25000, 20)" class="pixel-btn bg-amber-300 border-2 border-amber-800 py-2 text-sm font-bold text-amber-950">Rp 25rb (+20 kWh)</button>
-                <button onclick="buyToken(55000, 50)" class="pixel-btn bg-amber-400 border-2 border-amber-900 py-2 text-sm font-bold text-amber-950">Rp 55rb (+50 kWh)</button>
-              </div>
-            </div>
-          ` : ''}
-
-          <div class="cozy-card p-3 space-y-2">
-            <div class="font-bold text-rose-800">🆘 Dana Darurat Teman/Pinjol Legal</div>
-            <div class="grid grid-cols-2 gap-2">
-              <button onclick="takeEmergencyLoan(500000)" class="pixel-btn bg-stone-200 border-2 border-stone-600 py-2 text-sm font-bold text-stone-900">Pinjam Rp 500rb</button>
-              <button onclick="repayLoan()" ${state.loan <= 0 ? 'disabled' : ''} class="pixel-btn bg-emerald-400 border-2 border-emerald-900 py-2 text-sm font-bold text-emerald-950">Lunasi Pinjaman</button>
-            </div>
-          </div>
-
-          <div class="space-y-1.5">
-            <div class="font-bold text-stone-800">Mutasi Rekening Terakhir:</div>
-            ${state.transactions.slice(0, 12).map(t => `
-              <div class="bg-white border-2 border-stone-200 px-3 py-2 rounded-xl flex justify-between items-center text-base">
-                <div>
-                  <div class="text-stone-900 font-bold leading-tight">${t.desc}</div>
-                  <div class="text-xs text-stone-500">Hari ke-${t.day}</div>
-                </div>
-                <div class="font-bold ${t.amount >= 0 ? 'text-emerald-700' : 'text-rose-700'} shrink-0">
-                  ${t.amount >= 0 ? '+' : ''}${formatRp(t.amount)}
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        `;
-      }
-
-      if (appId === 'whatsup') {
-        const sortedChats = [...state.chats].sort((a, b) => {
-          if (a.unread !== b.unread) return a.unread ? -1 : 1;
-          return b.updatedAt - a.updatedAt;
-        });
-
-        scr.innerHTML = `
-          <div class="font-pixel text-xs text-green-800">💬 WHATSUP MESSENGER</div>
-          <div class="text-xs text-stone-600 font-bold">Chat terbaru & belum dibaca otomatis naik ke urutan paling atas.</div>
-          <div class="space-y-2.5">
-            ${sortedChats.map(c => {
-              const lastMsg = c.messages[c.messages.length - 1];
-              return `
-                <button onclick="openChatDetail('${c.id}')" class="w-full cozy-card p-3 text-left flex items-start justify-between gap-2 ${c.unread ? 'border-green-600 bg-green-100/80' : ''}">
-                  <div class="min-w-0 flex-1">
-                    <div class="flex items-center gap-2">
-                      <span class="font-bold text-stone-900 truncate">${c.name}</span>
-                      ${c.unread ? '<span class="bg-green-600 text-white text-xs font-bold px-1.5 rounded">BARU</span>' : ''}
-                    </div>
-                    <div class="text-sm text-stone-700 truncate mt-0.5">${lastMsg ? lastMsg.text : ''}</div>
-                  </div>
-                  <span class="text-stone-500 font-bold text-base">›</span>
-                </button>
-              `;
-            }).join('')}
-          </div>
-        `;
-      }
-
-      if (appId === 'loker') renderLokerApp('jobs');
-      if (appId === 'toko') renderTokoApp('device');
-      if (appId === 'kursus') renderKursusApp();
-      if (appId === 'properti') renderPropertiApp();
-      if (appId === 'tunas') renderTunasApp();
-
-      if (appId === 'save') {
-        const exportStr = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
-        scr.innerHTML = `
-          <div class="font-pixel text-xs text-stone-800">⚙️ PENGATURAN & SAVE CODE</div>
-          <div class="cozy-card p-3 space-y-2">
-            <div class="font-bold text-amber-900">Backup / Pindah Perangkat</div>
-            <div class="text-sm text-stone-700">Salin kode save ini untuk memindahkan progres game antara HP dan Laptop.</div>
-            <textarea id="saveCodeArea" readonly rows="3" class="w-full bg-amber-50 border-2 border-amber-700/40 rounded-lg p-2 text-xs text-stone-900 font-mono">${exportStr}</textarea>
-            <button onclick="copySaveCode()" class="pixel-btn w-full bg-sky-400 border-2 border-sky-900 py-2 text-sm font-bold text-sky-950">📋 Salin Kode Save</button>
-          </div>
-
-          <div class="cozy-card p-3 space-y-2">
-            <div class="font-bold text-sky-900">Muat Kode Save</div>
-            <textarea id="importCodeArea" rows="2" placeholder="Tempel kode save di sini..." class="w-full bg-white border-2 border-stone-400 rounded-lg p-2 text-xs text-stone-900 font-mono"></textarea>
-            <button onclick="importSaveCode()" class="pixel-btn w-full bg-emerald-400 border-2 border-emerald-900 py-2 text-sm font-bold text-emerald-950">📥 Muat Progres</button>
-          </div>
-
-          <button onclick="resetFullGame()" class="pixel-btn w-full bg-rose-500 border-2 border-rose-900 py-2.5 text-sm font-bold text-white">🗑️ Reset & Mulai Baru</button>
-        `;
-      }
-    }
-
-    function openChatDetail(chatId) {
-      const chat = state.chats.find(c => c.id === chatId);
-      if (!chat) return;
-      chat.unread = false;
-      updateUnreadBadge();
-      saveGame();
-
-      document.getElementById('phoneScreen').innerHTML = `
-        <div class="flex items-center justify-between border-b-2 border-stone-200 pb-2">
-          <div>
-            <div class="font-bold text-stone-900">${chat.name}</div>
-            <div class="text-xs text-green-700 font-bold">${chat.role} • Online</div>
-          </div>
-          <button onclick="openPhoneApp('whatsup')" class="bg-stone-200 border border-stone-400 px-2.5 py-1 rounded-lg text-sm font-bold text-stone-900">← Daftar Chat</button>
-        </div>
-        <div class="space-y-2.5 py-2">
-          ${chat.messages.map(m => `
-            <div class="bg-white border-2 border-green-600/40 rounded-2xl p-3 text-base text-stone-900 leading-snug shadow-xs">
-              ${m.text}
-            </div>
-          `).join('')}
-        </div>
-      `;
-    }
-
-    function buyToken(price, kwhAdd) {
-      if (state.balance < price) return showToast('❌', 'Saldo JagoanBank tidak cukup!');
-      addTransaction(`Token Listrik Kos (+${kwhAdd} kWh)`, -price);
-      state.kwh += kwhAdd;
-      showToast('⚡', `Token berhasil diisi (+${kwhAdd} kWh)!`);
-      openPhoneApp('bank');
-      renderAll();
-    }
-
-    function takeEmergencyLoan(amount) {
-      if (state.loan >= 1500000) return showToast('⚠️', 'Batas pinjaman darurat tercapai!');
-      state.loan += Math.round(amount * 1.1);
-      addTransaction('Pencairan Dana Darurat', amount);
-      showToast('🆘', `Dana darurat ${formatRp(amount)} masuk ke rekening.`);
-      openPhoneApp('bank');
-      renderAll();
-    }
-
-    function repayLoan() {
-      if (state.loan <= 0) return;
-      const pay = Math.min(state.balance, state.loan);
-      if (pay <= 0) return showToast('❌', 'Saldo tidak cukup untuk cicil!');
-      state.loan -= pay;
-      addTransaction('Pelunasan Pinjaman Darurat', -pay);
-      showToast('✅', `Pinjaman dibayar ${formatRp(pay)}!`);
-      openPhoneApp('bank');
-      renderAll();
-    }
-
-    /* ============================================================================
-       LOKERHUB & PORTFOLIO CURATION APP
-    ============================================================================ */
-    function renderLokerApp(subTab) {
-      const scr = document.getElementById('phoneScreen');
-      scr.innerHTML = `
-        <div class="font-pixel text-xs text-sky-900">💼 LOKERHUB & KURASI CV</div>
-        <div class="grid grid-cols-2 gap-2">
-          <button onclick="renderLokerApp('jobs')" class="py-2 rounded-xl font-bold text-sm border-2 ${subTab === 'jobs' ? 'choice-selected' : 'choice-unselected'}">📋 Daftar Loker</button>
-          <button onclick="renderLokerApp('cv')" class="py-2 rounded-xl font-bold text-sm border-2 ${subTab === 'cv' ? 'choice-selected' : 'choice-unselected'}">🗂️ Kurasi CV (${state.curatedPortfolio.length}/3)</button>
-        </div>
-
-        ${subTab === 'jobs' ? `
-          <div class="space-y-2.5">
-            ${JOBS_LIST.map(j => {
-              const isCurrent = state.job && state.job.id === j.id;
-              return `
-                <div class="cozy-card p-3 space-y-1.5">
-                  <div class="flex justify-between items-start gap-2">
-                    <div>
-                      <span class="bg-sky-100 border border-sky-600 text-sky-950 px-2 py-0.5 rounded text-xs font-bold">${j.portal}</span>
-                      <div class="font-bold text-stone-900 text-base mt-1">${j.title}</div>
-                    </div>
-                    <div class="text-right font-bold text-emerald-700 text-sm shrink-0">${formatRp(j.salary)}/bln</div>
-                  </div>
-                  <div class="text-xs text-stone-700">${j.desc}</div>
-                  <div class="flex flex-wrap gap-1 text-xs font-bold pt-1">
-                    <span class="bg-amber-100 border border-amber-600 px-2 py-0.5 rounded text-amber-950">Dress: ${j.dress.toUpperCase()}</span>
-                    ${j.reqCert ? '<span class="bg-purple-100 border border-purple-600 px-2 py-0.5 rounded text-purple-950">Wajib BNSP</span>' : ''}
-                    ${j.reqAdobee ? '<span class="bg-rose-100 border border-rose-600 px-2 py-0.5 rounded text-rose-950">Wajib Adobee Ori</span>' : ''}
-                    ${j.reqEnglish ? '<span class="bg-indigo-100 border border-indigo-600 px-2 py-0.5 rounded text-indigo-950">Wajib English</span>' : ''}
-                  </div>
-                  <button onclick="applyJob('${j.id}')" ${isCurrent ? 'disabled' : ''} class="pixel-btn w-full ${isCurrent ? 'bg-stone-300 text-stone-700' : 'bg-emerald-500 border-2 border-emerald-950 text-emerald-950'} py-2 text-sm font-bold mt-1">
-                    ${isCurrent ? '✅ Pekerjaan Kamu Saat Ini' : '📩 Lamar Posisi Ini'}
-                  </button>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        ` : `
-          <div class="cozy-card p-3 space-y-2">
-            <div class="font-bold text-amber-900">Pilih Maksimal 3 Karya Terbaik untuk CV ${state.name}:</div>
-            <div class="text-xs text-stone-700">Karya yang relevan meningkatkan peluang diterima HRD.</div>
-            <div class="space-y-2 pt-1">
-              ${state.portfolio.map(p => {
-                const selected = state.curatedPortfolio.includes(p.id);
-                return `
-                  <button onclick="toggleCuratePorto('${p.id}')" class="w-full p-2.5 rounded-xl border-2 text-left flex justify-between items-center font-bold ${selected ? 'choice-selected' : 'choice-unselected'}">
-                    <span>${p.title}</span>
-                    <span>${selected ? '✓ DIPAJANG' : '+ Pilih'}</span>
-                  </button>
-                `;
-              }).join('')}
-            </div>
-          </div>
-        `}
-      `;
-    }
-
-    function toggleCuratePorto(pid) {
-      const idx = state.curatedPortfolio.indexOf(pid);
-      if (idx >= 0) {
-        state.curatedPortfolio.splice(idx, 1);
-      } else {
-        if (state.curatedPortfolio.length >= 3) return showToast('⚠️', 'Maksimal 3 karya di halaman depan CV!');
-        state.curatedPortfolio.push(pid);
-      }
-      renderLokerApp('cv');
-      saveGame();
-    }
-
-    function applyJob(jobId) {
-      const job = JOBS_LIST.find(j => j.id === jobId);
-      const dev = DEVICES.find(d => d.id === state.device) || DEVICES[0];
-      const totalFormal = state.wardrobe.formalClean + state.wardrobe.formalDirty;
-
-      if (dev.tier < job.reqDevice) return showToast('💻', `Laptop/PC belum memenuhi syarat (Butuh Lv.${job.reqDevice})!`);
-      if (job.reqCert && !state.hasCert) return showToast('📜', 'Wajib lulus Sertifikasi BNSP di SkillAkademi!');
-      if (job.reqCourse && !state.completedCourses.includes(job.reqCourse)) return showToast('🎓', `Wajib lulus kursus ${job.reqCourse.toUpperCase()} dulu!`);
-      if (job.reqEnglish && !state.completedCourses.includes('english')) return showToast('🌐', 'Wajib lulus kursus Bahasa Inggris dulu!');
-      if (job.reqAdobee && !state.subs.includes('adobee')) return showToast('🅰️', 'Perusahaan internasional ini mewajibkan Adobee Ori!');
-      if (job.dress === 'formal' && totalFormal < 3) return showToast('👔', 'Kantor formal mewajibkan punya minimal 3 stel baju formal di lemari!');
-
-      state.job = job;
-      state.unpaidWorkDays = 0;
-      state.paydayIn = 30;
-      pushChatMessage('hrd', 'HRD & Finance Kantor', 'Perusahaan', `Selamat ${state.name}! Kamu diterima sebagai ${job.title}. Gaji ${formatRp(job.salary)}/bulan dibayarkan tiap akhir siklus 30 hari kerja.`);
-      showToast('🎉', `Diterima kerja di ${job.title}!`);
-      renderLokerApp('jobs');
-      renderAll();
-    }
-
-    /* ============================================================================
-       TUKUPEDIA & SUBSCRIPTIONS APP
-    ============================================================================ */
-    function renderTokoApp(cat) {
-      const scr = document.getElementById('phoneScreen');
-      const tabs = [
-        { id: 'device', label: '💻 Laptop/PC' },
-        { id: 'peri', label: '🖱️ Aksesoris' },
-        { id: 'furni', label: '🪑 Kos & Masak' },
-        { id: 'outfit', label: '👕 Baju' },
-        { id: 'subs', label: '💳 Langganan' }
-      ];
-
-      let contentHtml = '';
-      if (cat === 'device') {
-        contentHtml = DEVICES.map(d => {
-          const owned = state.device === d.id;
-          return `
-            <div class="cozy-card p-3 space-y-1.5">
-              <div class="flex justify-between items-start gap-2">
-                <div class="font-bold text-stone-900">${d.name} <span class="text-xs text-amber-800">(Lv.${d.tier})</span></div>
-                <div class="font-bold text-emerald-700 text-sm shrink-0">${d.price === 0 ? 'Bawaan' : formatRp(d.price)}</div>
-              </div>
-              <div class="text-xs text-stone-700">${d.desc}</div>
-              <button onclick="buyDevice('${d.id}')" ${owned || d.price === 0 ? 'disabled' : ''} class="pixel-btn w-full ${owned ? 'bg-stone-300 text-stone-700' : 'bg-amber-400 border-2 border-amber-900 text-amber-950'} py-1.5 text-sm font-bold">
-                ${owned ? '✓ Terpasang di Meja' : '🛒 Beli & Pasang'}
-              </button>
-            </div>
-          `;
-        }).join('');
-      } else if (cat === 'peri') {
-        contentHtml = PERIPHERALS.map(p => {
-          const owned = state.peripherals.includes(p.id);
-          return `
-            <div class="cozy-card p-3 space-y-1.5">
-              <div class="flex justify-between items-start">
-                <div class="font-bold text-stone-900">${p.name}</div>
-                <div class="font-bold text-emerald-700 text-sm">${formatRp(p.price)}</div>
-              </div>
-              <div class="text-xs text-stone-700">${p.desc}</div>
-              <button onclick="buyPeripheral('${p.id}')" ${owned ? 'disabled' : ''} class="pixel-btn w-full ${owned ? 'bg-stone-300 text-stone-700' : 'bg-amber-400 border-2 border-amber-900 text-amber-950'} py-1.5 text-sm font-bold">
-                ${owned ? '✓ Sudah Dimiliki' : '🛒 Beli Sekarang'}
-              </button>
-            </div>
-          `;
-        }).join('');
-      } else if (cat === 'furni') {
-        contentHtml = FURNITURE_COOK.map(f => {
-          let owned = false;
-          if (f.type === 'desk' && state.desk === f.id) owned = true;
-          if (f.type === 'chair' && state.chair === f.id) owned = true;
-          if (f.type === 'bed' && state.bedLevel >= f.level) owned = true;
-          if (f.type === 'cool' && state.coolLevel >= f.level) owned = true;
-          if (f.type === 'cook' && state.cookingGear.includes(f.id)) owned = true;
-          return `
-            <div class="cozy-card p-3 space-y-1.5">
-              <div class="flex justify-between items-start">
-                <div class="font-bold text-stone-900">${f.name}</div>
-                <div class="font-bold text-emerald-700 text-sm">${formatRp(f.price)}</div>
-              </div>
-              <div class="text-xs text-stone-700">${f.desc}</div>
-              <button onclick="buyFurniture('${f.id}')" ${owned ? 'disabled' : ''} class="pixel-btn w-full ${owned ? 'bg-stone-300 text-stone-700' : 'bg-amber-400 border-2 border-amber-900 text-amber-950'} py-1.5 text-sm font-bold">
-                ${owned ? '✓ Terpasang di Kamar' : '🛒 Beli & Taruh di Kos'}
-              </button>
-            </div>
-          `;
-        }).join('');
-      } else if (cat === 'outfit') {
-        const isCewek = state.gender === 'cewek';
-        const outfits = [
-          { key: 'formal', name: isCewek ? '1 Stel Blouse & Celana/Rok Formal' : '1 Stel Kemeja & Celana Bahan Formal', price: 145000, desc: 'Wajib punya min. 3 stel untuk kerja kantor korporat.' },
-          { key: 'agency', name: isCewek ? 'Cardigan / Oversized Blazer Agensi' : 'Jaket Coach / Hoodie Kreatif Agensi', price: 175000, desc: 'Kece buat ngantor di agensi & startup.' },
-          { key: 'casual', name: isCewek ? 'Daster / Kaos Santai Kos' : 'Kaos Oblong & Celana Pendek Kos', price: 65000, desc: 'Cadangan baju bersih di kos.' },
-          { key: 'raincoat', name: 'Jas Hujan Setelan Tebal', price: 85000, desc: 'Anti masuk angin saat kehujanan naik motor.' }
-        ];
-        contentHtml = outfits.map(o => `
-          <div class="cozy-card p-3 space-y-1.5">
-            <div class="flex justify-between items-start">
-              <div class="font-bold text-stone-900">${o.name}</div>
-              <div class="font-bold text-emerald-700 text-sm">${formatRp(o.price)}</div>
-            </div>
-            <div class="text-xs text-stone-700">${o.desc}</div>
-            <button onclick="buyOutfit('${o.key}', ${o.price}, '${o.name}')" ${o.key === 'raincoat' && state.wardrobe.hasRaincoat ? 'disabled' : ''} class="pixel-btn w-full bg-amber-400 border-2 border-amber-900 py-1.5 text-sm font-bold text-amber-950">
-              ${o.key === 'raincoat' && state.wardrobe.hasRaincoat ? '✓ Sudah Punya Jas Hujan' : '🛒 Beli ke Lemari'}
-            </button>
-          </div>
-        `).join('');
-      } else if (cat === 'subs') {
-        contentHtml = SUBSCRIPTIONS.map(s => {
-          const active = state.subs.includes(s.id);
-          return `
-            <div class="cozy-card p-3 space-y-1.5">
-              <div class="flex justify-between items-start">
-                <div class="font-bold text-stone-900">${s.name}</div>
-                <div class="font-bold text-sky-800 text-sm">${formatRp(s.price)}/bln</div>
-              </div>
-              <div class="text-xs text-stone-700">${s.desc}</div>
-              <button onclick="toggleSub('${s.id}')" class="pixel-btn w-full ${active ? 'bg-rose-500 border-2 border-rose-900 text-white' : 'bg-emerald-500 border-2 border-emerald-950 text-emerald-950'} py-1.5 text-sm font-bold">
-                ${active ? '✕ Berhenti Langganan' : '✓ Aktifkan Langganan'}
-              </button>
-            </div>
-          `;
-        }).join('');
-      }
-
-      scr.innerHTML = `
-        <div class="font-pixel text-xs text-amber-900">🛒 TUKUPEDIA & SUBS</div>
-        <div class="flex gap-1.5 overflow-x-auto pb-1">
-          ${tabs.map(t => `
-            <button onclick="renderTokoApp('${t.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold shrink-0 border-2 ${cat === t.id ? 'choice-selected' : 'choice-unselected'}">${t.label}</button>
-          `).join('')}
-        </div>
-        <div class="space-y-2.5">${contentHtml}</div>
-      `;
-    }
-
-    function buyDevice(id) {
-      const dev = DEVICES.find(d => d.id === id);
-      if (dev.id === 'rakitpc' && state.desk !== 'mejaluas' && state.housing !== 'apartemen' && state.housing !== 'rumah') {
-        return showToast('🪑', 'Beli Meja Kerja Minimalis Luas dulu untuk menaruh Rakit PC!');
-      }
-      if (state.balance < dev.price) return showToast('❌', 'Saldo JagoanBank tidak cukup!');
-      addTransaction(`Beli Device: ${dev.name}`, -dev.price);
-      state.device = dev.id;
-      if (dev.id === 'rakitpc') unlockTrophy('pc_sultan', 'Rakit PC Sultan RTX');
-      showToast('💻', `${dev.name} terpasang di mejamu!`);
-      renderTokoApp('device');
-      renderAll();
-    }
-
-    function buyPeripheral(id) {
-      const p = PERIPHERALS.find(x => x.id === id);
-      if (id === 'monitor' && state.desk !== 'mejaluas' && state.housing !== 'apartemen' && state.housing !== 'rumah') {
-        return showToast('🪑', 'Butuh Meja Kerja Minimalis Luas untuk Dual Monitor!');
-      }
-      if (state.balance < p.price) return showToast('❌', 'Saldo JagoanBank tidak cukup!');
-      addTransaction(`Beli Aksesoris: ${p.name}`, -p.price);
-      state.peripherals.push(id);
-      showToast('🖱️', `${p.name} siap dipakai!`);
-      renderTokoApp('peri');
-      renderAll();
-    }
-
-    function buyFurniture(id) {
-      const f = FURNITURE_COOK.find(x => x.id === id);
-      if (state.balance < f.price) return showToast('❌', 'Saldo JagoanBank tidak cukup!');
-      addTransaction(`Beli Perlengkapan: ${f.name}`, -f.price);
-      if (f.type === 'desk') state.desk = f.id;
-      if (f.type === 'chair') state.chair = f.id;
-      if (f.type === 'bed') state.bedLevel = f.level;
-      if (f.type === 'cool') state.coolLevel = f.level;
-      if (f.type === 'cook') state.cookingGear.push(f.id);
-      showToast('🛋️', `${f.name} langsung muncul di kamarmu!`);
-      renderTokoApp('furni');
-      renderAll();
-    }
-
-    function buyOutfit(key, price, label) {
-      if (state.balance < price) return showToast('❌', 'Saldo JagoanBank tidak cukup!');
-      addTransaction(`Beli Outfit: ${label}`, -price);
-      if (key === 'formal') state.wardrobe.formalClean += 1;
-      if (key === 'agency') state.wardrobe.agencyClean += 1;
-      if (key === 'casual') state.wardrobe.casualClean += 1;
-      if (key === 'raincoat') state.wardrobe.hasRaincoat = true;
-      showToast('👕', `${label} masuk ke lemari!`);
-      renderTokoApp('outfit');
-      renderAll();
-    }
-
-    function toggleSub(id) {
-      const sub = SUBSCRIPTIONS.find(s => s.id === id);
-      const idx = state.subs.indexOf(id);
-      if (idx >= 0) {
-        state.subs.splice(idx, 1);
-        showToast('📴', `Langganan ${sub.name} dihentikan.`);
-      } else {
-        if (state.balance < sub.price) return showToast('❌', 'Saldo tidak cukup untuk aktivasi bulan pertama!');
-        addTransaction(`Aktivasi Subs: ${sub.name}`, -sub.price);
-        state.subs.push(id);
-        showToast('✅', `${sub.name} aktif!`);
-      }
-      renderTokoApp('subs');
-      renderAll();
-    }
-
-    /* ============================================================================
-       SKILLAKADEMI
-    ============================================================================ */
-    function renderKursusApp() {
-      const scr = document.getElementById('phoneScreen');
-      scr.innerHTML = `
-        <div class="font-pixel text-xs text-indigo-900">🎓 SKILLAKADEMI & SERTIFIKASI</div>
-        <div class="text-xs text-stone-700">Selesaikan beberapa sesi kursus untuk membuka karier spesialis & gaji lebih besar.</div>
-
-        <div class="cozy-card p-3 border-purple-500 space-y-1.5">
-          <div class="flex justify-between items-start">
-            <div class="font-bold text-purple-900">📜 Sertifikasi Kompetensi BNSP / LSP</div>
-            <div class="font-bold text-emerald-700 text-sm">Rp 400rb</div>
-          </div>
-          <div class="text-xs text-stone-700">Ujian sertifikasi resmi (1x ujian mini-game). Syarat masuk perusahaan korporat.</div>
-          <button onclick="takeCertExam()" ${state.hasCert ? 'disabled' : ''} class="pixel-btn w-full ${state.hasCert ? 'bg-stone-300 text-stone-700' : 'bg-purple-400 border-2 border-purple-950 text-purple-950'} py-1.5 text-sm font-bold">
-            ${state.hasCert ? '✓ Tersertifikasi Resmi' : '📝 Ikut Ujian Sertifikasi (1 Slot)'}
-          </button>
-        </div>
-
-        <div class="space-y-2.5">
-          ${COURSES.map(c => {
-            const done = state.completedCourses.includes(c.id);
-            const prog = state.courseProgress[c.id] || 0;
-            const enrolled = prog > 0 || done;
-            return `
-              <div class="cozy-card p-3 space-y-1.5">
-                <div class="flex justify-between items-start gap-2">
-                  <div class="font-bold text-stone-900">${c.name}</div>
-                  <div class="font-bold text-amber-800 text-xs shrink-0">${done ? 'LULUS' : `${prog}/${c.sessions} Sesi`}</div>
-                </div>
-                <div class="text-xs text-stone-700">Membuka: ${c.unlocks}</div>
-                <div class="text-xs text-stone-500">Biaya Daftar: ${formatRp(c.price)} • Syarat Device Lv.${c.reqDevice}</div>
-                <button onclick="attendCourse('${c.id}')" ${done ? 'disabled' : ''} class="pixel-btn w-full ${done ? 'bg-stone-300 text-stone-700' : 'bg-indigo-400 border-2 border-indigo-950 text-indigo-950'} py-1.5 text-sm font-bold">
-                  ${done ? '✓ Sertifikat & Porto Didapat' : (enrolled ? `📚 Lanjut Sesi ${prog + 1}/${c.sessions} (1 Slot)` : `💳 Daftar & Mulai Sesi 1 (${formatRp(c.price)})`)}
-                </button>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      `;
-    }
-
-    function attendCourse(cid) {
-      const c = COURSES.find(x => x.id === cid);
-      const dev = DEVICES.find(d => d.id === state.device) || DEVICES[0];
-      if (state.slotsLeft < 1) return showToast('⏳', 'Slot waktu hari ini habis!');
-      if (state.energy < 18) return showToast('⚡', 'Energi kurang untuk belajar!');
-      if (dev.tier < c.reqDevice) return showToast('💻', `Laptop/PC kurang memadai (Butuh Lv.${c.reqDevice})!`);
-      if (c.reqSub && !state.subs.includes(c.reqSub)) return showToast('💳', `Wajib langganan ${c.reqSub.toUpperCase()} dulu!`);
-      if (c.reqPeri && !state.peripherals.includes(c.reqPeri)) return showToast('🖊️', 'Wajib punya Pen Tablet dulu!');
-
-      let prog = state.courseProgress[cid] || 0;
-      if (prog === 0) {
-        if (state.balance < c.price) return showToast('❌', 'Saldo JagoanBank tidak cukup untuk biaya kursus!');
-        addTransaction(`Daftar Kursus: ${c.name}`, -c.price);
-      }
-
-      state.slotsLeft -= 1;
-      state.energy -= 18;
-      state.stress += 5;
-      const step = state.subs.includes('metube') ? 2 : 1;
-      prog = Math.min(c.sessions, prog + step);
-      state.courseProgress[cid] = prog;
-
-      if (prog >= c.sessions) {
-        state.completedCourses.push(cid);
-        state.portfolio.push({ id: 'p_' + Date.now(), title: c.portoTitle, tag: c.portoTag });
-        showToast('🎓', `Selamat ${state.name}! Lulus ${c.name} & karya masuk portofolio!`);
-      } else {
-        showToast('📚', `Progres ${c.name}: ${prog}/${c.sessions} sesi selesai!`);
-      }
-      renderKursusApp();
-      renderAll();
-    }
-
-    function takeCertExam() {
-      if (state.slotsLeft < 1) return showToast('⏳', 'Slot waktu habis!');
-      if (state.balance < 400000) return showToast('❌', 'Saldo kurang dari Rp 400.000!');
-      addTransaction('Biaya Ujian Sertifikasi BNSP', -400000);
-      closePhone();
-      launchDesignMiniGame('UJIAN SERTIFIKASI BNSP', 4, (ratio) => {
-        state.slotsLeft -= 1;
-        state.energy -= 20;
-        if (ratio >= 0.75) {
-          state.hasCert = true;
-          unlockTrophy('bnsp_cert', 'Desainer Tersertifikasi BNSP');
-          setSpeech('📜', 'LULUS SERTIFIKASI BNSP!', `Selamat ${state.name}, kamu resmi menyandang gelar Junior Graphic Designer tersertifikasi!`);
-        } else {
-          setSpeech('😥', 'BELUM LULUS UJIAN', 'Skor ujian sertifikasi kurang dari 75%. Coba pelajari dasar desain lagi.');
-        }
-        renderAll();
-      });
-    }
-
-    /* ============================================================================
-       PROPERTI & DEALER MOTOR
-    ============================================================================ */
-    function renderPropertiApp() {
-      const scr = document.getElementById('phoneScreen');
-      scr.innerHTML = `
-        <div class="font-pixel text-xs text-purple-900">🏠 HUNIAN & DEALER MOTOR</div>
-
-        <div class="space-y-2">
-          <div class="font-bold text-amber-900">Pindah Kos / Apartemen / Beli Rumah:</div>
-          ${Object.values(HOUSING_CATALOG).map(h => {
-            const current = state.housing === h.id;
-            const costLabel = h.isOwned ? formatRp(h.price) : `${formatRp(h.rent)}/bln`;
-            return `
-              <div class="cozy-card p-3 space-y-1">
-                <div class="flex justify-between items-start">
-                  <div class="font-bold text-stone-900">${h.name}</div>
-                  <div class="font-bold text-emerald-700 text-sm">${costLabel}</div>
-                </div>
-                <div class="text-xs text-stone-700">${h.desc}</div>
-                <button onclick="moveHousing('${h.id}')" ${current ? 'disabled' : ''} class="pixel-btn w-full ${current ? 'bg-stone-300 text-stone-700' : 'bg-purple-400 border-2 border-purple-950 text-purple-950'} py-1.5 text-sm font-bold">
-                  ${current ? '✓ Hunian Saat Ini' : (h.isOwned ? '🏡 Beli Rumah Pribadi' : '🚚 Pindah ke Sini')}
-                </button>
-              </div>
-            `;
-          }).join('')}
-        </div>
-
-        <div class="space-y-2 pt-2">
-          <div class="font-bold text-amber-900">🏍️ Dealer Motor (Second & Baru):</div>
-          ${VEHICLES.map(v => {
-            const current = state.vehicle === v.id;
-            return `
-              <div class="cozy-card p-3 space-y-1">
-                <div class="flex justify-between items-start">
-                  <div class="font-bold text-stone-900">${v.name}</div>
-                  <div class="font-bold text-sky-800 text-sm">${v.price === 0 ? 'Umum' : formatRp(v.price)}</div>
-                </div>
-                <div class="text-xs text-stone-700">${v.desc}</div>
-                <button onclick="buyVehicle('${v.id}')" ${current || v.price === 0 ? 'disabled' : ''} class="pixel-btn w-full ${current ? 'bg-stone-300 text-stone-700' : 'bg-sky-400 border-2 border-sky-950 text-sky-950'} py-1.5 text-sm font-bold">
-                  ${current ? '✓ Kendaraan Aktif' : '🔑 Beli Motor Ini'}
-                </button>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      `;
-    }
-
-    function moveHousing(hid) {
-      const h = HOUSING_CATALOG[hid];
-      const cost = h.isOwned ? h.price : h.rent;
-      if (state.balance < cost) return showToast('❌', 'Saldo JagoanBank tidak cukup!');
-      addTransaction(h.isOwned ? `Beli ${h.name}` : `Pindah ke ${h.name}`, -cost);
-      state.housing = hid;
-      state.rentDueIn = 30;
-      if (h.acIncluded && state.coolLevel < 2) state.coolLevel = 2;
-      if (h.isOwned) unlockTrophy('home_owner', 'Punya Rumah Studio Sendiri');
-      showToast('🏠', `Selamat menempati ${h.name}!`);
-      renderPropertiApp();
-      renderAll();
-    }
-
-    function buyVehicle(vid) {
-      const v = VEHICLES.find(x => x.id === vid);
-      if (state.balance < v.price) return showToast('❌', 'Saldo JagoanBank tidak cukup!');
-      addTransaction(`Beli Kendaraan: ${v.name}`, -v.price);
-      state.vehicle = vid;
-      showToast('🏍️', `${v.name} siap dipakai ngantor!`);
-      renderPropertiApp();
-      renderAll();
-    }
-
-    /* ============================================================================
-       TUNAS INVESTMENT APP
-    ============================================================================ */
-    function renderTunasApp() {
-      const scr = document.getElementById('phoneScreen');
-      const pendingTotal = state.tunas.pendingWithdrawals.reduce((acc, w) => acc + w.amount, 0);
-
-      scr.innerHTML = `
-        <div class="font-pixel text-xs text-teal-900">🌱 TUNAS REKSADANA</div>
-        <div class="text-xs text-stone-700">Pencairan dana membutuhkan waktu <b>1-2 hari bursa</b> masuk ke rekening.</div>
-
-        <div class="cozy-card p-3 space-y-2">
-          <div class="flex justify-between">
-            <span class="font-bold text-stone-900">Reksadana Pasar Uang (Stabil)</span>
-            <span class="font-bold text-emerald-700">${formatRp(state.tunas.pasarUang)}</span>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <button onclick="investTunas('pasarUang', 200000)" class="pixel-btn bg-teal-400 border-2 border-teal-900 py-1.5 text-sm font-bold text-teal-950">+ Beli Rp 200rb</button>
-            <button onclick="redeemTunas('pasarUang', 1)" ${state.tunas.pasarUang <= 0 ? 'disabled' : ''} class="pixel-btn bg-stone-200 border-2 border-stone-600 py-1.5 text-sm font-bold text-stone-900">Jual (Cair H+1)</button>
-          </div>
-        </div>
-
-        <div class="cozy-card p-3 space-y-2">
-          <div class="flex justify-between">
-            <span class="font-bold text-stone-900">Reksadana Saham (Fluktuatif)</span>
-            <span class="font-bold text-amber-800">${formatRp(state.tunas.saham)}</span>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <button onclick="investTunas('saham', 300000)" class="pixel-btn bg-teal-400 border-2 border-teal-900 py-1.5 text-sm font-bold text-teal-950">+ Beli Rp 300rb</button>
-            <button onclick="redeemTunas('saham', 2)" ${state.tunas.saham <= 0 ? 'disabled' : ''} class="pixel-btn bg-stone-200 border-2 border-stone-600 py-1.5 text-sm font-bold text-stone-900">Jual (Cair H+2)</button>
-          </div>
-        </div>
-
-        ${pendingTotal > 0 ? `
-          <div class="bg-amber-100 border-2 border-amber-600 p-3 rounded-xl text-sm text-amber-950 font-bold">
-            ⏳ Dana dalam proses pencairan bursa: ${formatRp(pendingTotal)}
-          </div>
-        ` : ''}
-      `;
-    }
-
-    function investTunas(type, amt) {
-      if (state.balance < amt) return showToast('❌', 'Saldo JagoanBank tidak cukup!');
-      addTransaction(`Investasi Tunas (${type})`, -amt);
-      state.tunas[type] += amt;
-      showToast('🌱', `Investasi ${formatRp(amt)} berhasil!`);
-      renderTunasApp();
-      renderAll();
-    }
-
-    function redeemTunas(type, days) {
-      const amt = state.tunas[type];
-      if (amt <= 0) return;
-      state.tunas[type] = 0;
-      state.tunas.pendingWithdrawals.push({ amount: amt, daysLeft: days });
-      showToast('⏳', `Pencairan ${formatRp(amt)} diproses (${days} hari).`);
-      renderTunasApp();
-      renderAll();
-    }
-
-    function copySaveCode() {
-      const area = document.getElementById('saveCodeArea');
-      area.select();
-      document.execCommand('copy');
-      showToast('📋', 'Kode Save berhasil disalin!');
-    }
-
-    function importSaveCode() {
-      try {
-        const raw = document.getElementById('importCodeArea').value.trim();
-        const json = decodeURIComponent(escape(atob(raw)));
-        const parsed = JSON.parse(json);
-        if (parsed && parsed.started) {
-          state = parsed;
-          saveGame();
-          closePhone();
-          renderAll();
-          showToast('✅', 'Progres berhasil dimuat!');
-        }
-      } catch (e) {
-        showToast('❌', 'Kode Save tidak valid!');
-      }
-    }
-
-    function resetFullGame() {
-      localStorage.removeItem(SAVE_KEY);
-      location.reload();
-    }
-
-    /* ============================================================================
-       FAST 3-TO-5 QUESTION DYNAMIC MINI-GAME (DISTINCT NON-REPEATING COLORS)
-    ============================================================================ */
-    const STATIC_DESIGN_QUESTIONS = [
-      { q: 'Format warna standar untuk kebutuhan cetak brosur & kemasan offset adalah...', opts: ['CMYK (300 DPI)', 'RGB (72 DPI)', 'HEX Web Safe'], ans: 0 },
-      { q: 'Area lebihan desain di luar garis potong cetak agar tidak menyisakan tepi putih disebut...', opts: ['Bleed', 'Kerning', 'Tracking'], ans: 0 },
-      { q: 'Pengaturan jarak antar dua huruf spesifik (misal huruf A dan V) disebut...', opts: ['Kerning', 'Leading', 'Baseline'], ans: 0 },
-      { q: 'Format file vektor yang bisa diperbesar tanpa pecah untuk logo utama adalah...', opts: ['SVG / EPS / AI', 'JPEG Kompresi', 'GIF 256 Warna'], ans: 0 },
-      { q: 'Prinsip tata letak yang memberi ruang napas agar desain tidak terasa sesak adalah...', opts: ['Whitespace (Negative Space)', 'Drop Shadow Tebal', 'Gradient Rainbow'], ans: 0 },
-      { q: 'Shortcut universal di software desain untuk membuat duplikat objek sambil digeser adalah...', opts: ['Alt / Option + Drag', 'Ctrl + Q', 'Shift + Del'], ans: 0 },
-      { q: 'Dalam UI/UX mobile, ukuran area sentuh tombol minimal yang nyaman dijempol adalah...', opts: ['44px - 48px', '12px - 16px', '8px'], ans: 0 },
-      { q: 'Klien minta "Logo dibikin lebih pop dan modern tapi tetap simpel". Langkah terbaik?', opts: ['Perkuat kontras & sederhanakan bentuk', 'Tambah 5 efek bevel & emboss', 'Pakai 7 jenis font berbeda'], ans: 0 }
-    ];
-
-    let mgSession = null;
-
-    function generateDistinctColorQuestion(usedHues) {
-      let baseHue = Math.floor(Math.random() * 360);
-      let tries = 0;
-      while (usedHues.some(h => Math.abs(h - baseHue) < 48) && tries < 20) {
-        baseHue = (baseHue + 67) % 360;
-        tries++;
-      }
-      usedHues.push(baseHue);
-
-      const compHue = (baseHue + 180) % 360;
-      const wrongHue1 = (baseHue + 65) % 360;
-      const wrongHue2 = (baseHue + 285) % 360;
-
-      const baseHex = `hsl(${baseHue}, 78%, 50%)`;
-      const compHex = `hsl(${compHue}, 78%, 50%)`;
-      const w1Hex = `hsl(${wrongHue1}, 75%, 50%)`;
-      const w2Hex = `hsl(${wrongHue2}, 75%, 50%)`;
-
-      return {
-        visualHtml: `
-          <div class="flex items-center justify-center gap-4">
-            <div class="w-16 h-16 rounded-xl border-2 border-stone-800 shadow" style="background:${baseHex}"></div>
-            <span class="text-2xl font-bold">+</span>
-            <div class="w-16 h-16 rounded-xl border-2 border-dashed border-stone-500 flex items-center justify-center text-2xl font-bold">?</div>
-          </div>
-          <div class="text-xs text-stone-600 font-bold mt-2">Hue Utama: ${baseHue}°</div>
-        `,
-        q: 'Pilih pasangan warna Komplementer (kontras berseberangan) yang paling tepat!',
-        colorSwatches: [compHex, w1Hex, w2Hex],
-        opts: [`Pasangan Komplementer (${compHue}°)`, `Nuansa Dekat (${wrongHue1}°)`, `Nuansa Samping (${wrongHue2}°)`],
-        ans: 0
-      };
-    }
-
-    function launchDesignMiniGame(title, totalQ, onFinish) {
-      const usedHues = [];
-      const shuffledStatic = [...STATIC_DESIGN_QUESTIONS].sort(() => Math.random() - 0.5);
-      const questions = [];
-
-      for (let i = 0; i < totalQ; i++) {
-        if (i % 2 === 0) {
-          questions.push(generateDistinctColorQuestion(usedHues));
-        } else {
-          const item = shuffledStatic.pop();
-          questions.push({
-            visualHtml: `<div class="text-4xl">🎨</div>`,
-            q: item.q,
-            opts: item.opts,
-            ans: item.ans
-          });
-        }
-      }
-
-      mgSession = { title, questions, index: 0, correct: 0, onFinish };
-      document.getElementById('miniGameModal').classList.remove('hidden');
-      renderMiniGameQuestion();
-    }
-
-    function renderMiniGameQuestion() {
-      const qObj = mgSession.questions[mgSession.index];
-      document.getElementById('mgTitle').textContent = mgSession.title;
-      document.getElementById('mgProgress').textContent = `Soal ${mgSession.index + 1}/${mgSession.questions.length}`;
-      document.getElementById('mgVisualBox').innerHTML = qObj.visualHtml;
-      document.getElementById('mgQuestion').textContent = qObj.q;
-
-      const indexedOpts = qObj.opts.map((text, idx) => ({
-        text,
-        isCorrect: idx === qObj.ans,
-        swatch: qObj.colorSwatches ? qObj.colorSwatches[idx] : null
-      })).sort(() => Math.random() - 0.5);
-
-      document.getElementById('mgOptions').innerHTML = indexedOpts.map(o => `
-        <button onclick="answerMiniGame(${o.isCorrect})" class="pixel-btn w-full bg-white hover:bg-amber-100 border-2 border-amber-800 p-3 text-left flex items-center gap-3">
-          ${o.swatch ? `<span class="w-7 h-7 rounded-lg border-2 border-stone-800 shrink-0" style="background:${o.swatch}"></span>` : ''}
-          <span class="text-lg font-bold text-stone-900">${o.text}</span>
-        </button>
-      `).join('');
-    }
-
-    function answerMiniGame(isCorrect) {
-      if (isCorrect) mgSession.correct += 1;
-      mgSession.index += 1;
-      if (mgSession.index >= mgSession.questions.length) {
-        const ratio = mgSession.correct / mgSession.questions.length;
-        const cb = mgSession.onFinish;
-        document.getElementById('miniGameModal').classList.add('hidden');
-        mgSession = null;
-        cb(ratio);
-      } else {
-        renderMiniGameQuestion();
-      }
-    }
-
-    /* ============================================================================
-       BOOT ON WINDOW LOAD
-    ============================================================================ */
-    window.onload = function () {
-      renderSetupHairOptions();
-      if (loadGame()) {
-        document.getElementById('setupModal').classList.add('hidden');
-        generateCompetitions();
-        renderAll();
-      }
-      window.addEventListener('resize', renderRoomCanvas);
-    };
-  </script>
-</body>
-</html>
-```
+      { id: 'hujan', label: '
