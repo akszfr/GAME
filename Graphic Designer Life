@@ -1,0 +1,406 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Desain Survival: Anak Rantau 16-Bit</title>
+    <!-- 16-Bit Cozy Retro Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            /* Warm Stardew Valley-inspired Wood & Parchment Palette */
+            --bg-sky: #251d29;
+            --wood-dark: #3b2316;
+            --wood-mid: #5c3722;
+            --wood-light: #855233;
+            --wood-border: #24130a;
+            --parchment: #f5e6c8;
+            --parchment-dark: #e3cfa8;
+            --ink-dark: #2c1b10;
+            --ink-muted: #6b4c35;
+            --gold-accent: #f4b41b;
+            --green-stardew: #48a842;
+            --red-stardew: #d94338;
+            --blue-stardew: #3b82c4;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-sky);
+            background-image: radial-gradient(#382c3e 1px, transparent 1px);
+            background-size: 16px 16px;
+            color: var(--ink-dark);
+            font-family: 'VT323', monospace;
+            font-size: 20px;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            image-rendering: pixelated;
+        }
+
+        .font-pixel {
+            font-family: 'Press Start 2P', cursive;
+            line-height: 1.45;
+        }
+
+        .font-vt {
+            font-family: 'VT323', monospace;
+        }
+
+        /* Stardew-Style Wooden Frame & Warm Parchment Box */
+        .wood-frame {
+            background-color: var(--parchment);
+            border: 4px solid var(--wood-border);
+            box-shadow:
+                inset 0 0 0 3px var(--wood-light),
+                inset 0 0 0 6px var(--wood-dark),
+                0 5px 0 rgba(0, 0, 0, 0.55);
+            border-radius: 8px;
+        }
+
+        .wood-header {
+            background-color: var(--wood-mid);
+            color: #fff3d6;
+            border-bottom: 4px solid var(--wood-border);
+            box-shadow: inset 0 2px 0 var(--wood-light);
+        }
+
+        .parchment-card {
+            background-color: var(--parchment-dark);
+            border: 3px solid #9c7a54;
+            box-shadow: inset 2px 2px 0 #fff5e0, inset -2px -2px 0 #c4a379;
+            border-radius: 6px;
+        }
+
+        /* Tactile Pixel Buttons */
+        .pixel-btn {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 9px;
+            padding: 9px 11px;
+            border: 3px solid var(--wood-border);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.06s ease, filter 0.1s ease;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            box-shadow: inset 2px 2px 0 rgba(255,255,255,0.35), inset -2px -2px 0 rgba(0,0,0,0.3), 0 3px 0 var(--wood-border);
+        }
+
+        .pixel-btn:hover:not(:disabled) {
+            filter: brightness(1.08);
+        }
+
+        .pixel-btn:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: inset 2px 2px 0 rgba(0,0,0,0.3), 0 0px 0 var(--wood-border);
+        }
+
+        .pixel-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            filter: grayscale(0.75);
+        }
+
+        .btn-wood    { background-color: var(--wood-light); color: #fff6e5; }
+        .btn-gold    { background-color: var(--gold-accent); color: #24130a; }
+        .btn-green   { background-color: var(--green-stardew); color: #fff; }
+        .btn-red     { background-color: var(--red-stardew); color: #fff; }
+        .btn-blue    { background-color: var(--blue-stardew); color: #fff; }
+        .btn-purple  { background-color: #7e57c2; color: #fff; }
+
+        .tab-active {
+            background-color: var(--gold-accent) !important;
+            color: #24130a !important;
+            transform: translateY(2px);
+        }
+
+        /* Progress Bars */
+        .bar-shell {
+            background-color: #24130a;
+            border: 2px solid #6b4c35;
+            height: 15px;
+            padding: 2px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            transition: width 0.25s steps(8);
+        }
+
+        /* Smartphone Pixel Chassis */
+        .phone-chassis {
+            background-color: #1f2430;
+            border: 5px solid #0d1017;
+            border-radius: 22px;
+            box-shadow:
+                inset 0 0 0 3px #3b4459,
+                0 12px 30px rgba(0,0,0,0.8);
+        }
+
+        .phone-screen {
+            background-color: #eef2f7;
+            border: 3px solid #0d1017;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        #sceneCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--parchment-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--wood-light);
+            border: 2px solid var(--parchment-dark);
+            border-radius: 4px;
+        }
+
+        @keyframes bobble {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+        .animate-bobble {
+            animation: bobble 1.6s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- ==================== ONBOARDING / SETUP MODAL ==================== -->
+    <div id="setupModal" class="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-3 overflow-y-auto">
+        <div class="wood-frame max-w-2xl w-full p-4 sm:p-6 my-auto">
+            <div class="text-center border-b-3 border-[#9c7a54] pb-3 mb-4">
+                <span class="inline-block bg-[#48a842] text-white font-pixel text-[9px] px-2.5 py-1 rounded border-2 border-[#24130a] mb-2">
+                    16-BIT COZY LIFE & DESIGN SIM
+                </span>
+                <h1 class="font-pixel text-base sm:text-xl text-[#3b2316]">DESAIN SURVIVAL:<br>ANAK RANTAU 16-BIT</h1>
+                <p class="text-[#5c3722] text-lg sm:text-xl mt-1.5">
+                    Lulusan DKV bermodal nekad merantau ke ibu kota bawa <b>Lptp Warisan Kuliah</b>, sisa tabungan Rp 2.500.000, dan mimpi jadi desainer sukses!
+                </p>
+            </div>
+
+            <div class="space-y-3.5">
+                <!-- Nama Karakter -->
+                <div class="parchment-card p-3">
+                    <label class="font-pixel text-[10px] text-[#3b2316] block mb-1.5">1. NAMA DESAINER PERANTAU:</label>
+                    <input id="inputName" type="text" maxlength="16" value="Bima" placeholder="Ketik namamu..."
+                        class="w-full bg-[#fff9ed] border-3 border-[#5c3722] rounded px-3 py-1.5 text-[#2c1b10] font-pixel text-xs focus:outline-none focus:border-[#f4b41b]">
+                </div>
+
+                <!-- Pilihan Kos Awal -->
+                <div class="parchment-card p-3">
+                    <label class="font-pixel text-[10px] text-[#3b2316] block mb-2">2. PILIH TIPE KOS AWAL (Tagihan Tiap 30 Hari):</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div onclick="selectSetup('kos', 'gang')" id="setup-kos-gang"
+                            class="cursor-pointer border-3 border-[#f4b41b] bg-[#fff8e7] p-2.5 rounded transition">
+                            <div class="font-pixel text-[10px] text-[#3b2316]">🏠 KOS GANG SEMPIT</div>
+                            <div class="text-[#48a842] text-lg font-bold">Rp 650.000 / bulan</div>
+                            <div class="text-[#5c3722] text-base leading-tight mt-1">Murah meriah! Tapi jauh dari pusat kota (-12 Energi & +10 Stres tiap WFO).</div>
+                        </div>
+                        <div onclick="selectSetup('kos', 'kota')" id="setup-kos-kota"
+                            class="cursor-pointer border-3 border-[#9c7a54] bg-[#e3cfa8] p-2.5 rounded transition opacity-80">
+                            <div class="font-pixel text-[10px] text-[#3b2316]">🏢 KOS EKSKLUSIF KOTA</div>
+                            <div class="text-[#d94338] text-lg font-bold">Rp 1.650.000 / bulan</div>
+                            <div class="text-[#5c3722] text-base leading-tight mt-1">Dekat stasiun & kantor! Hemat Energi (-4 Energi, +3 Stres), tapi sewa mencekik.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pilihan Transportasi -->
+                <div class="parchment-card p-3">
+                    <label class="font-pixel text-[10px] text-[#3b2316] block mb-2">3. PILIH TRANSPORTASI HARIAN:</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div onclick="selectSetup('transport', 'transum')" id="setup-trans-transum"
+                            class="cursor-pointer border-3 border-[#f4b41b] bg-[#fff8e7] p-2.5 rounded transition">
+                            <div class="font-pixel text-[10px] text-[#3b82c4]">🚆 KRL & TRANSKOTA</div>
+                            <div class="text-[#48a842] text-lg font-bold">Rp 12.000 / perjalanan</div>
+                            <div class="text-[#5c3722] text-base leading-tight mt-1">Irit ongkos & bebas servis, tapi desak-desakan jam sibuk bikin Stres naik.</div>
+                        </div>
+                        <div onclick="selectSetup('transport', 'motor')" id="setup-trans-motor"
+                            class="cursor-pointer border-3 border-[#9c7a54] bg-[#e3cfa8] p-2.5 rounded transition opacity-80">
+                            <div class="font-pixel text-[10px] text-[#d97706]">🛵 MOTOR BEBEK KAMPUNG</div>
+                            <div class="text-[#d94338] text-lg font-bold">Pertamini Rp 25.000 / isi</div>
+                            <div class="text-[#5c3722] text-base leading-tight mt-1">Sat-set & hemat waktu, tapi wajib isi bensin & rawan ban bocor/ganti oli!</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-2 pt-1">
+                    <button onclick="startNewGame()" class="pixel-btn btn-green flex-1 py-3 text-xs">
+                        ▶ MULAI MERANTAU SEKARANG!
+                    </button>
+                    <button id="btnContinueSave" onclick="loadSavedGame()" class="pixel-btn btn-blue hidden py-3 text-xs">
+                        💾 LANJUTKAN SAVE
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOP WOODEN HUD BAR ==================== -->
+    <header class="wood-header px-2.5 py-2 sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <!-- Calendar & Weather -->
+            <div class="flex items-center gap-2">
+                <div class="bg-[#24130a] border-2 border-[#855233] rounded px-2.5 py-1">
+                    <div class="font-pixel text-[10px] sm:text-xs text-[#f4b41b]" id="hudCalendar">BLN 1 • HARI 1 (SEN)</div>
+                    <div class="text-sm sm:text-base text-[#f5e6c8] leading-none mt-1" id="hudTimeWeather">☀️ PAGI • CERAH</div>
+                </div>
+                <div class="bg-[#24130a] border-2 border-[#855233] rounded px-2.5 py-1 hidden sm:block">
+                    <div class="font-pixel text-[10px] text-[#7dd3fc]" id="hudNameRole">Bima • Jobseeker</div>
+                    <div class="text-sm text-[#e3cfa8] leading-none mt-1" id="hudRentLeft">Sewa Kos: 29 hari lagi</div>
+                </div>
+            </div>
+
+            <!-- Vital Stats: Cash, Token Listrik, Energy, Mood/Stress -->
+            <div class="flex flex-wrap items-center gap-2 flex-1 justify-end">
+                <!-- Rekening Utama -->
+                <div onclick="openPhoneApp('bank')" class="cursor-pointer bg-[#1b3319] border-2 border-[#48a842] rounded px-2.5 py-1 hover:brightness-110" title="Klik buka JagoanBank">
+                    <div class="font-pixel text-[8px] text-[#a7f3d0]">JAGOANBANK</div>
+                    <div class="font-pixel text-[10px] sm:text-xs text-[#6ee7b7] mt-0.5" id="hudMoney">Rp 2.500.000</div>
+                </div>
+
+                <!-- Token Listrik -->
+                <div onclick="openPhoneApp('shop')" class="cursor-pointer bg-[#2b2210] border-2 border-[#f4b41b] rounded px-2 py-1 hover:brightness-110" title="Meteran Token Listrik Kos">
+                    <div class="font-pixel text-[8px] text-[#fde68a]">⚡ TOKEN KOS</div>
+                    <div class="font-pixel text-[10px] text-[#f4b41b] mt-0.5" id="hudToken">65 kWh</div>
+                </div>
+
+                <!-- Energy -->
+                <div class="bg-[#24130a] border-2 border-[#855233] rounded px-2 py-1 min-w-[96px] sm:min-w-[115px]">
+                    <div class="flex justify-between font-pixel text-[8px] text-[#fde047] mb-1">
+                        <span>ENERGI</span>
+                        <span id="hudEnergyTxt">100%</span>
+                    </div>
+                    <div class="bar-shell">
+                        <div id="hudEnergyBar" class="bar-fill bg-[#facc15]" style="width: 100%"></div>
+                    </div>
+                </div>
+
+                <!-- Stress -->
+                <div class="bg-[#24130a] border-2 border-[#855233] rounded px-2 py-1 min-w-[96px] sm:min-w-[115px]">
+                    <div class="flex justify-between font-pixel text-[8px] text-[#fda4af] mb-1">
+                        <span>STRES</span>
+                        <span id="hudStressTxt">15%</span>
+                    </div>
+                    <div class="bar-shell">
+                        <div id="hudStressBar" class="bar-fill bg-[#f43f5e]" style="width: 15%"></div>
+                    </div>
+                </div>
+
+                <!-- OPEN SMARTPHONE BUTTON (STAR FEATURE) -->
+                <button onclick="togglePhoneModal()" class="pixel-btn btn-gold relative !py-2 !px-2.5 animate-bobble" title="Buka Smartphone Anak Rantau">
+                    📱 BUKA HP
+                    <span id="phoneNotifBadge" class="hidden absolute -top-2 -right-2 bg-[#d94338] text-white font-pixel text-[8px] px-1.5 py-0.5 rounded-full border-2 border-[#24130a]">1</span>
+                </button>
+
+                <!-- Audio & Save -->
+                <div class="flex gap-1">
+                    <button onclick="toggleSound()" id="btnSound" class="pixel-btn btn-wood !p-2" title="Suara 16-Bit">🔊</button>
+                    <button onclick="saveGame(true)" class="pixel-btn btn-blue !p-2" title="Simpan Game">💾</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN GAMEPLAY LAYOUT ==================== -->
+    <main class="max-w-6xl w-full mx-auto p-2.5 sm:p-3 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-3">
+        
+        <!-- LEFT PANEL: 16-BIT PIXEL ROOM CANVAS + STATUS + LOGS (5 cols) -->
+        <div class="lg:col-span-5 flex flex-col gap-3">
+            <!-- Stardew-style Cozy Room Canvas -->
+            <div class="wood-frame relative overflow-hidden aspect-[16/10] bg-[#1e1824]">
+                <canvas id="sceneCanvas"></canvas>
+
+                <!-- Room Location Pill -->
+                <div class="absolute top-2 left-2 bg-[#24130a]/90 border-2 border-[#f4b41b] px-2 py-0.5 rounded">
+                    <span id="sceneBadge" class="font-pixel text-[8px] text-[#f4b41b]">📍 KAMAR KOS</span>
+                </div>
+
+                <!-- Token Beeping / Blackout Warning -->
+                <div id="tokenWarningPill" class="hidden absolute top-2 right-2 bg-[#d94338] border-2 border-white px-2 py-0.5 rounded animate-pulse">
+                    <span id="tokenWarningText" class="font-pixel text-[8px] text-white">⚡ TIT.. TIT.. TOKEN HABIS!</span>
+                </div>
+
+                <!-- Floating Toast -->
+                <div id="canvasToast" class="hidden absolute bottom-2 left-2 right-2 bg-[#24130a]/95 border-2 border-[#f4b41b] p-2 rounded text-center">
+                    <p id="canvasToastText" class="font-pixel text-[9px] text-[#fff3d6]"></p>
+                </div>
+            </div>
+
+            <!-- Designer Profile & Day Time Progression -->
+            <div class="wood-frame p-3">
+                <div class="grid grid-cols-3 gap-2 text-center">
+                    <div class="parchment-card p-2">
+                        <div class="font-pixel text-[8px] text-[#6b4c35]">SKILL DESAIN</div>
+                        <div class="font-pixel text-xs text-[#7e57c2] mt-1" id="statSkill">Lv. 1</div>
+                        <div class="text-sm text-[#5c3722]" id="statXp">XP: 0/100</div>
+                    </div>
+                    <div class="parchment-card p-2">
+                        <div class="font-pixel text-[8px] text-[#6b4c35]">PORTFOLIO</div>
+                        <div class="font-pixel text-xs text-[#3b82c4] mt-1" id="statPorto">15%</div>
+                        <div class="text-sm text-[#5c3722]" id="statReputasi">Rep: 60%</div>
+                    </div>
+                    <div class="parchment-card p-2">
+                        <div class="font-pixel text-[8px] text-[#6b4c35]">INVEST TUNAS</div>
+                        <div class="font-pixel text-[10px] text-[#48a842] mt-1" id="statInvestTotal">Rp 0</div>
+                        <div class="text-sm text-[#5c3722]" id="statPassive">Stok: Rp 0/hr</div>
+                    </div>
+                </div>
+
+                <!-- Time Slot & Sleep Bar -->
+                <div class="mt-2.5 parchment-card p-2.5 flex items-center justify-between gap-2">
+                    <div>
+                        <div class="font-pixel text-[9px] text-[#3b2316]">SLOT WAKTU HARI INI:</div>
+                        <div class="text-lg font-bold text-[#5c3722]" id="timeSlotText">3 / 3 Slot Tersisa</div>
+                    </div>
+                    <button onclick="sleepNextDay()" class="pixel-btn btn-purple py-2.5">
+                        🌙 TIDUR & LANJUT HARI
+                    </button>
+                </div>
+            </div>
+
+            <!-- Activity Journal -->
+            <div class="wood-frame p-3 flex-1 flex flex-col min-h-[165px] max-h-[235px]">
+                <div class="flex justify-between items-center border-b-2 border-[#9c7a54] pb-1 mb-1.5">
+                    <span class="font-pixel text-[9px] text-[#3b2316]">📖 CATATAN HARIAN ANAK RANTAU</span>
+                    <button onclick="confirmResetModal()" class="text-sm underline text-[#d94338] font-bold">Reset Game</button>
+                </div>
+                <div id="eventLog" class="overflow-y-auto space-y-1 pr-1 text-lg leading-snug flex-1">
+                    <!-- Logs injected dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT PANEL: ACTION WORKSPACE & PORTALS (7 cols) -->
+        <div class="lg:col-span-7 flex flex-col gap-3">
+            <!-- Navigation Tabs -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <button onclick="switchTab('work')" id="tab-work" class="pixel-btn btn-wood tab-active py-2.5">
+                    🎨 KERJA & KOS
+              
